@@ -6,6 +6,10 @@ import { PRODUCT_NAME, NAV, GET_STARTED } from '../config';
 // its parent section gets aria-current="true".
 interface Props { current: string; }
 const { current } = Astro.props;
+const links = [
+  ...NAV.map((link) => ({ ...link, primary: false })),
+  { key: 'use', label: 'See what it makes', href: '/#use', primary: true },
+];
 function mark(href: string): 'page' | 'true' | undefined {
   if (current === href) return 'page';
   const inApi = current.startsWith('/docs/api/');
@@ -20,12 +24,12 @@ function mark(href: string): 'page' | 'true' | undefined {
   <div class="bar wrap">
     <a class="brand" href="/" aria-current={current === '/' ? 'page' : undefined}><Mark size={28} />{PRODUCT_NAME}</a>
     <nav class="site-nav" aria-label="Site">
-      {NAV.map((link) => <a href={link.href} aria-current={mark(link.href)}>{link.label}</a>)}
+      {links.map((link) => <a class:list={[link.primary && 'btn btn-primary']} href={link.href} aria-current={mark(link.href)}>{link.label}</a>)}
     </nav>
     <details class="site-disclosure">
       <summary>Menu</summary>
       <nav aria-label="Site menu">
-        {NAV.map((link) => <a href={link.href} aria-current={mark(link.href)}>{link.label}</a>)}
+        {links.map((link) => <a class:list={[link.primary && 'btn btn-primary']} href={link.href} aria-current={mark(link.href)}>{link.label}</a>)}
       </nav>
     </details>
   </div>
