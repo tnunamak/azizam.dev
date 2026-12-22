@@ -48,7 +48,7 @@ When several people use one Open WebUI, it has one key, so the gateway does not 
 1. In the gateway, open **Apps & keys**.
 2. Open the menu of the Open WebUI app and select **Creations in each person's Library…**.
 3. Select **Turn on**. The gateway shows two settings, `ENABLE_FORWARD_USER_INFO_HEADERS` and `FORWARD_USER_INFO_HEADER_JWT_SECRET`. The second is a secret that is shown only now, so copy both before you close the dialog.
-4. Add both to the environment settings of Open WebUI, where it is hosted, then restart it. If someone else runs it, send them the secret only in a safe way.
+4. Add both to the environment settings of Open WebUI, where it is hosted, then restart it. If someone else runs Open WebUI, turn this on only if you trust them to say correctly who is signed in, and send them the secret in a safe way.
 
 If an email address matches no one here, or more than one person, the request still runs, and the file is in no one's Library. Creations made before you turned this on stay as they were. The app keeps its own access plan and budget.
 
