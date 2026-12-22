@@ -67,4 +67,5 @@ Follow `Retry-After` when it is present. For a media-job submission, retry a los
 - [A1111-compatible API](a1111.md): text to image for SD WebUI clients.
 - [Media jobs](media-jobs.md): picture work that survives a lost connection.
 - [MCP for agents](mcp.md): media tools for agents.
+- [Management keys](management-keys.md): manage your account or the gateway from a script. The other pages here use an app key.
 - [Client setup examples](clients.md): settings for common chat apps and editors.

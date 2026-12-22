@@ -33,4 +33,6 @@ Open **Receipt coverage**, when it is shown, to read how much history the totals
 - **Couldn’t open this receipt** means the receipt did not load. Select **Try again**.
 - **Receipt not available** means the receipt may belong to someone else or may have been deleted. Select **Dismiss** to close the message.
 
+If you are the owner and connected a ChatGPT or Claude plan, its limits are on another page: see [Providers and spend](../concepts/providers-and-spend.md#use-a-chatgpt-or-claude-plan-you-already-pay-for).
+
 Read [Receipts and usage](../concepts/receipts-and-usage.md) to learn how the totals are counted.

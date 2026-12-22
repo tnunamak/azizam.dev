@@ -21,6 +21,7 @@ Setup permission does not allow anyone to run requests without a key.
 
 - **App keys** run requests. Give each app its own key, so you can revoke one without breaking the others.
 - **Admin keys** change the gateway's configuration. Keep them out of apps.
+- **Management keys** act as the person who made them. An owner's management key can do what the owner can. Give each script its own key, choose **Read only** when that is enough, and revoke keys you no longer use. See [Management keys](../api/management-keys.md).
 
 Protect every key as you would a password. Do not put keys in URLs, screenshots, shared logs or support reports.
 

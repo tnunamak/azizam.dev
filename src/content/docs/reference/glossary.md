@@ -43,6 +43,10 @@ One running installation of Azizam.
 
 Work that can take longer than one request, such as making a picture or a video. You can check a job and read its result later. See [Media jobs](../api/media-jobs.md).
 
+## Management key
+
+A key that lets a script or an agent do what a person does on the gateway's website. It acts as the person who made it, and cannot run model requests. See [Management keys](../api/management-keys.md).
+
 ## Member
 
 A person invited to use a gateway.

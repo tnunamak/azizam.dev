@@ -8,7 +8,9 @@ import { loadavg } from 'node:os';
 import { extname, join } from 'node:path';
 import assert from 'node:assert/strict';
 
-const navCount = JSON.parse(await readFile(new URL('../src/data/docs-nav.json', import.meta.url), 'utf8')).flatMap((group) => group.pages).length;
+const navPages = JSON.parse(await readFile(new URL('../src/data/docs-nav.json', import.meta.url), 'utf8')).flatMap((group) => group.pages);
+const navCount = navPages.length;
+assert.equal(new Set(navPages).size, navCount, 'The sidebar lists each page once');
 const output = process.env.ARTIFACT_DIR || '.verify-artifacts';
 await mkdir(output, { recursive: true });
 
