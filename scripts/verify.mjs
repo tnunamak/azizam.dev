@@ -45,6 +45,12 @@ if (!url) {
 }
 
 const HOME_H1 = 'AI for your people. On your terms.';
+// The three steps read in order, each below the last, with no overlap.
+async function stepsStack(page, label) {
+  const steps = await page.locator('.flow li').evaluateAll((els) => els.map((el) => { const box = el.getBoundingClientRect(); return { name: el.querySelector('.flow-name').textContent.trim(), top: box.top, bottom: box.bottom }; }));
+  assert.deepEqual(steps.map((step) => step.name), ['Your apps and people', 'Azizam', 'Your engines'], `${label}: step order`);
+  steps.forEach((step, index) => { if (index) assert.ok(steps[index - 1].bottom <= step.top, `${label}: ${step.name} starts below the step before it`); });
+}
 const HOME_SUBHEAD = 'Azizam runs the chat, picture, speech and music models you set up, for your household or team. Everyone gets a Library of their own, and you decide what each person and app may use.';
 const ENGINE_NAMES = /litellm|comfyui|llama\.cpp|llama-server|vllm|lm studio|invokeai|stable diffusion webui/i;
 // 192.168.1.0/24 is the generic example range in the access-plan docs, not a real host.
@@ -143,8 +149,8 @@ try {
         const errors = [];
         page.on('pageerror', (e) => errors.push(e.message));
         page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
-        let bytes = 0;
-        page.on('response', async (r) => { try { bytes += (await r.body()).length; } catch {} });
+        // The browser's own record of what this page loaded, also when it came from the cache.
+        const weigh = () => page.evaluate(() => [...performance.getEntriesByType('navigation'), ...performance.getEntriesByType('resource')].reduce((sum, entry) => sum + entry.encodedBodySize, 0));
         await page.goto(url + sample.path, { waitUntil: 'networkidle' });
         const label = `${sample.name} ${width} ${theme}`;
         assert.equal(await page.locator('h1').count(), 1, `${label}: one h1`);
@@ -170,6 +176,7 @@ try {
               await page.setViewportSize({ width: narrowWidth, height: 844 });
               assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false, `home ${narrowWidth} ${theme}: sideways scroll`);
               assert.equal(await page.locator('.hero-actions').evaluate((el) => el.scrollWidth > el.clientWidth), false, `home ${narrowWidth} ${theme}: CTA overflow`);
+              await stepsStack(page, `home ${narrowWidth} ${theme}`);
             }
             await page.setViewportSize({ width, height: 844 });
             await page.addStyleTag({ content: 'html { scrollbar-width: none !important; } html::-webkit-scrollbar { display: none !important; }' });
@@ -186,8 +193,7 @@ try {
               };
             });
             assert.deepEqual(gutters, { viewport: 390, client: 390, left: 0, right: 0, paddingLeft: 20, paddingRight: 20 }, `home ${width} ${theme}: full 390px layout and 20px gutters`);
-            const flow = await page.locator('.flow li').evaluateAll((els) => els.map((el) => el.getBoundingClientRect().top));
-            assert.ok(flow.length === 3 && flow.every((top, index) => index === 0 || top > flow[index - 1]), `home ${width} ${theme}: the three steps stack`);
+            await stepsStack(page, `home ${width} ${theme}`);
           }
           const small = await page.locator(TAP).evaluateAll((els) => els
             .filter((el) => el.checkVisibility({ contentVisibilityAuto: true, visibilityProperty: true }))
@@ -196,14 +202,13 @@ try {
           assert.deepEqual(small, [], `${label}: tap targets under 44 px`);
         }
         const height1 = await page.evaluate(() => document.documentElement.scrollHeight);
-        const record = { sample: sample.name, width, theme, height: height1, kb: Math.round(bytes / 1024) };
+        const record = { sample: sample.name, width, theme, height: height1, kb: Math.round(await weigh() / 1024) };
         if (sample.name === 'home') {
           assert.equal((await page.locator('h1').innerText()).replace(/\s+/g, ' '), HOME_H1);
           assert.equal(await page.locator('.hero-description').innerText(), HOME_SUBHEAD);
           const words = (await page.locator('main').innerText()).split(/\s+/).filter(Boolean).length;
           assert.ok(words >= 150 && words <= 1000, `${label}: ${words} words`);
           assert.ok(height1 <= (width === 1440 ? 6000 : 9000), `${label}: page height ${height1}`);
-          assert.ok(bytes <= 400 * 1024, `${label}: ${bytes} bytes`);
           const inFirstScreen = await page.locator('h1, [data-cta]').evaluateAll((els) => els.map((el) => el.getBoundingClientRect().bottom <= innerHeight));
           assert.equal(inFirstScreen.length, 3);
           assert.ok(inFirstScreen.every(Boolean), `${label}: h1 and both CTAs in the first screen`);
@@ -214,7 +219,7 @@ try {
           assert.equal(await page.locator('[data-cta]').count(), 2);
           assert.deepEqual(await page.locator('[data-cta]').allInnerTexts(), ['Read the setup guide', 'API guides']);
           assert.deepEqual(await page.locator('[data-cta]').evaluateAll((els) => els.map((el) => el.getAttribute('href'))), ['/docs/start/install/', '/docs/api/']);
-          assert.equal(await page.locator('.preview-note').innerText(), 'Private preview. Access is by invitation from the person who runs the gateway.');
+          assert.equal(await page.locator('.preview-note').innerText(), 'Private preview. Installing it needs an invitation to the code. Joining a gateway needs one from the person who runs it.');
           assert.equal(await page.locator('.facts li').count(), 4);
           assert.equal(await page.locator('.app-list a').count(), 9);
           assert.equal(await page.locator('.chip-play').count(), 2, `${label}: two audio chips`);
@@ -230,6 +235,21 @@ try {
             assert.equal(seen.src, `/images/app/${view}${width === 390 ? '-phone' : ''}-${theme}.webp`, `${label}: ${view} view`);
             assert.ok(Math.abs(seen.ratio - seen.box) < 0.02 && seen.alt > 40, `${label}: ${view} view keeps its shape and has a description`);
           }
+          // Weigh the page after its lazy pictures have loaded.
+          await page.waitForLoadState('networkidle');
+          const bytes = await weigh();
+          record.kb = Math.round(bytes / 1024);
+          assert.ok(bytes > 150 * 1024 && bytes <= 450 * 1024, `${label}: ${bytes} bytes with every picture loaded`);
+          // A clip plays and pauses from its own button, and the answer opens.
+          const play = page.locator('.chip-play').first();
+          await play.click();
+          await page.waitForFunction(() => { const a = document.querySelector('[data-audio]'); return !a.paused && a.currentTime > 0; });
+          assert.match(await play.getAttribute('aria-label'), /^Pause /, `${label}: the playing clip offers pause`);
+          await play.click();
+          await page.waitForFunction(() => document.querySelector('[data-audio]').paused);
+          await page.locator('.reply-more summary').click();
+          assert.ok(await page.locator('.reply-more').getByText('Day 5', { exact: false }).first().isVisible(), `${label}: the full answer opens`);
+          await page.locator('.reply-more summary').click();
           await page.evaluate(() => scrollTo(0, 0));
           assert.equal(await page.locator('.proof-card, .early, .command-block, .quick-steps').count(), 0);
           assert.equal(await page.locator('.preview-note').count(), 1);

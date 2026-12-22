@@ -1,17 +1,18 @@
 ---
 // A compact player for a committed clip. The <audio> element does the playing; with JavaScript
 // its native controls are removed and this chip drives it. Without JavaScript the native controls stay.
-interface Props { src: string; title: string; duration: number; model: string; peaks: number[]; }
-const { src, title, duration, model, peaks } = Astro.props;
+interface Props { src: string; title: string; said?: string; duration: number; model: string; peaks: number[]; }
+const { src, title, said, duration, model, peaks } = Astro.props;
 const seconds = `${duration.toFixed(1)} s`;
 ---
 <div class="chip" data-chip>
-  <button type="button" class="chip-play" data-play aria-label={`Play ${title}`}>
+  <button type="button" class="chip-play" data-play hidden aria-label={`Play ${title}`}>
     <svg class="icon-play" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8.5 5.8v12.4a.8.8 0 0 0 1.2.7l9.9-6.2a.8.8 0 0 0 0-1.4L9.7 5.1a.8.8 0 0 0-1.2.7Z" /></svg>
     <svg class="icon-pause" viewBox="0 0 24 24" aria-hidden="true" focusable="false" hidden><path d="M7 5.5h3.6v13H7zM13.4 5.5H17v13h-3.6z" /></svg>
   </button>
   <div class="chip-main">
     <p class="chip-title">{title}</p>
+    {said && <p class="chip-said">“{said}”</p>}
     <svg class="wave" viewBox={`0 0 ${peaks.length} 40`} preserveAspectRatio="none" aria-hidden="true" focusable="false">
       {peaks.map((p, i) => {
         const h = Math.max(p * 34, 2.5);
@@ -30,6 +31,7 @@ const seconds = `${duration.toFixed(1)} s`;
   .chip-play svg { width: 20px; height: 20px; fill: currentColor; }
   .chip-main { min-width: 0; flex: 1; }
   .chip-title { margin: 0; overflow: hidden; color: var(--text); font-size: 14px; line-height: 1.35; white-space: nowrap; text-overflow: ellipsis; }
+  .chip-said { margin: 2px 0 0; color: var(--muted); font-size: 14px; line-height: 1.4; }
   .wave { display: block; width: 100%; height: 34px; margin: 6px 0 4px; }
   .bar { fill: var(--muted); opacity: .4; }
   .bar.played { fill: var(--accent); opacity: 1; }
@@ -48,6 +50,7 @@ const seconds = `${duration.toFixed(1)} s`;
     const title = chip.querySelector('.chip-title')?.textContent?.trim() ?? 'clip';
     audio.removeAttribute('controls');
     audio.hidden = true;
+    button.hidden = false;
     const set = (playing: boolean) => {
       playIcon.hidden = playing;
       pauseIcon.hidden = !playing;

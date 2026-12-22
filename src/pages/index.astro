@@ -9,7 +9,7 @@ import peaks from '../data/audio-peaks.json';
 import '../styles/home.css';
 
 const productDescription =
-  'Azizam is a self-hosted gateway. Point the apps you already use at it. Each person and app gets its own key and plan, requests run on your own engines first, and Usage records who asked, which model ran, and where.';
+  'Azizam is a self-hosted gateway. Point the apps you already use at it. People sign in, apps get a key, and access plans decide which models they may use. Requests run on the engines and providers you choose, and Usage adds up requests, spend and failures.';
 // Names and slugs of the guides in src/content/docs/connect. The build check fails on a link with no page.
 const apps = [
   ['ChatGPT', 'chatgpt', 'sign in'],
@@ -64,7 +64,7 @@ const musicPeaks = peaks['use-music.mp3'];
             <a class="btn btn-primary" data-cta href={GET_STARTED}>Read the setup guide</a>
             <a class="btn btn-secondary" data-cta href="/docs/api/">API guides</a>
           </div>
-          <p class="preview-note">Private preview. Access is by invitation from the person who runs the gateway.</p>
+          <p class="preview-note">Private preview. Installing it needs an invitation to the code. Joining a gateway needs one from the person who runs it.</p>
         </div>
       </div>
       <AppView name="library" width={2208} height={972} phoneWidth={760} phoneHeight={1029} eager alt="The Library page: ten photographs and sound clips in a grid, grouped by day, with filters for images, video and audio." />
@@ -76,7 +76,7 @@ const musicPeaks = peaks['use-music.mp3'];
         <h2 id="use-title">Ask it, hear it, play it</h2>
         <p class="chapter-lede">Use the app in a browser, or keep the apps you have. Either way, the picture, song or answer comes from a model you chose.</p>
         <div class="listen">
-          <AudioChip src="/media/use-speech.mp3" title="A note read aloud" duration={recorded.speech.duration} model={recorded.speech.model} peaks={speechPeaks.peaks} />
+          <AudioChip src="/media/use-speech.mp3" title="A note read aloud" said={recorded.speech.title} duration={recorded.speech.duration} model={recorded.speech.model} peaks={speechPeaks.peaks} />
           <AudioChip src="/media/use-music.mp3" title="A short instrumental" duration={recorded.music.duration} model={recorded.music.model} peaks={musicPeaks.peaks} />
         </div>
       </div>
@@ -112,20 +112,20 @@ const musicPeaks = peaks['use-music.mp3'];
     <section id="apps" class="chapter wrap" aria-labelledby="apps-title">
       <div class="chapter-head">
         <h2 id="apps-title">Works with the apps you already use</h2>
-        <p class="chapter-lede">Most apps need two things: your gateway's address and a key. ChatGPT and Claude.ai sign in instead, and can then use your picture, speech and music models.</p>
+        <p class="chapter-lede">Most apps need two things: your gateway's address and a key. ChatGPT and Claude.ai sign in instead, if your account there allows custom connectors, and can then use your picture, speech and music models.</p>
       </div>
       <ul class="app-list">
         {apps.map(([name, slug, what]) => (
           <li><a href={`/docs/connect/${slug}/`}><span class="app-name">{name}</span> <span class="app-what">{what}</span></a></li>
         ))}
       </ul>
-      <p class="view-note"><a href="/docs/connect/">All setup guides</a></p>
+      <p class="view-note">Each guide says where its steps come from. <a href="/docs/connect/">All setup guides</a></p>
     </section>
 
     <section id="share" class="chapter wrap split" aria-labelledby="share-title">
       <div class="split-copy">
         <h2 id="share-title">Give everyone their own way in</h2>
-        <p class="chapter-lede">Send an invite link, and they make their own account. Their access plan decides which models they may use and how much they may spend in a day or a month.</p>
+        <p class="chapter-lede">Send an invite link, and they make their own account. Their access plan decides which models they may use. A plan can also set a daily and a monthly budget, shared by everyone on it.</p>
         <p class="chapter-lede">Each app gets its own key, so you can turn one off without touching the others.</p>
         <p class="chapter-links"><a href="/docs/concepts/access-plans/">Access plans</a></p>
       </div>
@@ -134,13 +134,13 @@ const musicPeaks = peaks['use-music.mp3'];
 
     <section id="how" class="chapter wrap" aria-labelledby="how-title">
       <div class="chapter-head">
-        <h2 id="how-title">Your own machine first. Paid models when you say so.</h2>
+        <h2 id="how-title">Your own engines. Paid models when you say so.</h2>
         <p class="chapter-lede">Connect a ChatGPT or Claude plan you already pay for, or a provider's API key. Connecting one gives nobody access: you add it to the plans of the people and apps that may use it.</p>
       </div>
       <ol class="flow">
         <li><span class="flow-name">Your apps and people</span> Each one asks with its own key or sign-in.</li>
-        <li><span class="flow-name">Azizam</span> It checks the key and the access plan, and records a receipt.</li>
-        <li><span class="flow-name">Your engines</span> They answer. A paid provider answers only if the plan allows it.</li>
+        <li><span class="flow-name">Azizam</span> It checks the key and the access plan, then passes the request on.</li>
+        <li><span class="flow-name">Your engines</span> The one you chose answers. A paid provider answers only if the plan allows it.</li>
       </ol>
       <p class="chapter-links"><a href="/docs/concepts/providers-and-spend/">Providers and spend</a></p>
     </section>
@@ -148,7 +148,7 @@ const musicPeaks = peaks['use-music.mp3'];
     <section id="understand" class="chapter wrap split split-flip" aria-labelledby="understand-title">
       <div class="split-copy">
         <h2 id="understand-title">See what it did, and what it cost</h2>
-        <p class="chapter-lede">Usage adds up requests, spend and failures for the month. Every request also leaves a receipt: which app asked, which model answered, where it ran and what it cost, when the cost is known.</p>
+        <p class="chapter-lede">Usage adds up requests, spend and failures for the month. Most requests also leave a receipt: which app asked, which model answered, where it ran and what it cost, when the cost is known.</p>
         <p class="chapter-links"><a href="/docs/concepts/receipts-and-usage/">Receipts and usage</a></p>
       </div>
       <AppView name="usage" width={1240} height={771} phoneWidth={828} phoneHeight={566} alt="The Usage page for a demo household: about a thousand requests, two dollars spent, some 25 media items and 5 failed requests this month, above a bar chart of requests by day." />
@@ -157,7 +157,7 @@ const musicPeaks = peaks['use-music.mp3'];
     <section id="developers" class="chapter wrap" aria-labelledby="developers-title">
       <div class="chapter-head">
         <h2 id="developers-title">Build on the APIs you know</h2>
-        <p class="chapter-lede">Use a key from your gateway with any OpenAI-compatible client, and a model name your gateway serves. <code>GET /v1/models</code> lists them.</p>
+        <p class="chapter-lede">Use a key from your gateway with an OpenAI-compatible client, and a model name your gateway serves. <code>GET /v1/models</code> lists them.</p>
       </div>
       <pre class="snippet" tabindex="0" aria-label="Example chat request"><code>{`curl http://127.0.0.1:5000/openai/v1/chat/completions \\
   -H "Authorization: Bearer $AZIZAM_API_KEY" \\
