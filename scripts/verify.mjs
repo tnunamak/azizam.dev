@@ -45,7 +45,7 @@ if (!url) {
 }
 
 const HOME_H1 = 'AI for your people. On your terms.';
-const HOME_SUBHEAD = 'Azizam runs the image, speech, music and chat models you set up, and gives each person and app its own key and access plan.';
+const HOME_SUBHEAD = 'Azizam runs the chat, picture, speech and music models you set up, for your household or team. Everyone gets a Library of their own, and you decide what each person and app may use.';
 const ENGINE_NAMES = /litellm|comfyui|llama\.cpp|llama-server|vllm|lm studio|invokeai|stable diffusion webui/i;
 // 192.168.1.0/24 is the generic example range in the access-plan docs, not a real host.
 const PRIVATE = /vivid\.fish|192\.168\.(?!1\.0\/24)|tnunamak|\.local\b|opk_[a-z0-9]{8,}/i;
@@ -170,12 +170,6 @@ try {
               await page.setViewportSize({ width: narrowWidth, height: 844 });
               assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false, `home ${narrowWidth} ${theme}: sideways scroll`);
               assert.equal(await page.locator('.hero-actions').evaluate((el) => el.scrollWidth > el.clientWidth), false, `home ${narrowWidth} ${theme}: CTA overflow`);
-              const narrowFlow = await page.locator('.flow').evaluate((el) => ({
-                direction: getComputedStyle(el).flexDirection,
-                tops: [...el.children].map((child) => child.getBoundingClientRect().top),
-              }));
-              assert.equal(narrowFlow.direction, 'column', `home ${narrowWidth} ${theme}: flow stages stack vertically`);
-              assert.ok(narrowFlow.tops.every((top, index) => index === 0 || top > narrowFlow.tops[index - 1]), `home ${narrowWidth} ${theme}: flow stages do not overlap`);
             }
             await page.setViewportSize({ width, height: 844 });
             await page.addStyleTag({ content: 'html { scrollbar-width: none !important; } html::-webkit-scrollbar { display: none !important; }' });
@@ -192,14 +186,8 @@ try {
               };
             });
             assert.deepEqual(gutters, { viewport: 390, client: 390, left: 0, right: 0, paddingLeft: 20, paddingRight: 20 }, `home ${width} ${theme}: full 390px layout and 20px gutters`);
-            const flow = await page.locator('.flow').evaluate((el) => ({
-              direction: getComputedStyle(el).flexDirection,
-              tops: [...el.children].map((child) => child.getBoundingClientRect().top),
-              text: el.innerText.replace(/\s+/g, ' '),
-            }));
-            assert.equal(flow.direction, 'column', `home ${width} ${theme}: flow stages stack vertically`);
-            assert.ok(flow.tops.every((top, index) => index === 0 || top > flow.tops[index - 1]), `home ${width} ${theme}: flow stages do not share a line`);
-            assert.match(flow.text, /Your apps and people.*Azizam.*Your engines/);
+            const flow = await page.locator('.flow li').evaluateAll((els) => els.map((el) => el.getBoundingClientRect().top));
+            assert.ok(flow.length === 3 && flow.every((top, index) => index === 0 || top > flow[index - 1]), `home ${width} ${theme}: the three steps stack`);
           }
           const small = await page.locator(TAP).evaluateAll((els) => els
             .filter((el) => el.checkVisibility({ contentVisibilityAuto: true, visibilityProperty: true }))
@@ -220,35 +208,35 @@ try {
           assert.equal(inFirstScreen.length, 3);
           assert.ok(inFirstScreen.every(Boolean), `${label}: h1 and both CTAs in the first screen`);
           if (width === 1440) {
-            assert.ok(await page.locator('.wall').evaluate((el) => el.getBoundingClientRect().bottom <= innerHeight), `${label}: output wall fits inside the 1440x900 fold`);
+            assert.ok(await page.locator('.hero .app-view').evaluate((el) => { const box = el.getBoundingClientRect(); return innerHeight - box.top > box.height * 0.6; }), `${label}: most of the Library shows in the first screen`);
           }
           assert.ok(await page.locator('.hero-copy').evaluate((el) => el.getBoundingClientRect().right <= innerWidth), `${label}: hero copy in bounds`);
           assert.equal(await page.locator('[data-cta]').count(), 2);
           assert.deepEqual(await page.locator('[data-cta]').allInnerTexts(), ['Read the setup guide', 'API guides']);
           assert.deepEqual(await page.locator('[data-cta]').evaluateAll((els) => els.map((el) => el.getAttribute('href'))), ['/docs/start/install/', '/docs/api/']);
-          assert.equal(await page.locator('.site-nav a[href="/#use"]').innerText(), 'See what it makes');
           assert.equal(await page.locator('.preview-note').innerText(), 'Private preview. Access is by invitation from the person who runs the gateway.');
-          assert.match(await page.locator('.wall-head').innerText(), /Made through Azizam · 28 October 2026/);
-          assert.equal(await page.locator('.wall-grid img').count(), 4);
-          assert.equal(await page.locator('.receipt dt').count(), 8);
           assert.equal(await page.locator('.facts li').count(), 4);
-          assert.equal(await page.locator('.example-tag').count(), 1);
-          assert.equal(await page.locator('.holders li').count(), 3);
-          assert.equal(await page.locator('.reply-more summary').count(), 1);
-          assert.equal(await page.locator('.reply-more').evaluate((el) => el.open), false, `${label}: reply starts folded`);
+          assert.equal(await page.locator('.app-list a').count(), 9);
           assert.equal(await page.locator('.chip-play').count(), 2, `${label}: two audio chips`);
           assert.equal(await page.locator('.wave .bar').count(), 96, `${label}: 48 bars per clip`);
-          const recordedLabels = (await page.locator('main').innerText()).match(/Recorded through Azizam on 28 October 2026/g) ?? [];
-          assert.equal(recordedLabels.length, 4, `${label}: each generated artifact is labelled`);
+          assert.equal(await page.locator('.reply-more').evaluate((el) => el.open), false, `${label}: reply starts folded`);
+          assert.match(await page.locator('.chat figcaption').innerText(), /made on 28 October 2026/, `${label}: the recordings are dated`);
+          // Each view of the app loads, in this theme and layout, at the size the page reserves for it.
+          for (const view of ['library', 'people', 'usage']) {
+            const shot = page.locator(`.app-view img[src*="/${view}-"]`);
+            await shot.scrollIntoViewIfNeeded();
+            await page.waitForFunction((el) => el.complete && el.naturalWidth > 0, await shot.elementHandle());
+            const seen = await shot.evaluate((el) => ({ src: new URL(el.currentSrc).pathname, ratio: el.naturalWidth / el.naturalHeight, box: el.clientWidth / el.clientHeight, alt: el.alt.length }));
+            assert.equal(seen.src, `/images/app/${view}${width === 390 ? '-phone' : ''}-${theme}.webp`, `${label}: ${view} view`);
+            assert.ok(Math.abs(seen.ratio - seen.box) < 0.02 && seen.alt > 40, `${label}: ${view} view keeps its shape and has a description`);
+          }
+          await page.evaluate(() => scrollTo(0, 0));
           assert.equal(await page.locator('.proof-card, .early, .command-block, .quick-steps').count(), 0);
           assert.equal(await page.locator('.preview-note').count(), 1);
-          const image = page.locator('.wall-grid img').first();
-          assert.equal(await image.evaluate((img) => img.naturalWidth), 900, `${label}: wall image width`);
-          assert.equal(new URL(await image.evaluate((img) => img.currentSrc)).pathname, '/media/plate.webp', `${label}: wall image source`);
           const type = await page.locator('#content').evaluate((root) => ({
             section: [...root.querySelectorAll('h2')].map((el) => ({ size: getComputedStyle(el).fontSize, line: getComputedStyle(el).lineHeight })),
           }));
-          const expectedH2 = width === 1440 ? { size: '28px', line: '34px' } : { size: '26px', line: '32px' };
+          const expectedH2 = width === 1440 ? { size: '40px', line: '44px' } : { size: '32px', line: '36px' };
           assert.ok(type.section.length >= 6 && type.section.every((style) => style.size === expectedH2.size && style.line === expectedH2.line), `${label}: section headings ${JSON.stringify(type.section)}`);
           const footer = await page.locator('.foot-links').evaluate((nav) => {
             const wrap = nav.parentElement;
@@ -273,10 +261,10 @@ try {
           if (width === 390) {
             assert.equal(await page.locator('.site-nav').isVisible(), false);
             await page.locator('.site-disclosure summary').click();
-            assert.equal(await page.locator('.site-disclosure nav a').count(), 4);
-            assert.equal(await page.locator('.site-disclosure nav a:visible').count(), 4);
+            assert.equal(await page.locator('.site-disclosure nav a').count(), 3);
+            assert.equal(await page.locator('.site-disclosure nav a:visible').count(), 3);
           } else {
-            assert.deepEqual(await page.locator('.site-nav a').allInnerTexts(), ['Examples', 'Docs', 'API', 'See what it makes']);
+            assert.deepEqual(await page.locator('.site-nav a').allInnerTexts(), ['Examples', 'Docs', 'API']);
           }
         }
         if (sample.name === 'examples') {
@@ -333,7 +321,7 @@ try {
   const page = await plain.newPage();
   await page.goto(url + '/', { waitUntil: 'networkidle' });
   assert.equal((await page.locator('h1').innerText()).replace(/\s+/g, ' '), HOME_H1);
-  assert.equal(await page.locator('.wall-grid img').first().isVisible(), true);
+  assert.equal(await page.locator('.hero .app-view img').isVisible(), true);
   await page.goto(url + '/docs/start/install/', { waitUntil: 'networkidle' });
   assert.equal(await page.locator('pre').first().isVisible(), true);
   await plain.close();
