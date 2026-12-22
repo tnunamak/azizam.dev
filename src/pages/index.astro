@@ -39,9 +39,9 @@ for (const raw of recorded.chat.answer.split('\n')) {
     answerLines.push({ kind: 'p', text });
   }
 }
-// The first blocks show when the reply is folded; the rest sit inside the native details.
-const foldedLines = answerLines.slice(0, 5);
-const restLines = answerLines.slice(5);
+// The opening and the first day always show; the rest sit inside the native details.
+const foldedLines = answerLines.slice(0, 3);
+const restLines = answerLines.slice(3);
 // Split on ** so that odd segments render as <strong>.
 const bold = (text) => text.split('**');
 const speechPeaks = peaks['use-speech.mp3'];
@@ -151,7 +151,7 @@ const musicPeaks = peaks['use-music.mp3'];
         <p class="chapter-lede">Usage adds up requests, spend and failures for the month. Every request also leaves a receipt: which app asked, which model answered, where it ran and what it cost, when the cost is known.</p>
         <p class="chapter-links"><a href="/docs/concepts/receipts-and-usage/">Receipts and usage</a></p>
       </div>
-      <AppView name="usage" width={1240} height={771} phoneWidth={748} phoneHeight={684} alt="The Usage page for a demo household: about a thousand requests, two dollars spent, some 25 media items and 5 failed requests this month, above a bar chart of requests by day." />
+      <AppView name="usage" width={1240} height={771} phoneWidth={828} phoneHeight={566} alt="The Usage page for a demo household: about a thousand requests, two dollars spent, some 25 media items and 5 failed requests this month, above a bar chart of requests by day." />
     </section>
 
     <section id="developers" class="chapter wrap" aria-labelledby="developers-title">
