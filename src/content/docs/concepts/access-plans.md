@@ -33,7 +33,7 @@ The gateway checks the rules in order. The first refusal wins.
 
 Capability rules use the labels that describe each model. A label is not proof of what a model or its output contains.
 
-Cloud fallback and paid fallback are separate permissions. Allowing a provider does not, by itself, allow paid fallback.
+**Use a paid provider when the engine is unavailable** is a permission of its own. Allowing a provider does not, by itself, let a request move to it when another model cannot answer. This also applies to [backup models](engines-and-models.md#backup-models).
 
 ## Seeing a model is not the same as running it
 
