@@ -33,15 +33,10 @@ typography:
     lineHeight: 1.02
     letterSpacing: "-0.025em"
   heading:
-    fontFamily: "DM Sans Variable, sans-serif"
-    fontSize: "28px"
-    fontWeight: 550
-    lineHeight: "34px"
-  claimTitle:
-    fontFamily: "DM Sans Variable, sans-serif"
-    fontSize: "24px"
-    fontWeight: 500
-    lineHeight: "30px"
+    fontFamily: "Newsreader Variable, serif"
+    fontSize: "40px"
+    fontWeight: 430
+    lineHeight: "44px"
   body:
     fontFamily: "DM Sans Variable, sans-serif"
     fontSize: "18px"
@@ -61,11 +56,11 @@ spacing:
 
 ## Direction
 
-The landing page follows a warm editorial register: a two-column hero with the outcome line and setup link on the left, and a framed output wall on the right. The wall shows real Azizam output (four images, one speech clip, each with its receipt) and fits inside a 1440×900 first screen. Below the hero come three chapters (Use, Share, Understand), a developer request, the request flow and the limits. Borders appear only around real artifacts: the output wall, generated outputs, the chat exchange, the example holders card, the receipt and the code panel. Prose stays open on the page. Artifacts use 6px corners; landing controls and inline code use 4px. Documentation components keep their own radii: 8px for search controls and code/table panels, 6px for the search panel and code-copy control, and 12px for pager links.
+The landing page follows a warm editorial register. The product is its evidence. The hero sets the promise on the left and what Azizam is on the right, with a full-width view of the Library under both; most of that view shows in a 1440×900 first screen. Below it come one real exchange with two clips to play, the apps it works with, the People page, the three steps of a request, the Usage page, a developer request and the limits. A chapter opens with its claim on the left and the explanation on the right, or puts the text beside a view of the app. No small label sits above a heading outside the hero. Borders appear only around real artifacts: the views of the app, the clips, the chat reply and the code panel. Prose stays open on the page. Artifacts use 6px corners; landing controls and inline code use 4px. Documentation components keep their own radii: 8px for search controls and code/table panels, 6px for the search panel and code-copy control, and 12px for pager links.
 
 ## Typography
 
-Newsreader Variable carries the display promise. DM Sans Variable handles navigation, body text, captions, and controls. Both are self-hosted under SIL Open Font License 1.1. The serif hero keeps its responsive scale. Homepage section headings use 28px type with 34px line height; claim-row titles use 24px type, 30px line height, and weight 500. Body text remains 18px. Paragraphs stay near 65 characters per line. Smaller utility sizes serve navigation, labels, captions, and code.
+Newsreader Variable carries the display promise and the homepage section headings. DM Sans Variable handles navigation, body text, captions, and controls. Both are self-hosted under SIL Open Font License 1.1. The serif hero keeps its responsive scale. Homepage section headings use 40px type with 44px line height, and 32px with 36px on phones. Body text remains 18px. Paragraphs stay near 65 characters per line. Smaller utility sizes serve navigation, labels, captions, and code.
 
 ## Colour
 
@@ -75,12 +70,12 @@ This reverses the cool app palette (`#f3f6f6` background, `#0a6676` accent) that
 
 ## Layout and interaction
 
-The header lists Examples, Docs, and API, with "See what it makes" as its primary action; that action links to the Use section on the home page. The setup guide is linked once in the hero, with "API guides" beside it, so the header does not repeat it. The footer links to the product, Docs, API, and Security; their text stays 24px apart. Each link keeps a 44px minimum hit area with 12px inline padding and matching negative margins, so the hit area fills the flex gap without changing visible spacing. The first link text aligns with the content edge. The process stays on one line with right arrows above 720px, then stacks its stages with 90° down arrows and an 8px gap at 720px and below. The setup section has one short paragraph and a link to `/docs/start/install/`, with no homepage commands.
+The header lists Examples, Docs, and API, and has no button: the page has one primary action, the setup guide in the hero, with "API guides" beside it. The footer links to the product, Docs, API, and Security; their text stays 24px apart. Each link keeps a 44px minimum hit area with 12px inline padding and matching negative margins, so the hit area fills the flex gap without changing visible spacing. The first link text aligns with the content edge. The three steps of a request are three equal columns with a green rule on top, and one column at 720px and below. The setup section has one short paragraph and a link to `/docs/start/install/`, with no homepage commands.
 
-Audio uses a custom compact player: a round play button, a title, an SVG waveform built from real peaks in `src/data/audio-peaks.json`, and the duration and model. The native `<audio>` element does the playing; with JavaScript its native controls are removed. Without JavaScript the native controls stay. The chat reply shows its first eight lines with a fade and a native `<details>` "Read the full answer" toggle.
+Audio uses a custom compact player: a round play button, a title, an SVG waveform built from real peaks in `src/data/audio-peaks.json`, and the duration and model. The native `<audio>` element does the playing; with JavaScript its native controls are removed. Without JavaScript the native controls stay.
 
-The site respects system light and dark preferences, keyboard focus, reduced motion, and a 390px viewport with 20px side gutters. At widths of 899px and below the hero stacks, with the output wall below the copy. There is no authored motion on the landing page. Contrast must meet WCAG AA in both themes.
+The site respects system light and dark preferences, keyboard focus, reduced motion, and a 390px viewport with 20px side gutters. At widths of 899px and below every two-column part stacks, with the text first, and at 639px and below the views of the app use the phone layout. There is no authored motion on the landing page. Contrast must meet WCAG AA in both themes.
 
 ## Evidence
 
-The landing page shows real Azizam output, labelled as recordings: each artifact shows its date, requested and resolved model, and receipt id. The output wall holds four images from `image` (resolved to `krea2-turbo`) and one speech clip from `tts-1`. The Use section adds the music clip and the chat exchange. Where the gateway recorded no cost, the page says "not recorded". The Share card is a site-rendered example, marked "Example", and is not a screenshot. The Understand receipt has its app label removed. No testimonials, counts, live statuses, or invented costs and timings are used as proof.
+The two clips and the chat exchange are real Azizam output with the date they were made. The views of the app (`public/images/app/`) are captures of the seeded demo household in the gateway repository: its people are fictional and its pictures were made through Azizam. Each view has a light, a dark and a phone version, taken at double resolution, and the page says it is a demo household. No receipt numbers appear on the landing page; the docs explain receipts. No testimonials, counts, live statuses, or invented costs and timings are used as proof.

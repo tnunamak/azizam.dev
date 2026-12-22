@@ -1,13 +1,16 @@
 ---
 title: MCP for agents
-summary: Connect an agent to the gateway's media tools over Streamable HTTP with an app key.
+summary: Connect an agent to the gateway's media tools over Streamable HTTP, with an app key or by signing in.
 ---
 
 # MCP for agents
 
-The gateway runs an MCP server at `/mcp`. Connect with Streamable HTTP, and send your app key in an `Authorization: Bearer` header.
+The gateway runs an MCP server at `/mcp`. Connect with Streamable HTTP in one of two ways:
 
-A request without a key gets HTTP 401 with a protected-resource metadata challenge. The gateway has no OAuth server, so use a client that can send the key as a header.
+- **App key.** Send your app key in an `Authorization: Bearer` header.
+- **Sign in.** Give the client only the server address. A request without a key gets HTTP 401 with a protected-resource metadata challenge, and a client that supports MCP authorization then opens the gateway's sign-in page. You sign in and approve the client once. It then acts as you, under your current access plan.
+
+Sign-in needs a gateway that people can reach over HTTPS, and the owner can turn it off. If the client reports that no authorization server was found, use an app key if that client can send one.
 
 ## Tools
 
