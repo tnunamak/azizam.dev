@@ -7,7 +7,7 @@ summary: Find, open, download and delete the pictures, videos and audio you made
 
 **Library** holds the pictures, videos and audio you made.
 
-What you make in an app that several people share, such as Open WebUI, is here only if the owner turned that on for the app. See [Connect Open WebUI](../connect/open-webui.md).
+What you make in an app that several people share, such as Open WebUI, is here only if the owner turned that on for the app, and the app knows you by the same email address as the gateway. See [Connect Open WebUI](../connect/open-webui.md).
 
 ## Find a creation
 
