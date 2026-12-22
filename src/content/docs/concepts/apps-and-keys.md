@@ -17,6 +17,8 @@ An app is a client that uses the gateway. A key proves that a request may act as
 
 App keys run requests. Admin keys change the gateway's configuration. Neither one can do the other's job.
 
+A [management key](../api/management-keys.md) is a third kind. It acts as the person who made it, on their account and apps. It cannot run model requests.
+
 The gateway shows a new app key once, when it is created. It stores only a hash and a short prefix. Key lists never show the full key. Save the key somewhere safe, and never put it in a public page or a repository.
 
 A revoked or expired key is refused. A key also needs an enabled app and a valid access plan.

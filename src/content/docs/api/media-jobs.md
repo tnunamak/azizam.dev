@@ -7,7 +7,7 @@ summary: Submit picture work as a job, check its progress, and download the resu
 
 A job keeps working when your connection drops. Save its `job_id` and check the job. Do not start a new job only because a connection closed.
 
-`POST /gateway/v1/media/jobs` takes an `intent` and a `request`. This page uses `image.generate`, whose `request` is an OpenAI image request. The route also accepts `image.edit`, `audio.generate`, `music.generate`, `sfx.generate` and `video.generate`. Other intents return `unsupported_media_job`.
+`POST /gateway/v1/media/jobs` takes an `intent` and a `request`. This page uses `image.generate`, whose `request` is an OpenAI image request. The route also accepts `image.edit`, `audio.generate`, `music.generate`, `sfx.generate` and `video.generate`. [Splitting a song](#split-a-song-into-parts) uses a different form. An intent the gateway does not offer returns `unsupported_media_job`.
 
 Set the environment variables in the [API overview](index.md#set-up-your-environment) first, and export `AZIZAM_IMAGE_MODEL` with an image model your key can use.
 
@@ -81,3 +81,27 @@ curl --fail-with-body -sS "$AZIZAM_BASE_URL/gateway/v1/assets/$ASSET_ID" \
 ```
 
 Agents can run media workflows with the [MCP](mcp.md) `run` and `job` tools.
+
+## Split a song into parts
+
+A song goes in as a file, so this job has its own form: `input` and `files` in place of `request`. It works when the gateway has a song splitter and the app's access plan allows it. `/v1/models` lists the splitting models the key can use. Export the one you want as `AZIZAM_SPLIT_MODEL`.
+
+Upload the song:
+
+```sh
+curl --fail-with-body -sS "$AZIZAM_BASE_URL/v1/assets" \
+  -H "Authorization: Bearer $AZIZAM_API_KEY" -F file=@song.mp3 --output song.json
+```
+
+Start the job:
+
+```sh
+python3 - <<'PY' | curl --fail-with-body -sS "$AZIZAM_BASE_URL/gateway/v1/media/jobs" -H "Authorization: Bearer $AZIZAM_API_KEY" -H 'Content-Type: application/json' --output split.json --data-binary @-
+import json, os
+song = json.load(open("song.json"))["id"]
+print(json.dumps({"intent": "audio.separate", "model": os.environ["AZIZAM_SPLIT_MODEL"], "input": {}, "files": {"audio": {"asset_id": song}}}))
+PY
+JOB_ID=$(python3 -c 'import json; print(json.load(open("split.json"))["job_id"])')
+```
+
+[Check the job](#check-the-job) as for any other. When it has succeeded, `assets` lists one audio file for each part, with its name and a signed URL. A whole song can take a few minutes. The owner sets the largest and longest song the gateway accepts.
