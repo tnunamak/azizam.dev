@@ -240,13 +240,18 @@ try {
           const bytes = await weigh();
           record.kb = Math.round(bytes / 1024);
           assert.ok(bytes > 150 * 1024 && bytes <= 450 * 1024, `${label}: ${bytes} bytes with every picture loaded`);
-          // A clip plays and pauses from its own button, and the answer opens.
-          const play = page.locator('.chip-play').first();
-          await play.click();
-          await page.waitForFunction(() => { const a = document.querySelector('[data-audio]'); return !a.paused && a.currentTime > 0; });
-          assert.match(await play.getAttribute('aria-label'), /^Pause /, `${label}: the playing clip offers pause`);
-          await play.click();
-          await page.waitForFunction(() => document.querySelector('[data-audio]').paused);
+          // Each clip plays and pauses from its own button, whose name and icon follow; and the answer opens.
+          for (const chip of await page.locator('[data-chip]').all()) {
+            const play = chip.locator('.chip-play');
+            const audio = await chip.locator('[data-audio]').elementHandle();
+            await play.click();
+            await page.waitForFunction((a) => !a.paused && a.currentTime > 0, audio);
+            assert.match(await play.getAttribute('aria-label'), /^Pause /, `${label}: the playing clip offers pause`);
+            assert.ok(await chip.locator('.icon-pause').isVisible() && !(await chip.locator('.icon-play').isVisible()), `${label}: the playing clip shows the pause icon`);
+            await play.click();
+            await page.waitForFunction((a) => a.paused, audio);
+            assert.ok(await chip.locator('.icon-play').isVisible() && !(await chip.locator('.icon-pause').isVisible()), `${label}: the paused clip shows the play icon`);
+          }
           await page.locator('.reply-more summary').click();
           assert.ok(await page.locator('.reply-more').getByText('Day 5', { exact: false }).first().isVisible(), `${label}: the full answer opens`);
           await page.locator('.reply-more summary').click();
@@ -342,6 +347,8 @@ try {
   await page.goto(url + '/', { waitUntil: 'networkidle' });
   assert.equal((await page.locator('h1').innerText()).replace(/\s+/g, ' '), HOME_H1);
   assert.equal(await page.locator('.hero .app-view img').isVisible(), true);
+  assert.equal(await page.locator('audio[controls]:visible').count(), 2, 'without JavaScript the clips keep the browser controls');
+  assert.equal(await page.locator('.chip-play:visible').count(), 0, 'without JavaScript no dead play button shows');
   await page.goto(url + '/docs/start/install/', { waitUntil: 'networkidle' });
   assert.equal(await page.locator('pre').first().isVisible(), true);
   await plain.close();
