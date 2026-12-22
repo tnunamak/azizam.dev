@@ -51,6 +51,14 @@ async function stepsStack(page, label) {
   assert.deepEqual(steps.map((step) => step.name), ['Your apps and people', 'Azizam', 'Your engines'], `${label}: step order`);
   steps.forEach((step, index) => { if (index) assert.ok(steps[index - 1].bottom <= step.top, `${label}: ${step.name} starts below the step before it`); });
 }
+// The play or pause event follows the change by a moment, so wait for the icon.
+async function iconIs(chip, shown, message) {
+  const other = shown === 'play' ? 'pause' : 'play';
+  try {
+    await chip.locator(`.icon-${shown}`).waitFor({ state: 'visible', timeout: 3000 });
+    await chip.locator(`.icon-${other}`).waitFor({ state: 'hidden', timeout: 3000 });
+  } catch { assert.fail(message); }
+}
 const HOME_SUBHEAD = 'Azizam runs the chat, picture, speech and music models you set up, for your household or team. Everyone gets a Library of their own, and you decide what each person and app may use.';
 const ENGINE_NAMES = /litellm|comfyui|llama\.cpp|llama-server|vllm|lm studio|invokeai|stable diffusion webui/i;
 // 192.168.1.0/24 is the generic example range in the access-plan docs, not a real host.
@@ -246,11 +254,11 @@ try {
             const audio = await chip.locator('[data-audio]').elementHandle();
             await play.click();
             await page.waitForFunction((a) => !a.paused && a.currentTime > 0, audio);
+            await iconIs(chip, 'pause', `${label}: the playing clip shows the pause icon`);
             assert.match(await play.getAttribute('aria-label'), /^Pause /, `${label}: the playing clip offers pause`);
-            assert.ok(await chip.locator('.icon-pause').isVisible() && !(await chip.locator('.icon-play').isVisible()), `${label}: the playing clip shows the pause icon`);
             await play.click();
             await page.waitForFunction((a) => a.paused, audio);
-            assert.ok(await chip.locator('.icon-play').isVisible() && !(await chip.locator('.icon-pause').isVisible()), `${label}: the paused clip shows the play icon`);
+            await iconIs(chip, 'play', `${label}: the paused clip shows the play icon`);
           }
           await page.locator('.reply-more summary').click();
           assert.ok(await page.locator('.reply-more').getByText('Day 5', { exact: false }).first().isVisible(), `${label}: the full answer opens`);
