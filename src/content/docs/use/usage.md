@@ -9,7 +9,7 @@ summary: Check this month's requests and spend, and open the receipt for a reque
 
 ## Check this month
 
-Open **Usage**. The tiles show **Requests**, **Spend**, **Media made** and **Failed**. The daily and model sections give more detail when records are available.
+Open **Usage**. The tiles show **Requests**, **Spend this month**, **Generated media** and **Failed requests**. The daily and model sections give more detail when records are available.
 
 - **Cost not recorded** means that the amount is unknown. It does not mean that the request was free.
 - **No provider charge** on a receipt means that its record says the request stayed on the gateway's own engines.

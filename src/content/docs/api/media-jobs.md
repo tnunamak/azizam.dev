@@ -7,7 +7,7 @@ summary: Submit picture work as a job, check its progress, and download the resu
 
 A job keeps working when your connection drops. Save its `job_id` and check the job. Do not start a new job only because a connection closed.
 
-`POST /gateway/v1/media/jobs` takes an `intent` and a `request`. This page uses `image.generate`, whose `request` is an OpenAI image request. The route also accepts `image.edit`, `audio.generate`, `music.generate`, `sfx.generate` and `video.generate`. Other intents return `unsupported_media_job`.
+`POST /gateway/v1/media/jobs` takes an `intent` and a `request`. This page uses `image.generate`, whose `request` is an OpenAI image request. The route also accepts `image.edit`, `audio.generate`, `music.generate`, `sfx.generate`, `video.generate` and, for [splitting a song](#split-a-song-into-parts), `audio.separate`. Other intents return `unsupported_media_job`.
 
 Set the environment variables in the [API overview](index.md#set-up-your-environment) first, and export `AZIZAM_IMAGE_MODEL` with an image model your key can use.
 
@@ -81,3 +81,18 @@ curl --fail-with-body -sS "$AZIZAM_BASE_URL/gateway/v1/assets/$ASSET_ID" \
 ```
 
 Agents can run media workflows with the [MCP](mcp.md) `run` and `job` tools.
+
+## Split a song into parts
+
+The song must already be in your Library. Name its asset in `files`, and a splitting model your key can use in `model`:
+
+```json
+{
+  "intent": "audio.separate",
+  "model": "<model name>",
+  "input": {},
+  "files": { "audio": { "asset_id": "<asset id>" } }
+}
+```
+
+Send it to `POST /gateway/v1/media/jobs` and check the job as above. The result is one audio file for each part, with its name. The owner sets the largest and longest song the gateway accepts.

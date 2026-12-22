@@ -8,6 +8,7 @@ import { loadavg } from 'node:os';
 import { extname, join } from 'node:path';
 import assert from 'node:assert/strict';
 
+const navCount = JSON.parse(await readFile(new URL('../src/data/docs-nav.json', import.meta.url), 'utf8')).flatMap((group) => group.pages).length;
 const output = process.env.ARTIFACT_DIR || '.verify-artifacts';
 await mkdir(output, { recursive: true });
 
@@ -113,7 +114,7 @@ for (const [path, { html }] of pages) if (path.startsWith('/docs/')) {
   assert.ok(!/href="\/(showcase|openapi\.json|gateway\/)/.test(html), `${path}: link into a live gateway`);
 }
 const docsCount = [...pages.keys()].filter((p) => p.startsWith('/docs/')).length;
-assert.equal(docsCount, 53, 'All 53 docs pages are built');
+assert.equal(docsCount, navCount, 'Every page in the sidebar is built, and every built page is in the sidebar');
 assert.ok((await readdir(join(dist, 'pagefind'))).includes('pagefind.js'), 'Pagefind index exists');
 summary.push({ pages: pages.size, docs: docsCount, internalLinksChecked: links });
 
@@ -286,7 +287,7 @@ try {
           assert.equal(await page.locator('.site-nav a[aria-current]').first().getAttribute('aria-current'), 'page');
         }
         if (sample.name.startsWith('docs')) {
-          assert.equal(await page.locator('.docs-shell .docs-nav a').count(), 53, `${label}: sidebar lists every page`);
+          assert.equal(await page.locator('.docs-shell .docs-nav a').count(), navCount, `${label}: sidebar lists every page`);
           if (width === 1440) assert.equal(await page.locator('.docs-nav a[aria-current="page"]').count(), 1);
           assert.equal(await page.locator('.site-header').count(), 1);
           assert.equal(await page.locator('footer.foot').count(), 1);

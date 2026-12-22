@@ -28,6 +28,14 @@ When a saved prompt is available, you can read it and select **Copy prompt**. Wh
 
 Some creations also offer **Download with details** in the actions menu. That file includes the prompt and the workflow text. Think about who will see it before you pass it on. A downloaded copy cannot be recalled.
 
+## Split a song into parts
+
+1. Open a song and select **Split into parts**. The button is there when the file is still stored and your access plan allows it.
+2. Choose the parts, for example **Vocals and instruments**, or **Vocals, drums, bass and the rest**. Your gateway decides which choices it offers.
+3. Select **Split into parts**.
+
+You can close the song while it is being split. Each part is a new file in your Library, named after the part and the song. The song stays as it was. If the song is refused because it is too large or too long, use a shorter one.
+
 ## Delete a creation
 
 1. Open the creation, then open its actions menu.

@@ -27,6 +27,12 @@ Select **Check job** when it is shown. This checks for the output of the job tha
 
 Check that the browser can use the microphone. Then select **Record** again, or choose an **Audio file**.
 
+## A transcription fails
+
+Open the request in **History**. When the page says **Your recording is safe**, the gateway kept the recording, and the page says until when. Select **Run again** to transcribe it again, or **Download recording** to save it.
+
+The gateway keeps a recording only when your request history is on. It does not keep every recording: for example, not one that you canceled, or a file it cannot read as a recording.
+
 ## A download fails
 
 Select **Download** again. If Library could not prepare the file, open the creation and try again.
