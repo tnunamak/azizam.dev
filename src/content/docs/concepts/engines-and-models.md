@@ -36,6 +36,7 @@ What to expect:
 
 - The next model is asked when a model is off, busy or out of allowance, or fails before any part of an answer reaches the app. It is not asked when the first model says that the request is wrong, or when the person may not use the first model. When no model answers, the app gets an error.
 - The app gets one model’s answer. Once part of an answer has reached the app, no other model takes over.
+- A conversation stays with the model that answered it for up to an hour after its last message. A subscription counts text it has just read for much less than new text, so moving a long conversation back and forth would use it up faster. While it stays, `x-azizam-fallback` says `conversation_kept`. A local model earlier in the list gets the conversation back sooner: at the next message, once nobody has seen it fail for 10 minutes.
 - The conversation goes to each model that is tried. If the list has models from online providers, each provider that is tried receives the conversation, and each try can use its allowance or cost money.
 - Each person still gets only the models their access plan allows. A paid provider lower on the list also needs the plan's permission to use a paid provider when an engine is unavailable.
 - The reply says which model answered, in the `model` field and in the `x-azizam-model` header. When the list moved on, `x-azizam-fallback` says why. Each model that was tried has its own receipt.

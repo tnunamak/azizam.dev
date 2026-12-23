@@ -7,6 +7,8 @@ summary: What a receipt records, and how Usage counts requests and spend.
 
 A receipt records what happened to one request. When an access plan decides a request, the receipt can also hold the decision and its reasons. Usage builds its summary from receipts and from the records of creations.
 
+For a chat, open the request in **Activity** to see how much text the model read, and how much of it the model reused from an earlier request. On a subscription, reused text counts for much less than new text. The line is missing when the model did not report its numbers.
+
 Receipts do not hold prompts or workflow graphs. Those are kept separately; see [Prompt saving](prompt-saving.md).
 
 ## The current month
