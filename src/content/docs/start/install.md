@@ -112,7 +112,7 @@ In First run, enter `MY_ENGINE_API_KEY` (the name, not its value) as the engine'
 
 ## Install without Docker
 
-The picture, video and song workflows that come with Azizam run in ComfyUI, on the same computer as Azizam. A container cannot reach it there, so install Azizam directly on the computer that has ComfyUI and the graphics card.
+The picture, video and song workflows that come with Azizam run in ComfyUI, on the same computer as Azizam. To add ComfyUI, Azizam needs to see its folder, and a container does not see it. So install Azizam directly on the computer that has ComfyUI and the graphics card.
 
 You need Git, [uv](https://docs.astral.sh/uv/getting-started/installation/) and Node.js 22 with npm. Then run:
 
