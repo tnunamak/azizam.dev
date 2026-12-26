@@ -93,7 +93,7 @@ If the Compose network conflicts with another network on your computer, set `AZI
 
 Skip this section if your engine does not require a key. Otherwise, choose an environment variable name, such as `MY_ENGINE_API_KEY`, and put its value in the repository's local `.env` file. Keep that file private; do not commit it or paste the value into the browser's **Key environment variable** field.
 
-The supplied Compose file loads `.env` into the gateway, but not into the `litellm` sidecar. Pass the engine credential to the sidecar too. Add this setting under `services.litellm` in `compose.override.yaml`, alongside `extra_hosts` if you added it above:
+The supplied Compose file loads `.env` into the gateway, but not into the `litellm` sidecar. Pass the engine credential to the sidecar too. Add this setting under `services.litellm` in a file named `compose.override.yaml` next to the supplied Compose file:
 
 ```yaml
 services:
