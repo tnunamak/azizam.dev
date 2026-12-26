@@ -17,7 +17,14 @@ You need:
 - Network access to download container images and build dependencies.
 - An engine: a server that runs a chat model, such as Ollama, LM Studio, llama.cpp or vLLM. It can run on this computer or another one. Most engines want a graphics card. You connect it in [First run](first-run.md).
 
-Do you want Azizam to make video and songs? Then use [Install without Docker](#install-without-docker).
+Each kind of work needs its own engine:
+
+| To get | You need |
+| --- | --- |
+| Chat | A chat server, as above |
+| Speech and transcription | A server with OpenAI-style audio routes, such as Kokoro-FastAPI or Speaches |
+| Pictures, video and songs | ComfyUI with its model files, and [the install without Docker](#install-without-docker) |
+| Pictures only | Or AUTOMATIC1111 or Forge, started with its web API on |
 
 Compose starts two containers: the gateway and its execution sidecar. Neither one downloads a model.
 
@@ -105,7 +112,7 @@ In First run, enter `MY_ENGINE_API_KEY` (the name, not its value) as the engine'
 
 ## Install without Docker
 
-Video and songs need ComfyUI and its model files. Azizam starts ComfyUI itself, from the folder where you installed it, and it cannot do that from inside a container. Install Azizam directly on the Linux computer that has ComfyUI and the graphics card.
+The pictures, video and songs that come with Azizam use ComfyUI and its model files. Azizam starts ComfyUI itself, from the folder where you installed it, and it cannot do that from inside a container. Install Azizam directly on the Linux computer that has ComfyUI and the graphics card.
 
 You need Git, [uv](https://docs.astral.sh/uv/getting-started/installation/) and Node.js 22 with npm. Then run:
 

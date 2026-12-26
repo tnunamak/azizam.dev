@@ -55,4 +55,4 @@ Audio uses the small player in `AudioChip.astro`; video uses the browser's own c
 
 ## Evidence
 
-The pictures, video and speech on the home page come from the demo household in the public Azizam repository, whose manifest records the exact words and model of each. Their words are quoted in full. The views of the app are captures of that household: its people are fictional. No picture shows a person, and nothing comes from anyone's own Library. No testimonials, counts, or invented costs and timings.
+The pictures, video and speech on the home page come from the demo household in the public Azizam repository, whose manifest records the exact words and model of each. Their words are quoted in full. The views of the app are captures of that household: its people are fictional. No picture shows a real person, and nothing comes from anyone's own Library. No testimonials, counts, or invented costs and timings.

@@ -25,7 +25,7 @@
 /* Pictures of the app */
 .app-view { display: block; min-width: 0; }
 .app-view img { display: block; width: 100%; height: auto; border-radius: 12px; }
-.hero .app-view { height: 600px; margin-right: calc(-1 * max(var(--page-pad), (100vw - var(--content-max)) / 2 + var(--page-pad)) - 120px); }
+.hero .app-view { align-self: end; height: 600px; margin-right: calc(-1 * max(var(--page-pad), (100vw - var(--content-max)) / 2 + var(--page-pad)) - 120px); }
 .hero .app-view img { width: 100%; height: 100%; object-fit: cover; object-position: left top; border-radius: 12px 0 0 0; }
 .split .app-view img { border: 1px solid var(--line); }
 
@@ -67,7 +67,7 @@
   .hero-grid, .split { grid-template-columns: minmax(0, 1fr); }
   .hero-grid { gap: 0; padding-top: 16px; }
   .hero-copy { padding-block: 8px 32px; }
-  .hero .app-view { height: auto; max-height: 460px; margin-right: 0; overflow: hidden; border-radius: 12px 12px 0 0; }
+  .hero .app-view { height: auto; max-height: 540px; margin-right: 0; overflow: hidden; border-radius: 12px 12px 0 0; }
   .hero .app-view img { height: auto; border-radius: 0; }
   .made figure { grid-column: span 6; }
   .made .made-video, .made .made-video + figure, .made .made-sound { grid-column: 1 / -1; }
@@ -83,6 +83,6 @@
   .made figcaption { font-size: 14px; }
   .app-list { column-gap: 20px; }
   .app-list a { font-size: 18px; }
-  .command pre { padding-inline: 16px; font-size: 14px; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .command pre { padding-inline: 16px; font-size: 13px; white-space: pre-wrap; overflow-wrap: anywhere; }
   .command-copy { padding-inline: 16px; }
 }
