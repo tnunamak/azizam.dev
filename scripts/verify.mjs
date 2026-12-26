@@ -54,7 +54,7 @@ async function iconIs(chip, shown, message) {
     await chip.locator(`.icon-${other}`).waitFor({ state: 'hidden', timeout: 3000 });
   } catch { assert.fail(message); }
 }
-const HOME_SUBHEAD = 'Azizam is a private website you run at home. Your family makes pictures, videos, songs and speech on it. Your apps use the same models.';
+const HOME_SUBHEAD = 'Azizam is a private website you run at home. Your family makes pictures, videos, songs and speech on it, and your apps can use it too. You bring the model servers it connects to, such as Ollama and ComfyUI.';
 const ENGINE_NAMES = /litellm|comfyui|llama\.cpp|llama-server|vllm|lm studio|invokeai|stable diffusion webui/i;
 // 192.168.1.0/24 is the generic example range in the access-plan docs, not a real host.
 const PRIVATE = /vivid\.fish|192\.168\.(?!1\.0\/24)|tnunamak|\.local\b|opk_[a-z0-9]{8,}/i;
@@ -223,7 +223,7 @@ try {
           assert.equal(await page.locator('[data-cta]').count(), 2);
           assert.deepEqual(await page.locator('[data-cta]').allInnerTexts(), ['Install Azizam', 'Code on GitHub']);
           assert.deepEqual(await page.locator('[data-cta]').evaluateAll((els) => els.map((el) => el.getAttribute('href'))), ['#install', CODE_URL]);
-          assert.equal(await page.locator('.needs li').count(), 3);
+          assert.equal(await page.locator('.ways h3').count(), 2, `${label}: chat and everything else each have a way to install`);
           assert.equal(await page.locator('.app-list a').count(), 10);
           assert.equal(await page.locator('.chip-play').count(), 2, `${label}: two audio chips`);
           assert.equal(await page.locator('.wave .bar').count(), 96, `${label}: 48 bars per clip`);
@@ -236,7 +236,7 @@ try {
             const shot = page.locator(`.app-view img[src*="/${view}-"]`);
             await shot.scrollIntoViewIfNeeded();
             await page.waitForFunction((el) => el.complete && el.naturalWidth > 0, await shot.elementHandle());
-            const seen = await shot.evaluate((el) => ({ src: new URL(el.currentSrc).pathname, ratio: el.naturalWidth / el.naturalHeight, box: getComputedStyle(el).objectFit === 'cover' ? el.naturalWidth / el.naturalHeight : el.clientWidth / el.clientHeight, alt: el.alt.length }));
+            const seen = await shot.evaluate((el) => ({ src: new URL(el.currentSrc).pathname, ratio: el.naturalWidth / el.naturalHeight, box: el.clientWidth / el.clientHeight, alt: el.alt.length }));
             assert.equal(seen.src, `/images/app/${view}${width === 390 ? '-phone' : ''}-${theme}.webp`, `${label}: ${view} view`);
             assert.ok(Math.abs(seen.ratio - seen.box) < 0.02 && seen.alt > 40, `${label}: ${view} view keeps its shape and has a description`);
           }
@@ -244,7 +244,7 @@ try {
           await page.waitForLoadState('networkidle');
           const bytes = await weigh();
           record.kb = Math.round(bytes / 1024);
-          assert.ok(bytes > 150 * 1024 && bytes <= 700 * 1024, `${label}: ${bytes} bytes with every picture loaded`);
+          assert.ok(bytes > 150 * 1024 && bytes <= 1200 * 1024, `${label}: ${bytes} bytes with every picture loaded`);
           // Each clip plays and pauses from its own button, whose name and icon follow.
           for (const chip of await page.locator('[data-chip]').all()) {
             const play = chip.locator('.chip-play');

@@ -25,8 +25,8 @@
 /* Pictures of the app */
 .app-view { display: block; min-width: 0; }
 .app-view img { display: block; width: 100%; height: auto; border-radius: 12px; }
-.hero .app-view { align-self: end; height: 600px; margin-right: calc(-1 * max(var(--page-pad), (100vw - var(--content-max)) / 2 + var(--page-pad)) - 120px); }
-.hero .app-view img { width: 100%; height: 100%; object-fit: cover; object-position: left top; border-radius: 12px 0 0 0; }
+.hero .app-view { align-self: end; margin-right: calc(-1 * min(420px, max(var(--page-pad), (100vw - var(--content-max)) / 2 + var(--page-pad)))); }
+.hero .app-view img { border-radius: 12px 0 0 0; }
 .split .app-view img { border: 1px solid var(--line); }
 
 .chapter { padding-top: 112px; }
@@ -40,6 +40,8 @@
 .made img, .made video { display: block; width: 100%; height: auto; border-radius: 12px; background: var(--panel2); }
 .made .made-video video { aspect-ratio: 768 / 512; object-fit: cover; }
 .made figcaption { margin-top: 12px; max-width: 62ch; color: var(--muted); font-size: 15px; line-height: 1.45; }
+.made .words { display: block; margin-bottom: 4px; }
+.home .aside { margin: 12px 0 0; color: var(--muted); font-size: 15px; }
 .made-sound { grid-column: span 4; display: grid; gap: 16px; align-content: start; }
 
 .app-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 32px; margin: 0; padding: 0; list-style: none; }
@@ -51,24 +53,24 @@
 .install p { margin: 16px 0 0; }
 .install .btn { margin-top: 24px; }
 .install code { background: transparent; padding: 0; }
-.needs { display: grid; gap: 20px; margin: 28px 0 0; padding: 0; list-style: none; }
-.needs strong { display: block; }
-.needs a { color: inherit; }
-.command { overflow: hidden; border-radius: 12px; background: #fff; color: var(--ink); }
+.install-head { max-width: 68ch; }
+.install h3 { margin: 0; font-size: 24px; font-weight: 700; line-height: 1.25; text-wrap: balance; }
+.install p a { color: #fff; font-weight: 650; }
+.ways { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 48px 72px; margin-top: 56px; }
+.command { margin-top: 24px; overflow: hidden; border-radius: 12px; background: #fff; color: var(--ink); }
 .command pre { margin: 0; padding: 22px 22px 14px; overflow-x: auto; font-size: 15px; line-height: 1.75; }
 .command pre code { font-size: inherit; }
 .command-copy { min-height: 48px; padding: 0 22px; border: 0; background: transparent; color: var(--copper-deep); font-weight: 650; }
 .command-copy:hover { text-decoration: underline; text-underline-offset: 4px; }
 .install .command :focus-visible { outline-color: var(--copper-deep); outline-offset: -3px; }
-.install .young { color: var(--ink-muted); font-size: 16px; }
 .home .foot { margin-top: 0; }
 
 @media (max-width: 899px) {
-  .hero-grid, .split { grid-template-columns: minmax(0, 1fr); }
+  .hero-grid, .split, .ways { grid-template-columns: minmax(0, 1fr); }
   .hero-grid { gap: 0; padding-top: 16px; }
   .hero-copy { padding-block: 8px 32px; }
-  .hero .app-view { height: auto; max-height: 540px; margin-right: 0; overflow: hidden; border-radius: 12px 12px 0 0; }
-  .hero .app-view img { height: auto; border-radius: 0; }
+  .hero .app-view { margin-right: 0; }
+  .hero .app-view img { border-radius: 12px 12px 0 0; }
   .made figure { grid-column: span 6; }
   .made .made-video, .made .made-video + figure, .made .made-sound { grid-column: 1 / -1; }
 }
@@ -81,6 +83,8 @@
   .hero-note { margin-top: 14px; font-size: 15px; }
   .made { gap: 32px 14px; margin-top: 28px; }
   .made figcaption { font-size: 14px; }
+  /* Two pictures share a row here, so their words stop after three lines. */
+  .made figure:nth-of-type(n + 3) .words { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; }
   .app-list { column-gap: 20px; }
   .app-list a { font-size: 18px; }
   .command pre { padding-inline: 16px; font-size: 13px; white-space: pre-wrap; overflow-wrap: anywhere; }

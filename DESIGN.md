@@ -37,7 +37,7 @@ typography:
 
 ## Direction
 
-A phone visitor should know in ten seconds what Azizam is, see it, and find the one way to start. The page has four parts and an ending: the promise beside the app, things Azizam made with the words that made them, accounts for the household, the apps that can use it, and what to bring and type to install it.
+A phone visitor should know in ten seconds what Azizam is, see it, and find the one way to start. The page has four parts and an ending: the promise beside the app, things Azizam made with the words that made them, accounts for the household, the apps that can use it, and two labelled ways to install it, one for chat and one for everything.
 
 The copper of the curl mark fills the header and hero. The install part sits on dark ink. Everything between is plain ground, so the pictures carry the colour. Copper also marks links and primary buttons; no other hue belongs to the site. The teal in the pictures is the app's own.
 

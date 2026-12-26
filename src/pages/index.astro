@@ -31,36 +31,36 @@ docker compose up -d`;
       <div class="hero-grid wrap">
         <div class="hero-copy">
           <h1 id="home-title">AI from your own computer, for the whole household</h1>
-          <p class="hero-description">Azizam is a private website you run at home. Your family makes pictures, videos, songs and speech on it. Your apps use the same models.</p>
+          <p class="hero-description">Azizam is a private website you run at home. Your family makes pictures, videos, songs and speech on it, and your apps can use it too. You bring the model servers it connects to, such as Ollama and ComfyUI.</p>
           <div class="hero-actions">
             <a class="btn btn-light" data-cta href="#install">Install Azizam</a>
             <a class="btn btn-quiet" data-cta href={CODE_URL}>Code on GitHub</a>
           </div>
-          <p class="hero-note">Free and open source. You need a Linux computer and, for most models, a graphics card.</p>
+          <p class="hero-note">Free and open source. Runs on Linux. Most models need a graphics card.</p>
         </div>
-        <AppView name="home" width={1770} height={1200} phoneWidth={780} phoneHeight={1240} eager alt="The Home page of a demo household in Azizam: a box to describe what you want, buttons for chat, images, video and voice, and the latest pictures below." />
+        <AppView name="home" width={1770} height={1200} phoneWidth={780} phoneHeight={1410} eager alt="The Home page of a demo household in Azizam: a box to describe what you want, buttons for chat, images, video and voice, and the latest pictures below." />
       </div>
     </section>
 
     <section id="made" class="chapter wrap" aria-labelledby="made-title">
       <div class="chapter-head">
         <h2 id="made-title">Describe it and Azizam makes it</h2>
-        <p class="lede">Everything here was made with Azizam. Under the video and the pictures are the words they were made from.</p>
+        <p class="lede">Everything here was made with Azizam. Each caption gives the words it was made from and the model.</p>
       </div>
       <div class="made">
         <figure class="made-video">
-          <video controls playsinline preload="none" width="768" height="512" poster="/media/garden-breeze.webp" src="/media/garden-breeze.mp4" aria-label="Three-second video of a vegetable garden in a light wind, with birds chirping"></video>
-          <figcaption>“{made.video.prompt}”</figcaption>
+          <video controls playsinline preload="metadata" width="768" height="512" poster="/media/garden-breeze.webp" src="/media/garden-breeze.mp4" aria-label="Three-second video of a vegetable garden in a light wind, with birds chirping"></video>
+          <figcaption><span class="words">“{made.video.prompt}”</span> {made.video.model}</figcaption>
         </figure>
         {made.pictures.map((picture) => (
           <figure>
             <img src={`/media/${picture.file}`} width="640" height="640" alt={picture.alt} loading="lazy" decoding="async" />
-            <figcaption>“{picture.prompt}”</figcaption>
+            <figcaption><span class="words">“{picture.prompt}”</span> {picture.model}</figcaption>
           </figure>
         ))}
         <div class="made-sound">
-          <AudioChip src="/media/recipe-note.mp3" title="A recipe read aloud" said={made.speech.prompt} duration={made.speech.duration} peaks={peaks['recipe-note.mp3'].peaks} />
-          <AudioChip src="/media/use-music.mp3" title="A short instrumental" duration={made.music.duration} peaks={peaks['use-music.mp3'].peaks} />
+          <AudioChip src="/media/recipe-note.mp3" title="A recipe read aloud" said={made.speech.prompt} duration={made.speech.duration} model={made.speech.model} peaks={peaks['recipe-note.mp3'].peaks} />
+          <AudioChip src="/media/use-music.mp3" title="A short instrumental" duration={made.music.duration} model={made.music.model} peaks={peaks['use-music.mp3'].peaks} />
         </div>
       </div>
     </section>
@@ -69,6 +69,7 @@ docker compose up -d`;
       <div>
         <h2 id="share-title">Everyone gets their own account</h2>
         <p class="lede">Send an invite link. Each person gets their own Library, and you choose which models they may use. If you add a paid service, you can set a budget for it.</p>
+        <p class="aside">The household in the pictures is made up.</p>
       </div>
       <AppView name="people" width={1240} height={749} phoneWidth={760} phoneHeight={1017} alt="The People page of a demo household: five people, each with an access plan such as Builder, Everyone or Teen, and when they were last active." />
     </section>
@@ -85,24 +86,28 @@ docker compose up -d`;
     </section>
 
     <section id="install" class="install" aria-labelledby="install-title">
-      <div class="wrap split split-top">
-        <div>
+      <div class="wrap">
+        <div class="install-head">
           <h2 id="install-title">Install it</h2>
-          <p>Azizam does not install these for you.</p>
-          <ul class="needs">
-            <li><strong>A Linux computer with Docker</strong> Mac and Windows are not tested.</li>
-            <li><strong>A model server for chat</strong> Ollama, LM Studio, llama.cpp or a similar one. It can run on another computer. Speech needs a server of its own.</li>
-            <li><strong>For pictures, video and songs, ComfyUI and a strong graphics card</strong> Azizam cannot start ComfyUI from inside Docker, so use the <a href={`${GET_STARTED}#install-without-docker`}>install without Docker</a>.</li>
-          </ul>
+          <p>There are two ways, for two needs. Both need a Linux computer; Mac and Windows are not tested. Azizam is young and has no numbered release yet, so you install the newest code. Updates, backups and access from outside your home are yours to look after.</p>
         </div>
-        <div>
-          <div class="command">
-            <pre tabindex="0" aria-label="Install commands"><code>{install}</code></pre>
-            <button type="button" class="command-copy" data-copy hidden>Copy commands</button>
+        <div class="ways">
+          <div>
+            <h3>For chat, with Docker</h3>
+            <p>You need Docker and a chat server: Ollama, LM Studio, llama.cpp or a similar one. It can run on another computer.</p>
+            <div class="command">
+              <pre tabindex="0" aria-label="Install commands"><code>{install}</code></pre>
+              <button type="button" class="command-copy" data-copy hidden>Copy commands</button>
+            </div>
+            <p>Azizam itself starts in a few minutes. Then open <code>http://127.0.0.1:5000/setup</code> on the same computer and create your account.</p>
+            <a class="btn btn-light" href={GET_STARTED}>Follow the install guide</a>
           </div>
-          <p>The first start takes a few minutes. Then open <code>http://127.0.0.1:5000/setup</code> on the same computer and create your account.</p>
-          <a class="btn btn-light" href={GET_STARTED}>Follow the install guide</a>
-          <p class="young">Azizam is young. There is no numbered release yet, so you install the newest code. Updates, backups and access from outside your home are yours to look after.</p>
+          <div>
+            <h3>For pictures, video and songs too, without Docker</h3>
+            <p>You need ComfyUI, its model files and a strong graphics card, all on the computer that runs Azizam. Azizam starts ComfyUI itself and cannot do that from inside Docker.</p>
+            <p><a href={`${GET_STARTED}#install-without-docker`}>Steps without Docker</a></p>
+            <p>Speech needs a speech server, in either way.</p>
+          </div>
         </div>
       </div>
     </section>
