@@ -112,7 +112,7 @@ In First run, enter `MY_ENGINE_API_KEY` (the name, not its value) as the engine'
 
 ## Install without Docker
 
-The pictures, video and songs that come with Azizam use ComfyUI and its model files. Azizam starts ComfyUI itself, from the folder where you installed it, and it cannot do that from inside a container. Install Azizam directly on the Linux computer that has ComfyUI and the graphics card.
+The picture, video and song workflows that come with Azizam run in ComfyUI, on the same computer as Azizam. A container cannot reach it there, so install Azizam directly on the computer that has ComfyUI and the graphics card.
 
 You need Git, [uv](https://docs.astral.sh/uv/getting-started/installation/) and Node.js 22 with npm. Then run:
 
@@ -128,13 +128,22 @@ Leave the terminal open. When the gateway answers, open `http://127.0.0.1:5000/s
 
 An engine on this computer can keep listening only to its own computer. Its address is then `http://127.0.0.1:11434` for Ollama, or `http://127.0.0.1:8080/v1` for a server on port 8080.
 
-To add ComfyUI after the owner account exists:
+### Add ComfyUI
 
-1. Open **Settings**, then **Engine folders**. Type the full path of the folder ComfyUI is in, and select **Add folder**.
-2. Open **Engines**, select **Add engine**, and choose **Workflow image engine**. Type the ComfyUI folder, the one that holds `main.py`.
-3. Save. Azizam then lists which pictures, video and song workflows this ComfyUI can run, and which model files are missing.
+This part is not easy yet. On 25 December 2026 we followed these steps on a new installation. Azizam reached ComfyUI and sent it a job. The model files were not there, so no picture was made.
 
-You download the model files yourself. They are large, and each kind of work needs its own.
+ComfyUI needs its own Python environment inside its folder, named `.venv` or `venv`. Azizam does not accept a ComfyUI that uses Conda or the system's Python.
+
+After the owner account exists:
+
+1. Open **Settings**. At **Engine folders**, type the full path of the folder that ComfyUI is in, and select **Add folder**. For a ComfyUI in `/srv/engines/ComfyUI`, that is `/srv/engines`.
+2. Open **Engines**, select **Add engine**, and choose **Workflow image engine**.
+3. In **Folder**, type the full path of the ComfyUI folder itself, the one that holds `main.py`. Azizam fills in a free port and shows a command. Copy the command.
+4. Select **Continue**, name the engine, and select **Add engine**.
+5. Stop any ComfyUI that is already running. Then run the copied command in a second terminal, and leave it open. The dialog says that Azizam starts the engine when it is needed. For pictures, video and songs it does not do that yet.
+6. Open the engine in Azizam and select **Check now**. Without the model files, the answer is **Nothing recognised**, also when Azizam reached ComfyUI.
+
+You find and download the model files yourself. They are large, and each kind of work needs its own. Azizam does not list the missing files yet. In the code, each file in `manifests/workflows` names the model files it loads, and most give the page they come from.
 
 ## Where your data lives
 

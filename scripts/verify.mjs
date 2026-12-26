@@ -44,7 +44,7 @@ if (!url) {
   url = 'http://127.0.0.1:18200';
 }
 
-const HOME_H1 = 'AI from your own computer, for the whole household';
+const HOME_H1 = 'Share your home AI with the whole household';
 const CODE_URL = 'https://github.com/tnunamak/azizam';
 // The play or pause event follows the change by a moment, so wait for the icon.
 async function iconIs(chip, shown, message) {
@@ -54,7 +54,7 @@ async function iconIs(chip, shown, message) {
     await chip.locator(`.icon-${other}`).waitFor({ state: 'hidden', timeout: 3000 });
   } catch { assert.fail(message); }
 }
-const HOME_SUBHEAD = 'Azizam is a private website you run at home. Your family makes pictures, videos, songs and speech on it, and your apps can use it too. You bring the model servers it connects to, such as Ollama and ComfyUI.';
+const HOME_SUBHEAD = 'Azizam is a private website for your home server. Connect the AI servers you run, such as Ollama and ComfyUI. Your family then chats and makes pictures, videos, songs and speech in a browser, and your apps use the same models.';
 const ENGINE_NAMES = /litellm|comfyui|llama\.cpp|llama-server|vllm|lm studio|invokeai|stable diffusion webui/i;
 // 192.168.1.0/24 is the generic example range in the access-plan docs, not a real host.
 const PRIVATE = /vivid\.fish|192\.168\.(?!1\.0\/24)|tnunamak|\.local\b|opk_[a-z0-9]{8,}/i;

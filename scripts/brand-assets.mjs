@@ -11,7 +11,7 @@ const font = readFileSync(new URL('../public/fonts/hanken-grotesk-latin-wght-nor
 const shot = readFileSync(new URL('../public/images/app/home-light.webp', import.meta.url)).toString('base64');
 const og = `<html><style>@font-face{font-family:H;src:url(data:font/woff2;base64,${font});font-weight:100 900}</style><body style="margin:0;width:1200px;height:630px;background:#b54820;color:#fff;font-family:H;overflow:hidden;position:relative">
 <div style="position:absolute;left:72px;top:64px;display:flex;align-items:center;gap:14px;font-size:36px;font-weight:650">${svg(mark, 56, '#fff')}Azizam</div>
-<div style="position:absolute;left:72px;top:176px;width:540px;font-size:68px;line-height:1.03;font-weight:750;letter-spacing:-.028em">AI from your own computer, for the whole household</div>
+<div style="position:absolute;left:72px;top:176px;width:540px;font-size:68px;line-height:1.03;font-weight:750;letter-spacing:-.028em">Share your home AI with the whole household</div>
 <img src="data:image/webp;base64,${shot}" style="position:absolute;left:660px;top:92px;height:560px;border-radius:14px 0 0 0">
 </body></html>`;
 const touch = `<html><body style="margin:0;width:180px;height:180px;background:#b54820;display:grid;place-items:center">${svg(small, 140, '#fff')}</body></html>`;

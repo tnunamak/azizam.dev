@@ -55,7 +55,7 @@
 .install code { background: transparent; padding: 0; }
 .install-head { max-width: 68ch; }
 .install h3 { margin: 0; font-size: 24px; font-weight: 700; line-height: 1.25; text-wrap: balance; }
-.install p a { color: #fff; font-weight: 650; }
+.install p a { color: #fff; font-weight: 650; text-decoration: underline; text-underline-offset: 4px; }
 .ways { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 48px 72px; margin-top: 56px; }
 .command { margin-top: 24px; overflow: hidden; border-radius: 12px; background: #fff; color: var(--ink); }
 .command pre { margin: 0; padding: 22px 22px 14px; overflow-x: auto; font-size: 15px; line-height: 1.75; }
