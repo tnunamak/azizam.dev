@@ -1,8 +1,8 @@
 ---
 // A compact player for a committed clip. The <audio> element does the playing; with JavaScript
 // its native controls are removed and this chip drives it. Without JavaScript the native controls stay.
-interface Props { src: string; title: string; said?: string; duration: number; model: string; peaks: number[]; }
-const { src, title, said, duration, model, peaks } = Astro.props;
+interface Props { src: string; title: string; said?: string; duration: number; peaks: number[]; }
+const { src, title, said, duration, peaks } = Astro.props;
 const seconds = `${duration.toFixed(1)} s`;
 ---
 <div class="chip" data-chip>
@@ -19,7 +19,7 @@ const seconds = `${duration.toFixed(1)} s`;
         return <rect class="bar" x={i + 0.2} y={20 - h / 2} width="0.6" height={h} rx="0.3" />;
       })}
     </svg>
-    <p class="chip-meta"><span>{seconds}</span><span aria-hidden="true">·</span><span>{model}</span></p>
+    <p class="chip-meta">{seconds}</p>
   </div>
   <audio src={src} preload="none" controls data-audio aria-label={`${title}, ${seconds}`}></audio>
 </div>
@@ -35,7 +35,7 @@ const seconds = `${duration.toFixed(1)} s`;
   .wave { display: block; width: 100%; height: 34px; margin: 6px 0 4px; }
   .bar { fill: var(--muted); opacity: .4; }
   .bar.played { fill: var(--accent); opacity: 1; }
-  .chip-meta { display: flex; gap: 6px; margin: 0; color: var(--muted); font-size: 12px; line-height: 1.4; }
+  .chip-meta { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.4; }
 </style>
 
 <script>

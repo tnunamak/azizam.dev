@@ -1,0 +1,35 @@
+{
+  "video": {
+    "prompt": "A gentle breeze moves the leaves in a sunlit backyard vegetable garden, a watering can beside the raised bed, quiet warm family afternoon, slow steady camera. Audio: birds chirping softly.",
+    "model": "ltx-2.5"
+  },
+  "pictures": [
+    {
+      "file": "apple-tart.webp",
+      "alt": "An apple tart on a cooling rack beside a rolling pin and a bowl of apples",
+      "prompt": "A homemade apple tart cooling on a wooden kitchen table, flour-dusted rolling pin, folded linen towel and a bowl of autumn apples, gentle window light, food photography.",
+      "model": "krea2-turbo"
+    },
+    {
+      "file": "cat-bookshelf.webp",
+      "alt": "A ginger cat looking out from behind a full bookshelf in a living room",
+      "prompt": "A ginger cat peeking from a bookshelf between paperbacks and a ceramic vase, lived-in family living room, soft afternoon light, candid photograph.",
+      "model": "krea2-turbo"
+    },
+    {
+      "file": "birdhouse.webp",
+      "alt": "A pale blue birdhouse hanging in an apple tree with a small bird on it",
+      "prompt": "A handmade wooden birdhouse freshly painted soft blue hanging from an apple tree in a backyard, a small bird nearby, spring sunlight, thoughtful school craft project photograph.",
+      "model": "krea2-turbo"
+    }
+  ],
+  "speech": {
+    "prompt": "For the apple tart, slice the apples thinly and bake until the pastry is golden. Let it cool before serving.",
+    "duration": 6.84,
+    "model": "tts-1"
+  },
+  "music": {
+    "duration": 15,
+    "model": "ace-step-1.5-xl-turbo"
+  }
+}

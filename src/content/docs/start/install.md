@@ -7,29 +7,32 @@ summary: Start the gateway with Docker Compose and connect it to an engine on th
 
 This page installs the gateway with Docker Compose on one computer. At the end, the gateway runs on that computer and its setup page opens in a browser.
 
-Azizam is in private preview. These steps assume you already have an invitation to the private gateway repository.
+Azizam is open source and has no numbered release yet. These steps install the newest code. They were run on Ubuntu Linux. Mac and Windows are not tested.
 
 ## Before you start
 
 You need:
 
-- Docker with a Compose plugin that supports optional env_file entries (required: false).
-- A copy of the Azizam repository.
+- A Linux computer with Git and Docker, including the Docker Compose plugin.
 - Network access to download container images and build dependencies.
-- An engine that serves an OpenAI-compatible chat API, with a model loaded. You connect it in [First run](first-run.md).
+- An engine: a server that runs a chat model, such as Ollama, LM Studio, llama.cpp or vLLM. It can run on this computer or another one. Most engines want a graphics card. You connect it in [First run](first-run.md).
+
+Do you want Azizam to make video and songs? Then use [Install without Docker](#install-without-docker).
 
 Compose starts two containers: the gateway and its execution sidecar. Neither one downloads a model.
 
 ## Start the gateway
 
-Open a terminal in the root of the repository and run:
+Get the code and start it:
 
 ```sh
+git clone https://github.com/tnunamak/azizam.git
+cd azizam
 docker compose up -d
 docker compose ps
 ```
 
-The first build takes the longest. It installs the web dependencies and builds the browser interface.
+The first start downloads and builds everything. It took under four minutes on a test machine with a fast connection.
 
 When the gateway is running, open this address in a browser on the same computer:
 
@@ -55,32 +58,27 @@ Then open `http://127.0.0.1:5001/setup`. Use the same setting every time you run
 
 ## Connect to an engine on the same computer
 
-The gateway and execution sidecar run in separate containers, so `127.0.0.1` inside either container is that container itself, not your computer. Both need to reach the engine. The supplied Compose file adds `host.docker.internal` only to the gateway; add the same alias to the sidecar instead of relying on Docker to provide it automatically.
+Azizam runs in containers, so `127.0.0.1` there means the container and not your computer. Use the name `host.docker.internal` instead:
 
-Create `compose.override.yaml` beside `docker-compose.yml` with the following content, or merge this service setting into an existing override:
+| Engine | Address to enter in Azizam |
+| --- | --- |
+| Ollama | `http://host.docker.internal:11434` |
+| An OpenAI-compatible server on port 8080 | `http://host.docker.internal:8080/v1` |
 
-```yaml
-services:
-  litellm:
-    extra_hosts:
-      - "host.docker.internal:host-gateway"
+Most engines listen only to their own computer at first, and the containers cannot reach them. Make the engine listen on all addresses. For Ollama that runs as a service, run `sudo systemctl edit ollama`, add these lines, then run `sudo systemctl restart ollama`:
+
+```ini
+[Service]
+Environment="OLLAMA_HOST=0.0.0.0:11434"
 ```
 
-Apply it from the repository root:
+This also opens the engine to your home network. Use your firewall to limit who can reach it.
+
+Check the path from the container. This prints `200` when it works:
 
 ```sh
-docker compose up -d
+docker compose exec gateway python3 -c "import urllib.request as r; print(r.urlopen('http://host.docker.internal:11434/api/tags', timeout=5).status)"
 ```
-
-Compose automatically reads this override alongside `docker-compose.yml`. Preserve your `AZIZAM_PORT` and network settings when recreating containers.
-
-For example, an engine that listens on port 8080 of your computer has this address:
-
-```text
-http://host.docker.internal:8080/v1
-```
-
-An engine that listens only on the computer's loopback address is not reachable from the container. Make the engine listen on an address the container can reach, and use your firewall to restrict who else can reach it.
 
 If the Compose network conflicts with another network on your computer, set `AZIZAM_DOCKER_SUBNET` and `AZIZAM_DOCKER_GATEWAY` together. See [Configuration](../reference/configuration.md#listener-and-network).
 
@@ -104,6 +102,32 @@ docker compose up -d
 ```
 
 In First run, enter `MY_ENGINE_API_KEY` (the name, not its value) as the engine's key environment variable. Repeat the recreation after changing its value. `AZIZAM_LITELLM_API_KEY` is the gateway-to-sidecar credential; it is not your engine provider key.
+
+## Install without Docker
+
+Video and songs need ComfyUI and its model files. Azizam starts ComfyUI itself, from the folder where you installed it, and it cannot do that from inside a container. Install Azizam directly on the Linux computer that has ComfyUI and the graphics card.
+
+You need Git, [uv](https://docs.astral.sh/uv/getting-started/installation/) and Node.js 22 with npm. Then run:
+
+```sh
+git clone https://github.com/tnunamak/azizam.git
+cd azizam
+npm --prefix web ci
+npm --prefix web run build
+AZIZAM_REQUIREMENTS_FILE=tests/requirements-hermetic.lock AZIZAM_REQUIREMENTS_HASHES=true ./start.sh
+```
+
+Leave the terminal open. When the gateway answers, open `http://127.0.0.1:5000/setup` on the same computer.
+
+An engine on this computer can keep listening only to its own computer. Its address is then `http://127.0.0.1:11434` for Ollama, or `http://127.0.0.1:8080/v1` for a server on port 8080.
+
+To add ComfyUI after the owner account exists:
+
+1. Open **Settings**, then **Engine folders**. Type the full path of the folder ComfyUI is in, and select **Add folder**.
+2. Open **Engines**, select **Add engine**, and choose **Workflow image engine**. Type the ComfyUI folder, the one that holds `main.py`.
+3. Save. Azizam then lists which pictures, video and song workflows this ComfyUI can run, and which model files are missing.
+
+You download the model files yourself. They are large, and each kind of work needs its own.
 
 ## Where your data lives
 

@@ -10,7 +10,6 @@ function mark(href: string): 'page' | 'true' | undefined {
   if (current === href) return 'page';
   const inApi = current.startsWith('/docs/api/');
   const inStart = current === GET_STARTED;
-  if (href === '/examples/') return current.startsWith('/examples/') ? 'true' : undefined;
   if (href === '/docs/api/') return inApi ? 'true' : undefined;
   if (href === '/docs/') return current.startsWith('/docs/') && !inApi && !inStart ? 'true' : undefined;
   return undefined;

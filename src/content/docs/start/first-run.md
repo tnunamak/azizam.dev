@@ -24,20 +24,23 @@ Create the owner account. The owner can configure the gateway and invite other p
 ## 2. Connect your engine
 
 1. Open **Engines**, in the **Gateway** group of the menu, and select **Add engine**.
-2. Enter a name and your engine's OpenAI-compatible base URL. Use an `http://` address that the gateway can reach. For an engine on the same computer, see [Connect to an engine on the same computer](install.md#connect-to-an-engine-on-the-same-computer).
-3. If the engine needs a key, first [configure engine credentials](install.md#configure-engine-credentials) for both the gateway and execution sidecar. Enter that variable's name in **Key environment variable**. Do not paste the key itself.
-4. Select **Test connection**, then add the engine.
-5. On the engine, select **Detect models** to read the engine's models. Map the model name apps will send to the engine's actual model ID. For example, map the public name `my-chat` to the exact ID returned by your engine; do not substitute `my-chat` for that ID unless it really is the engine's ID.
+2. Choose the kind of server. For Ollama, choose **Server with its own model list**. For LM Studio, llama.cpp, vLLM and similar servers, choose **Any OpenAI-compatible server**.
+3. Enter the address. It must work from where the gateway runs. For an engine on the same computer, see [Connect to an engine on the same computer](install.md#connect-to-an-engine-on-the-same-computer). If the engine needs a key, enter the engine's key here, not an app key.
+4. Select **Continue**. The gateway sends a few harmless requests to the engine and shows what it can do. Keep **Chat** ticked.
+5. Select **Continue** again. Keep or change the model names it found. Apps use these names, so write one down.
+6. Select **Continue**, name the engine and select **Add engine**.
 
-This tutorial uses `my-chat` as the model name. It is an example, not a built-in model. Use your own name in the steps below if you chose a different one.
+Home and the model list also show pictures, video and music from the start. They work only after you add an engine for them, so pick your own chat model first.
 
-Check the engine's health settings as well. For an OpenAI-compatible engine, a models endpoint such as `http://host.docker.internal:8080/v1/models` can provide positive health evidence when it returns a non-empty model list. Use your engine's real address and port, and avoid adding `/v1` twice. An unknown health status is not a successful connection; see [Read health status](../operate/engines.md#read-health-status). A real chat reply is still the end-to-end test.
+This tutorial uses `my-chat` as the model name. It is an example, not a built-in model. Use the name you wrote down.
+
+To check it, open **Try**, write a short message and select **Run**. A reply there means the gateway, the model name and the engine work together. If it fails, see [Read health status](../operate/engines.md#read-health-status).
 
 The engine and its model names are settings. You can change or replace them later without changing the gateway.
 
 ## 3. Create an app key
 
-Open **Apps & keys**. Find the app you want to connect, then select **Add key** under it. To make a new app and its key together, select **New app**.
+Open **Apps & keys**. Select **New app**, name it, choose **You** as who it acts for, and select **Create app and key**.
 
 Save the key when it appears. It is shown only once.
 

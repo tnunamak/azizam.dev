@@ -1,185 +1,123 @@
 ---
 import Base from '../layouts/Base.astro';
-import Mark from '../components/Mark.astro';
 import AudioChip from '../components/AudioChip.astro';
 import AppView from '../components/AppView.astro';
-import { GET_STARTED } from '../config';
-import recorded from '../data/recorded.json';
+import { CODE_URL, GET_STARTED } from '../config';
+import made from '../data/made.json';
 import peaks from '../data/audio-peaks.json';
 import '../styles/home.css';
 
-const productDescription =
-  'Azizam is a self-hosted gateway. Point the apps you already use at it. People sign in, apps get a key, and access plans decide which models they may use. Requests run on the engines and providers you choose, and Usage adds up requests, spend and failures.';
+const description =
+  'Azizam is a private website you run at home. Your household makes pictures, videos, songs and speech on it, and your apps use the same AI models with a key.';
 // Names and slugs of the guides in src/content/docs/connect. The build check fails on a link with no page.
 const apps = [
-  ['ChatGPT', 'chatgpt', 'sign in'],
-  ['Claude.ai and Claude Desktop', 'claude-ai', 'sign in'],
-  ['Claude Code', 'claude-code', 'coding'],
-  ['Codex', 'codex', 'coding'],
-  ['Cursor', 'cursor', 'coding'],
-  ['VS Code', 'vscode', 'coding'],
-  ['Open WebUI', 'open-webui', 'chat'],
-  ['LibreChat', 'librechat', 'chat'],
-  ['OpenWhispr', 'openwhispr', 'dictation'],
+  ['ChatGPT', 'chatgpt'],
+  ['Claude', 'claude-ai'],
+  ['Claude Code', 'claude-code'],
+  ['Codex', 'codex'],
+  ['Cursor', 'cursor'],
+  ['VS Code', 'vscode'],
+  ['Open WebUI', 'open-webui'],
+  ['LibreChat', 'librechat'],
+  ['OpenWhispr', 'openwhispr'],
 ];
-const recordedOn = '28 October 2026';
-
-// The chat answer is model output. Keep its line breaks and bold headings, drop nothing else.
-const answerLines = [];
-for (const raw of recorded.chat.answer.split('\n')) {
-  const line = raw.trim();
-  if (!line) continue;
-  const bullet = /^\*\s+/.test(line);
-  const text = bullet ? line.replace(/^\*\s+/, '') : line;
-  const last = answerLines.at(-1);
-  if (bullet) {
-    if (last?.kind === 'ul') last.items.push(text);
-    else answerLines.push({ kind: 'ul', items: [text] });
-  } else {
-    answerLines.push({ kind: 'p', text });
-  }
-}
-// The opening and the first day always show; the rest sit inside the native details.
-const foldedLines = answerLines.slice(0, 3);
-const restLines = answerLines.slice(3);
-// Split on ** so that odd segments render as <strong>.
-const bold = (text) => text.split('**');
-const speechPeaks = peaks['use-speech.mp3'];
-const musicPeaks = peaks['use-music.mp3'];
+const install = `git clone ${CODE_URL}.git
+cd azizam
+docker compose up -d`;
 ---
-<Base title="AI for your people. On your terms. · Azizam" description={productDescription} bodyClass="home">
-  <main id="content" tabindex="-1" class="home">
-    <section class="hero wrap" aria-labelledby="home-title">
-      <div class="hero-head">
-        <div>
-          <p class="eyebrow"><Mark size={22} /> Self-hosted AI gateway</p>
-          <h1 id="home-title">
-            <span class="h1-line">AI for your people.</span>
-            <span class="h1-line h1-accent">On your terms.</span>
-          </h1>
-        </div>
+<Base title="Azizam: AI from your own computer, for the whole household" description={description} bodyClass="home">
+  <main id="content" tabindex="-1">
+    <section class="hero" aria-labelledby="home-title">
+      <div class="hero-grid wrap">
         <div class="hero-copy">
-          <p class="hero-description">Azizam runs the chat, picture, speech and music models you set up, for your household or team. Everyone gets a Library of their own, and you decide what each person and app may use.</p>
+          <h1 id="home-title">AI from your own computer, for the whole household</h1>
+          <p class="hero-description">Azizam is a private website you run at home. Your family makes pictures, videos, songs and speech on it. Your apps use the same models.</p>
           <div class="hero-actions">
-            <a class="btn btn-primary" data-cta href={GET_STARTED}>Read the setup guide</a>
-            <a class="btn btn-secondary" data-cta href="/docs/api/">API guides</a>
+            <a class="btn btn-light" data-cta href="#install">Install Azizam</a>
+            <a class="btn btn-quiet" data-cta href={CODE_URL}>Code on GitHub</a>
           </div>
-          <p class="preview-note">Private preview. Installing it needs an invitation to the code. Joining a gateway needs one from the person who runs it.</p>
+          <p class="hero-note">Free and open source. You need a Linux computer and, for most models, a graphics card.</p>
         </div>
+        <AppView name="home" width={1770} height={1200} phoneWidth={780} phoneHeight={1240} eager alt="The Home page of a demo household in Azizam: a box to describe what you want, buttons for chat, images, video and voice, and the latest pictures below." />
       </div>
-      <AppView name="library" width={2208} height={972} phoneWidth={760} phoneHeight={1029} eager alt="The Library page: ten photographs and sound clips in a grid, grouped by day, with filters for images, video and audio." />
-      <p class="view-note">The Library in a demo household. The pictures and speech in it were made with Azizam. <a href="/docs/use/library/">How the Library works</a></p>
     </section>
 
-    <section id="use" class="chapter wrap split split-top" aria-labelledby="use-title">
-      <div class="split-copy">
-        <h2 id="use-title">Ask it, hear it, play it</h2>
-        <p class="chapter-lede">Use the app in a browser, or keep the apps you have. Either way, the picture, song or answer comes from a model you chose.</p>
-        <div class="listen">
-          <AudioChip src="/media/use-speech.mp3" title="A note read aloud" said={recorded.speech.title} duration={recorded.speech.duration} model={recorded.speech.model} peaks={speechPeaks.peaks} />
-          <AudioChip src="/media/use-music.mp3" title="A short instrumental" duration={recorded.music.duration} model={recorded.music.model} peaks={musicPeaks.peaks} />
-        </div>
-      </div>
-      <figure class="chat">
-        <div class="thread">
-          <p class="bubble bubble-user">{recorded.chat.prompt}</p>
-          <div class="bubble bubble-reply">
-            <div class="reply-folded">
-              {foldedLines.map((line) =>
-                line.kind === 'ul' ? (
-                  <ul>{line.items.map((item) => <li>{bold(item).map((s, i) => (i % 2 ? <strong>{s}</strong> : s))}</li>)}</ul>
-                ) : (
-                  <p>{bold(line.text).map((s, i) => (i % 2 ? <strong>{s}</strong> : s))}</p>
-                ),
-              )}
-            </div>
-            <details class="reply-more">
-              <summary>Read the full answer</summary>
-              {restLines.map((line) =>
-                line.kind === 'ul' ? (
-                  <ul>{line.items.map((item) => <li>{bold(item).map((s, i) => (i % 2 ? <strong>{s}</strong> : s))}</li>)}</ul>
-                ) : (
-                  <p>{bold(line.text).map((s, i) => (i % 2 ? <strong>{s}</strong> : s))}</p>
-                ),
-              )}
-            </details>
-          </div>
-        </div>
-        <figcaption class="view-note">Answered by <code>{recorded.chat.resolved}</code> on the gateway's own machine. All three were made on {recordedOn}.</figcaption>
-      </figure>
-    </section>
-
-    <section id="apps" class="chapter wrap" aria-labelledby="apps-title">
+    <section id="made" class="chapter wrap" aria-labelledby="made-title">
       <div class="chapter-head">
-        <h2 id="apps-title">Works with the apps you already use</h2>
-        <p class="chapter-lede">Most apps need two things: your gateway's address and a key. ChatGPT and Claude.ai sign in instead, if your account there allows custom connectors, and can then use your picture, speech and music models.</p>
+        <h2 id="made-title">Describe it and Azizam makes it</h2>
+        <p class="lede">Everything here was made with Azizam. Under the video and the pictures are the words they were made from.</p>
       </div>
-      <ul class="app-list">
-        {apps.map(([name, slug, what]) => (
-          <li><a href={`/docs/connect/${slug}/`}><span class="app-name">{name}</span> <span class="app-what">{what}</span></a></li>
+      <div class="made">
+        <figure class="made-video">
+          <video controls playsinline preload="none" width="768" height="512" poster="/media/garden-breeze.webp" src="/media/garden-breeze.mp4" aria-label="Three-second video of a vegetable garden in a light wind, with birds chirping"></video>
+          <figcaption>“{made.video.prompt}”</figcaption>
+        </figure>
+        {made.pictures.map((picture) => (
+          <figure>
+            <img src={`/media/${picture.file}`} width="640" height="640" alt={picture.alt} loading="lazy" decoding="async" />
+            <figcaption>“{picture.prompt}”</figcaption>
+          </figure>
         ))}
-      </ul>
-      <p class="view-note">Each guide says where its steps come from. <a href="/docs/connect/">All setup guides</a></p>
+        <div class="made-sound">
+          <AudioChip src="/media/recipe-note.mp3" title="A recipe read aloud" said={made.speech.prompt} duration={made.speech.duration} peaks={peaks['recipe-note.mp3'].peaks} />
+          <AudioChip src="/media/use-music.mp3" title="A short instrumental" duration={made.music.duration} peaks={peaks['use-music.mp3'].peaks} />
+        </div>
+      </div>
     </section>
 
     <section id="share" class="chapter wrap split" aria-labelledby="share-title">
-      <div class="split-copy">
-        <h2 id="share-title">Give everyone their own way in</h2>
-        <p class="chapter-lede">Send an invite link, and they make their own account. Their access plan decides which models they may use. A plan can also set a daily and a monthly budget, shared by everyone on it.</p>
-        <p class="chapter-lede">Each app gets its own key, so you can turn one off without touching the others.</p>
-        <p class="chapter-links"><a href="/docs/concepts/access-plans/">Access plans</a></p>
+      <div>
+        <h2 id="share-title">Everyone gets their own account</h2>
+        <p class="lede">Send an invite link. Each person gets their own Library, and you choose which models they may use. If you add a paid service, you can set a budget for it.</p>
       </div>
-      <AppView name="people" width={1240} height={749} phoneWidth={760} phoneHeight={1017} alt="The People page: five people, each with an access plan such as Builder, Everyone or Teen, and when they were last active." />
+      <AppView name="people" width={1240} height={749} phoneWidth={760} phoneHeight={1017} alt="The People page of a demo household: five people, each with an access plan such as Builder, Everyone or Teen, and when they were last active." />
     </section>
 
-    <section id="how" class="chapter wrap" aria-labelledby="how-title">
-      <div class="chapter-head">
-        <h2 id="how-title">Your own engines. Paid models when you say so.</h2>
-        <p class="chapter-lede">Connect a ChatGPT or Claude plan you already pay for, or a provider's API key. Connecting one gives nobody access: you add it to the plans of the people and apps that may use it.</p>
+    <section id="apps" class="chapter wrap split split-top" aria-labelledby="apps-title">
+      <div>
+        <h2 id="apps-title">Your apps can use it too</h2>
+        <p class="lede">Most apps need two things: your Azizam address and a key. ChatGPT and Claude sign in instead, and can then use your picture, speech and music models if your account there allows custom connectors.</p>
       </div>
-      <ol class="flow">
-        <li><span class="flow-name">Your apps and people</span> Each one asks with its own key or sign-in.</li>
-        <li><span class="flow-name">Azizam</span> It checks the key and the access plan, then passes the request on.</li>
-        <li><span class="flow-name">Your engines</span> The one you chose answers. A paid provider answers only if the plan allows it.</li>
-      </ol>
-      <p class="chapter-links"><a href="/docs/concepts/providers-and-spend/">Providers and spend</a></p>
-    </section>
-
-    <section id="understand" class="chapter wrap split split-flip" aria-labelledby="understand-title">
-      <div class="split-copy">
-        <h2 id="understand-title">See what it did, and what it cost</h2>
-        <p class="chapter-lede">Usage adds up requests, spend and failures for the month. Where a receipt is kept, it shows which app asked, which model answered, where it ran and what it cost, when the cost is known.</p>
-        <p class="chapter-links"><a href="/docs/concepts/receipts-and-usage/">Receipts and usage</a></p>
-      </div>
-      <AppView name="usage" width={1240} height={771} phoneWidth={828} phoneHeight={566} alt="The Usage page for a demo household: about a thousand requests, two dollars spent, some 25 media items and 5 failed requests this month, above a bar chart of requests by day." />
-    </section>
-
-    <section id="developers" class="chapter wrap" aria-labelledby="developers-title">
-      <div class="chapter-head">
-        <h2 id="developers-title">Build on the APIs you know</h2>
-        <p class="chapter-lede">Use a key from your gateway with an OpenAI-compatible client, and a model name your gateway serves. <code>GET /v1/models</code> lists them.</p>
-      </div>
-      <pre class="snippet" tabindex="0" aria-label="Example chat request"><code>{`curl http://127.0.0.1:5000/openai/v1/chat/completions \\
-  -H "Authorization: Bearer $AZIZAM_API_KEY" \\
-  -H "Content-Type: application/json" \\
-  -d '{"model": "current-fast", "messages": [{"role": "user", "content": "Plan a 20-minute dinner for four."}], "max_tokens": 300}'`}</code></pre>
-      <dl class="routes">
-        <div><dt>OpenAI-compatible</dt><dd><code>/openai/v1</code></dd></div>
-        <div><dt>Anthropic Messages</dt><dd><code>/anthropic/v1/messages</code></dd></div>
-        <div><dt>Ollama-compatible</dt><dd><code>/ollama/api</code></dd></div>
-        <div><dt>MCP for agents</dt><dd><code>/mcp</code></dd></div>
-      </dl>
-      <p class="chapter-links"><a href="/docs/api/">API guides</a> list each route's supported methods and limits. <a href="/docs/start/install/">Setup guide</a></p>
-    </section>
-
-    <section id="limits" class="chapter wrap" aria-labelledby="limits-title">
-      <h2 id="limits-title">Before you rely on it</h2>
-      <ul class="facts">
-        <li>You supply and maintain your engines and model files. Azizam connects to them; it does not install them.</li>
-        <li>Compatibility depends on the route. The <a href="/docs/api/">API guides</a> list supported methods and their limits.</li>
-        <li>Spend caps use recorded spend. Requests already running can exceed a cap before their final cost is known. Set a provider credit limit too.</li>
-        <li>You run the host, including updates, backups, and HTTPS for access from other devices.</li>
+      <ul class="app-list">
+        {apps.map(([name, slug]) => <li><a href={`/docs/connect/${slug}/`}>{name}</a></li>)}
+        <li><a href="/docs/connect/">All apps</a></li>
       </ul>
+    </section>
+
+    <section id="install" class="install" aria-labelledby="install-title">
+      <div class="wrap split split-top">
+        <div>
+          <h2 id="install-title">Install it</h2>
+          <p>Azizam does not install these for you.</p>
+          <ul class="needs">
+            <li><strong>A Linux computer with Docker</strong> Mac and Windows are not tested.</li>
+            <li><strong>A model server for chat</strong> Ollama, LM Studio, llama.cpp or a similar one. It can run on another computer.</li>
+            <li><strong>For video and songs, ComfyUI and a strong graphics card</strong> Azizam cannot start ComfyUI from inside Docker, so use the <a href={`${GET_STARTED}#install-without-docker`}>install without Docker</a>.</li>
+          </ul>
+        </div>
+        <div>
+          <div class="command">
+            <pre tabindex="0" aria-label="Install commands"><code>{install}</code></pre>
+            <button type="button" class="command-copy" data-copy hidden>Copy commands</button>
+          </div>
+          <p>The first start takes a few minutes. Then open <code>http://127.0.0.1:5000/setup</code> on the same computer and create your account.</p>
+          <a class="btn btn-light" href={GET_STARTED}>Follow the install guide</a>
+          <p class="young">Azizam is young. There is no numbered release yet, so you install the newest code. Updates, backups and access from outside your home are yours to look after.</p>
+        </div>
+      </div>
     </section>
   </main>
 </Base>
+
+<script>
+  const button = document.querySelector<HTMLButtonElement>('[data-copy]');
+  const code = document.querySelector('.command code');
+  if (button && code && navigator.clipboard) {
+    button.hidden = false;
+    button.addEventListener('click', async () => {
+      await navigator.clipboard.writeText(code.textContent ?? '');
+      button.textContent = 'Copied';
+      setTimeout(() => { button.textContent = 'Copy commands'; }, 2000);
+    });
+  }
+</script>

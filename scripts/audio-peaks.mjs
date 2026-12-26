@@ -8,7 +8,7 @@ import { promisify } from 'node:util';
 const run = promisify(execFile);
 const BARS = 48;
 const RATE = 8000;
-const clips = ['use-speech.mp3', 'use-music.mp3'];
+const clips = ['recipe-note.mp3', 'use-music.mp3'];
 const out = {};
 
 for (const clip of clips) {
