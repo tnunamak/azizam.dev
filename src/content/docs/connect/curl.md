@@ -9,9 +9,6 @@ Use these settings to configure curl as a Client for your gateway.
 
 ## Key setup
 
-**Status:** documented
-**Checked:** 2026-10-13
-
 ### Settings
 
 - **URL:** `https://<your gateway>/openai/v1/chat/completions`

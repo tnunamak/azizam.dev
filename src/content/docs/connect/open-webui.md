@@ -9,9 +9,6 @@ Use these settings to configure Open WebUI as a Client for your gateway.
 
 ## Key setup
 
-**Status:** documented
-**Checked:** 2026-10-13
-
 ### Settings
 
 - **URL:** `https://<your gateway>/openai/v1`
@@ -32,9 +29,6 @@ Source: [Open WebUI's own documentation](<https://docs.openwebui.com/getting-sta
 
 When several people use one Open WebUI, it has one key, so the gateway does not know who made a picture. You can let Open WebUI say who is signed in there. If that person's email address matches exactly one person in the gateway, the pictures, videos and audio they make are then in their own Library, and in no one else's.
 
-**Status:** documented
-**Checked:** 2026-12-22
-
 ### Before you start
 
 - Open WebUI 0.9.6 or later.
@@ -53,9 +47,6 @@ When several people use one Open WebUI, it has one key, so the gateway does not 
 If an email address matches no one here, or more than one person, the request still runs, and the file is in no one's Library. Creations made before you turned this on stay as they were. The app keeps its own access plan and budget.
 
 ## MCP setup
-
-**Status:** documented
-**Checked:** 2026-10-13
 
 **Authentication:** Sign in or use a Key.
 

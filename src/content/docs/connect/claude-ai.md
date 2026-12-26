@@ -9,9 +9,6 @@ Use these settings to configure Claude.ai and Claude Desktop as a Client for you
 
 ## MCP setup
 
-**Status:** documented
-**Checked:** 2026-10-13
-
 **Authentication:** Sign in.
 
 ### Settings

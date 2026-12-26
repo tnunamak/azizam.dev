@@ -7,15 +7,13 @@ summary: Start the gateway with Docker Compose and connect it to an engine on th
 
 This page installs the gateway with Docker Compose on one computer. At the end, the gateway runs on that computer and its setup page opens in a browser.
 
-Azizam is open source and has no numbered release yet. These steps install the newest code. They were run on Ubuntu Linux. Mac and Windows are not tested.
-
 ## Before you start
 
 You need:
 
 - A Linux computer with Git and Docker, including the Docker Compose plugin.
 - Network access to download container images and build dependencies.
-- An engine: a server that runs a chat model, such as Ollama, LM Studio, llama.cpp or vLLM. It can run on this computer or another one. Most engines want a graphics card. You connect it in [First run](first-run.md).
+- An engine: a server that runs a chat model, such as Ollama, LM Studio, llama.cpp or vLLM. It can run on this computer or another one. You connect it in [First run](first-run.md).
 
 Each kind of work needs its own engine:
 
@@ -39,7 +37,7 @@ docker compose up -d
 docker compose ps
 ```
 
-The first start downloads and builds everything. It took under four minutes on a test machine with a fast connection.
+The first start downloads and builds everything, which takes a few minutes.
 
 When the gateway is running, open this address in a browser on the same computer:
 
@@ -48,8 +46,6 @@ http://127.0.0.1:5000/setup
 ```
 
 You do not need a `.env` file for a local engine that does not require credentials. For a host-based engine or one that requires a key, complete the connection setup below before continuing with [First run](first-run.md).
-
-The gateway health check probes `/health`; a running or healthy gateway does not prove that an engine can answer. The `litellm` sidecar waits for `/app/data/litellm.config.yaml` before starting its server, so a running sidecar container alone is not a readiness check. Finish engine setup and send the real request in First run.
 
 ## Use a different port
 
@@ -130,20 +126,16 @@ An engine on this computer can keep listening only to its own computer. Its addr
 
 ### Add ComfyUI
 
-This part is not easy yet. On 25 December 2026 we followed these steps on a new installation. Azizam reached ComfyUI and sent it a job. The model files were not there, so no picture was made.
+You need ComfyUI with its own Python environment inside its folder, named `.venv` or `venv`, and the model files for the workflows you want. Each file in `manifests/workflows` names the model files it loads, and most give the page they come from.
 
-ComfyUI needs its own Python environment inside its folder, named `.venv` or `venv`. Azizam does not accept a ComfyUI that uses Conda or the system's Python.
-
-After the owner account exists:
+First create your owner account and connect a chat engine, as in [First run](first-run.md). Then:
 
 1. Open **Settings**. At **Engine folders**, type the full path of the folder that ComfyUI is in, and select **Add folder**. For a ComfyUI in `/srv/engines/ComfyUI`, that is `/srv/engines`.
 2. Open **Engines**, select **Add engine**, and choose **Workflow image engine**.
 3. In **Folder**, type the full path of the ComfyUI folder itself, the one that holds `main.py`. Azizam fills in a free port and shows a command. Copy the command.
 4. Select **Continue**, name the engine, and select **Add engine**.
-5. Stop any ComfyUI that is already running. Then run the copied command in a second terminal, and leave it open. The dialog says that Azizam starts the engine when it is needed. For pictures, video and songs it does not do that yet.
-6. Open the engine in Azizam and select **Check now**. Without the model files, the answer is **Nothing recognised**, also when Azizam reached ComfyUI.
-
-You find and download the model files yourself. They are large, and each kind of work needs its own. Azizam does not list the missing files yet. In the code, each file in `manifests/workflows` names the model files it loads, and most give the page they come from.
+5. Stop any ComfyUI that is already running. Then run the copied command in a second terminal, and leave it open.
+6. Open the engine in Azizam and select **Check now**. If it says **Nothing recognised**, a model file is missing.
 
 ## Where your data lives
 

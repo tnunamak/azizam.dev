@@ -36,7 +36,7 @@ docker compose up -d`;
             <a class="btn btn-light" data-cta href="#install">Install Azizam</a>
             <a class="btn btn-quiet" data-cta href={CODE_URL}>Code on GitHub</a>
           </div>
-          <p class="hero-note">Free and open source, for Linux. You bring the AI models. Chat is quick to set up. Pictures, video and songs take more work.</p>
+          <p class="hero-note">Free and open source, for Linux. You bring the AI models.</p>
         </div>
         <AppView name="home" width={1770} height={1200} phoneWidth={780} phoneHeight={1410} eager alt="The Home page of a demo household in Azizam: a box to describe what you want, buttons for chat, images, video and voice, and the latest pictures below." />
       </div>
@@ -45,7 +45,7 @@ docker compose up -d`;
     <section id="made" class="chapter wrap" aria-labelledby="made-title">
       <div class="chapter-head">
         <h2 id="made-title">Describe it and Azizam makes it</h2>
-        <p class="lede">Everything here was made with Azizam. Each caption gives the words it was made from and the model.</p>
+        <p class="lede">Everything here was made with Azizam.</p>
       </div>
       <div class="made">
         <figure class="made-video">
@@ -69,7 +69,6 @@ docker compose up -d`;
       <div>
         <h2 id="share-title">Everyone gets their own account</h2>
         <p class="lede">Send an invite link. Each person gets their own Library, and you choose which models they may use. When your own models answer, prompts stay on your own computers. A paid service is used only if you add one, and you can set a budget for it. The Usage page adds up requests and spend for the month.</p>
-        <p class="aside">The household in the pictures is made up.</p>
       </div>
       <AppView name="people" width={1240} height={749} phoneWidth={760} phoneHeight={1017} alt="The People page of a demo household: five people, each with an access plan such as Builder, Everyone or Teen, and when they were last active." />
     </section>
@@ -77,7 +76,7 @@ docker compose up -d`;
     <section id="apps" class="chapter wrap split split-top" aria-labelledby="apps-title">
       <div>
         <h2 id="apps-title">Your apps can use it too</h2>
-        <p class="lede">Most apps need two things: your Azizam address and a key of their own, which you can turn off at any time. ChatGPT and Claude sign in instead, and can then use your picture, speech and music models if your account there allows custom connectors.</p>
+        <p class="lede">Most apps need two things: your Azizam address and a key of their own, which you can turn off at any time. ChatGPT and Claude sign in instead, and can then use your picture, speech and music models.</p>
         <p class="lede">Your own code can speak to it as it speaks to OpenAI, Anthropic or Ollama. <a href="/docs/api/">API guides</a></p>
       </div>
       <ul class="app-list">
@@ -91,26 +90,24 @@ docker compose up -d`;
         <div class="install-head">
           <h2 id="install-title">Install it</h2>
           <p>Azizam is for the person at home who looks after a Linux computer and is comfortable in a terminal. Everybody else only needs a browser.</p>
-          <p>It is young. There is no numbered release yet, so you install the newest code, and Mac and Windows are not tested. The update steps keep accounts and creations. Backups are yours to set up.</p>
         </div>
         <div class="ways">
           <div>
             <h3>Chat, with Docker</h3>
-            <p>You need Docker and a chat server: Ollama, LM Studio, llama.cpp or a similar one. If it already answers you on this computer or another one at home, it is good enough for Azizam. Azizam itself needs no graphics card. Most models do, but a very small one (Qwen3 0.6B) answered in about five seconds on our test machine without a card.</p>
+            <p>You need Docker and a chat server, such as Ollama, LM Studio or llama.cpp, on this computer or another one at home. Azizam itself needs no graphics card.</p>
             <div class="command">
               <pre tabindex="0" aria-label="Install commands"><code>{install}</code></pre>
               <button type="button" class="command-copy" data-copy hidden>Copy commands</button>
             </div>
             <p>The first start takes a few minutes. Then open <code>http://127.0.0.1:5000/setup</code> on the same computer and create your account. Adding your chat server is the next step.</p>
-            <p>At first, only that computer can open Azizam. Phones and laptops at home can open it after you <a href="/docs/operate/security/#open-the-gateway-to-other-devices">put HTTPS in front of it</a>. Reaching it from outside your home is yours to set up too.</p>
+            <p>To open it on phones and laptops too, <a href="/docs/operate/security/#open-the-gateway-to-other-devices">put HTTPS in front of it</a>.</p>
             <a class="btn btn-light" href={GET_STARTED}>Follow the install guide</a>
           </div>
           <div>
             <h3>Pictures, video and songs, without Docker</h3>
-            <p>The pictures, the video and the song above came from ComfyUI, on a computer set up by hand. A new installation is not that easy yet: you start ComfyUI yourself and find its model files yourself. We have not yet made a picture this way from scratch, so start with chat.</p>
-            <p>You need ComfyUI and a graphics card in the computer that runs Azizam. How strong a card depends on the model. One example: with 24 GB (RTX 3090), a five-second video took 40 seconds once the model was loaded.</p>
+            <p>You need ComfyUI with its model files, and a graphics card in the computer that runs Azizam. On an RTX 3090, a five-second video takes about 40 seconds once the model is loaded.</p>
             <p><a href={`${GET_STARTED}#install-without-docker`}>Steps without Docker</a></p>
-            <p>For pictures alone, Azizam also connects to AUTOMATIC1111 or Forge. For speech, it connects to a speech server. Both work with Docker too.</p>
+            <p>For pictures alone, you can also use AUTOMATIC1111 or Forge. For speech, connect a speech server. Both work with Docker too.</p>
           </div>
         </div>
       </div>

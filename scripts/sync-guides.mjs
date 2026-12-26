@@ -102,16 +102,13 @@ function renderSources(clientName, docs) {
   );
 }
 
-function renderSection(client, kind, guide, checked) {
+function renderSection(client, kind, guide) {
   const fields = [...(guide.fields ?? [])];
   if (kind === 'mcp' && !fields.some((field) => field.value.includes('{mcp_url}'))) {
     fields.unshift({ label: 'Server URL', value: '{mcp_url}' });
   }
   const lines = [
     '## ' + (kind === 'key' ? 'Key setup' : 'MCP setup'),
-    '',
-    '**Status:** ' + guide.status,
-    '**Checked:** ' + (guide.checked ?? checked),
     '',
   ];
 
@@ -150,7 +147,7 @@ function renderSection(client, kind, guide, checked) {
   return lines;
 }
 
-function renderClient(client, checked) {
+function renderClient(client) {
   const lines = [
     '---',
     'title: ' + JSON.stringify('Connect ' + client.name),
@@ -162,12 +159,12 @@ function renderClient(client, checked) {
     'Use these settings to configure ' + client.name + ' as a Client for your gateway.',
     '',
   ];
-  if (client.key) lines.push(...renderSection(client, 'key', client.key, checked));
-  if (client.mcp) lines.push(...renderSection(client, 'mcp', client.mcp, checked));
+  if (client.key) lines.push(...renderSection(client, 'key', client.key));
+  if (client.mcp) lines.push(...renderSection(client, 'mcp', client.mcp));
   return lines.join('\n').trimEnd() + '\n';
 }
 
-function renderIndex(clients, checked) {
+function renderIndex(clients) {
   const url = markdownInline('https://<your gateway>/openai/v1');
   const key = markdownInline('<your key>');
   const model = markdownInline('<model name>');
@@ -182,8 +179,6 @@ function renderIndex(clients, checked) {
     'Connecting means configuring a Client, the program you set up, such as Open WebUI. An App is the thing that connects to your gateway. A Key is the secret an app uses.',
     '',
     'The examples use ' + url + ', ' + key + ', and ' + model + '. Replace them with values for your gateway and App.',
-    '',
-    '**Guide data checked:** ' + checked,
     '',
     '## Client guides',
     '',
@@ -219,11 +214,11 @@ if (unexpectedFiles.length) {
 
 await mkdir(docsDir, { recursive: true });
 for (const client of source.apps) {
-  const content = renderClient(client, source.checked);
+  const content = renderClient(client);
   assertSafePage(client.id, content);
   await writeFile(join(docsDir, client.id + '.md'), content);
 }
-const index = renderIndex(source.apps, source.checked);
+const index = renderIndex(source.apps);
 assertSafePage('index', index);
 await writeFile(join(docsDir, 'index.md'), index);
 

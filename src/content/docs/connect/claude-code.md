@@ -9,9 +9,6 @@ Use these settings to configure Claude Code as a Client for your gateway.
 
 ## Key setup
 
-**Status:** documented
-**Checked:** 2026-10-13
-
 ### Settings
 
 - **ANTHROPIC_BASE_URL:** `https://<your gateway>/anthropic`
@@ -36,9 +33,6 @@ claude
 Source: [Claude Code's own documentation](<https://code.claude.com/docs/en/llm-gateway-connect>)
 
 ## MCP setup
-
-**Status:** documented
-**Checked:** 2026-10-13
 
 **Authentication:** Sign in or use a Key.
 
