@@ -11,8 +11,6 @@ An entry can show its model, workflow, time, size, source and how long it took, 
 
 ## What the gateway keeps
 
-Retention periods and download-link expiry have not been verified for this release. Keep your own backups and confirm the instance's retention settings before relying on stored history.
-
 | Data | How long |
 | --- | --- |
 | Creations, jobs, job events and saved conversations | No automatic time limit. |

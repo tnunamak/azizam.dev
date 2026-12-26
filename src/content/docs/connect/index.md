@@ -9,8 +9,6 @@ Connecting means configuring a Client, the program you set up, such as Open WebU
 
 The examples use `https://<your gateway>/openai/v1`, `<your key>`, and `<model name>`. Replace them with values for your gateway and App.
 
-**Guide data checked:** 2026-10-13
-
 ## Client guides
 
 - [Open WebUI](./open-webui.md)

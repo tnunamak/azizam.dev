@@ -36,7 +36,7 @@ Azizam does not download or install models. What you can do depends on the engin
 
 ## Before you rely on it
 
-- A route that accepts a vendor's API format does not mean that every feature of that API works. Each page under [Build with the API](api/index.md) lists its limits.
+- Each page under [Build with the API](api/index.md) lists the features that route supports.
 - A local model that is down does not silently become a paid request. Paid providers need explicit setup and permission. See [Providers and spend](concepts/providers-and-spend.md).
 - You run the computer. Updates, backups and HTTPS for other devices are your responsibility. See [Upgrade and back up](operate/upgrade-and-backup.md) and [Security](operate/security.md).
 

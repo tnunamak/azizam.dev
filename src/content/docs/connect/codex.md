@@ -9,9 +9,6 @@ Use these settings to configure Codex as a Client for your gateway.
 
 ## Key setup
 
-**Status:** documented
-**Checked:** 2026-10-13
-
 ### Settings
 
 - **base_url:** `https://<your gateway>/openai/v1`

@@ -9,9 +9,6 @@ Use these settings to configure Cursor as a Client for your gateway.
 
 ## Key setup
 
-**Status:** unverified
-**Checked:** 2026-10-13
-
 ### Settings
 
 - **OpenAI API Key:** `<your key>`
@@ -30,9 +27,6 @@ Use these settings to configure Cursor as a Client for your gateway.
 Source: [Cursor's own documentation](<https://cursor.com/help/models-and-usage/api-keys>)
 
 ## MCP setup
-
-**Status:** documented
-**Checked:** 2026-10-13
 
 **Authentication:** Sign in or use a Key.
 

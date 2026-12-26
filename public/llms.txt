@@ -2,7 +2,7 @@
 
 Azizam is a private AI website you run at home. It puts the models you run, and any paid providers you choose, behind one OpenAI-compatible address, with an account for each person and a key for each app.
 
-Open source, Apache License 2.0. No numbered release yet. Azizam does not install engines or models. This site is static and is not an AI API endpoint.
+Open source, Apache License 2.0, for Linux. You connect the engines you run, such as Ollama.
 
 - Code: https://github.com/tnunamak/azizam
 - Setup guide: /docs/start/install/

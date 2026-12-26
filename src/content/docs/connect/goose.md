@@ -9,9 +9,6 @@ Use these settings to configure Goose as a Client for your gateway.
 
 ## MCP setup
 
-**Status:** documented
-**Checked:** 2026-10-13
-
 **Authentication:** Sign in or use a Key.
 
 ### Settings

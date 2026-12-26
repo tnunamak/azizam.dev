@@ -5,8 +5,6 @@ summary: How category rules add restrictions on top of access plans.
 
 # Categories
 
-Category enforcement has not been verified for this release. Do not rely on the coverage, revision-matching or failure behavior described below as a security guarantee.
-
 Categories let the owner describe policy in their own words, as data. For example, an owner could create a category for a group of people and say which models it may use. That is an example, not a built-in rule.
 
 The category check runs after the access plan allows a request. It can only make the decision stricter. It never allows a request that the plan refused.
@@ -14,7 +12,8 @@ The category check runs after the access plan allows a request. It can only make
 ## When category rules apply
 
 - With no active category policy, categories add no restrictions.
-- A request is governed when its person or its app is listed in the active policy. People and apps that are not listed keep the access plan's decision.
+- A model or workflow in one or more categories can be used only when the access plans of both the person and the app include all of those categories. For everybody else it is refused and hidden. Only the owner, acting as themself, is exempt.
+- The policy can also list people and apps with rules of their own. A request is governed by those rules when its person or its app is listed. For people and apps that are not listed, only the category check above is added to the access plan.
 - A governed request needs a category plan that covers both its person and its app, and an entry for the requested workflow or model. Missing coverage refuses the request.
 
 ## How a model is matched

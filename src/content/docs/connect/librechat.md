@@ -9,9 +9,6 @@ Use these settings to configure LibreChat as a Client for your gateway.
 
 ## Key setup
 
-**Status:** documented
-**Checked:** 2026-10-13
-
 ### Settings
 
 - **baseURL:** `https://<your gateway>/openai/v1`
@@ -41,9 +38,6 @@ endpoints:
 Source: [LibreChat's own documentation](<https://www.librechat.ai/docs/configuration/librechat_yaml/object_structure/custom_endpoint>)
 
 ## MCP setup
-
-**Status:** documented
-**Checked:** 2026-10-13
 
 **Authentication:** Sign in or use a Key.
 

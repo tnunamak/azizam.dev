@@ -20,7 +20,7 @@
 .btn-light:hover { background: var(--copper-tint); }
 .btn-quiet { color: #fff; border: 1px solid rgb(255 255 255 / .6); }
 .btn-quiet:hover { background: rgb(255 255 255 / .12); }
-.hero-note { margin: 20px 0 0; max-width: 44ch; font-size: 16px; line-height: 1.5; }
+.hero-note { margin: 20px 0 0; max-width: 44ch; font-size: 16px; line-height: 1.5; text-wrap: balance; }
 
 /* Pictures of the app */
 .app-view { display: block; min-width: 0; }
@@ -41,7 +41,6 @@
 .made .made-video video { aspect-ratio: 768 / 512; object-fit: cover; }
 .made figcaption { margin-top: 12px; max-width: 62ch; color: var(--muted); font-size: 15px; line-height: 1.45; }
 .made .words { display: block; margin-bottom: 4px; }
-.home .aside { margin: 12px 0 0; color: var(--muted); font-size: 15px; }
 .made-sound { grid-column: span 4; display: grid; gap: 16px; align-content: start; }
 
 .app-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 32px; margin: 0; padding: 0; list-style: none; }
