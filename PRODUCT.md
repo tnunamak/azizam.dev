@@ -12,13 +12,13 @@ Astro static output with Tailwind. Deployed to GitHub Pages at https://azizam.de
 Owners hosting AI engines, members connecting their existing apps, builders using vendor SDKs, and contributors extending workflows and providers.
 
 ## Product Purpose
-Your own AI provider. One endpoint and key for existing clients, running on the owner's hardware with explicitly chosen remote providers.
+A private AI website for a household, on the owner's hardware. The same models serve existing apps through one address and a key, with remote providers only where the owner chooses them.
 
 ## Positioning
 Compatible protocol facades with local-first execution, access policies, typed workflows, and inspectable receipts.
 
 ## Capabilities and Constraints
-Chat, images, video, speech, transcription, decisions, embeddings and rerank depend on configured engines and providers. Site claims must track implementation evidence. No engine installation claim. No unsupported SDK method coverage claim. Gateway repository and live services are read-only. Name is centralized and matches the app product identity. The gateway repository is private: the site shows no clone command, and Quick start carries an Early access block. UNVERIFIED: the early-access contact in src/config.ts is a placeholder. Noindex and no announcements until launch.
+Chat, images, video, speech, transcription, decisions, embeddings and rerank depend on configured engines and providers. Site claims must track implementation evidence. No engine installation claim. No unsupported SDK method coverage claim. Gateway repository and live services are read-only. Name is centralized and matches the app product identity. The code is public under Apache-2.0 with no numbered release: the home page shows the clone command and says what a newcomer must bring. Noindex and no announcements until launch.
 
 ## Brand Commitments
 Brief sets craft references: t3.codes, claude.com/product/claude-code. Restraint, typography, space. The mark is the copper curl. No testimonials, stars, or user counts.

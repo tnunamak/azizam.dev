@@ -7,12 +7,14 @@ const mark = readFileSync(new URL('../src/components/Mark.astro', import.meta.ur
 const small = readFileSync(new URL('../public/favicon.svg', import.meta.url), 'utf8').match(/<path d="([^"]+)"/)[1];
 const svg = (d, size, color) => `<svg width="${size}" height="${size}" viewBox="0 0 48 48" fill="${color}"><path d="${d}"/></svg>`;
 
-const og = `<html><body style="margin:0;width:1200px;height:630px;background:#f3f6f6;color:#10232a;font-family:system-ui,-apple-system,'Segoe UI',sans-serif;display:flex;flex-direction:column;justify-content:center;padding:0 96px;box-sizing:border-box">
-<div style="display:flex;align-items:center;gap:20px;font-size:40px;font-weight:650">${svg(mark, 72, '#c4532b')}Azizam</div>
-<div style="margin-top:48px;font-size:84px;line-height:1.05;font-weight:750;letter-spacing:-.02em;max-width:980px"><span style="color:#c4532b">Your own</span> AI gateway, shared on your terms.</div>
-<div style="margin-top:36px;font-size:30px;color:#3d4f55">Self-hosted. One address, a key and a plan for everyone.</div>
+const font = readFileSync(new URL('../public/fonts/hanken-grotesk-latin-wght-normal.woff2', import.meta.url)).toString('base64');
+const shot = readFileSync(new URL('../public/images/app/home-light.webp', import.meta.url)).toString('base64');
+const og = `<html><style>@font-face{font-family:H;src:url(data:font/woff2;base64,${font});font-weight:100 900}</style><body style="margin:0;width:1200px;height:630px;background:#b54820;color:#fff;font-family:H;overflow:hidden;position:relative">
+<div style="position:absolute;left:72px;top:64px;display:flex;align-items:center;gap:14px;font-size:36px;font-weight:650">${svg(mark, 56, '#fff')}Azizam</div>
+<div style="position:absolute;left:72px;top:176px;width:540px;font-size:68px;line-height:1.03;font-weight:750;letter-spacing:-.028em">Share your home AI with the whole household</div>
+<img src="data:image/webp;base64,${shot}" style="position:absolute;left:660px;top:92px;height:560px;border-radius:14px 0 0 0">
 </body></html>`;
-const touch = `<html><body style="margin:0;width:180px;height:180px;background:#f3f6f6;display:grid;place-items:center">${svg(small, 140, '#c4532b')}</body></html>`;
+const touch = `<html><body style="margin:0;width:180px;height:180px;background:#b54820;display:grid;place-items:center">${svg(small, 140, '#fff')}</body></html>`;
 
 const browser = await chromium.launch({ executablePath: '/usr/bin/google-chrome', headless: true, args: ['--no-sandbox'] });
 try {
@@ -20,6 +22,7 @@ try {
   for (const [html, width, height, file] of [[og, 1200, 630, 'og.png'], [touch, 180, 180, 'apple-touch-icon.png']]) {
     const page = await browser.newPage({ viewport: { width, height } });
     await page.setContent(html);
+    await page.evaluate(() => document.fonts.ready);
     await page.screenshot({ path: new URL(`../public/${file}`, import.meta.url).pathname });
     await page.close();
   }

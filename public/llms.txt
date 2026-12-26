@@ -1,10 +1,11 @@
 # Azizam
 
-Azizam is a self-hosted AI gateway. It puts the AI engines you run, and any paid providers you choose, behind one OpenAI-compatible address, with its own key, access plan and spend cap for each person and app.
+Azizam is a private AI website you run at home. It puts the models you run, and any paid providers you choose, behind one OpenAI-compatible address, with an account for each person and a key for each app.
 
-Unlisted prelaunch preview. Azizam is in private preview. This site is static and is not an AI API endpoint.
+Open source, Apache License 2.0. No numbered release yet. Azizam does not install engines or models. This site is static and is not an AI API endpoint.
 
-- Examples (real recorded requests): /examples/
+- Code: https://github.com/tnunamak/azizam
+- Setup guide: /docs/start/install/
 - Documentation: /docs/
 - API guide (OpenAI, Anthropic, Ollama, A1111 shapes; media jobs; MCP): /docs/api/
-- Setup guide: /docs/start/install/
+- Examples (request shapes to copy): /examples/

@@ -1,128 +1,92 @@
-.home { padding-top: 0; }
+/* The home page. The copper of the mark fills the header and the hero; the rest is plain ground. */
+.home .site-header { background: var(--copper); border-bottom: 0; color: #fff; }
+.home .site-header .brand, .home .site-header .brand .mark, .home .site-nav a { color: #fff; }
+.home .site-disclosure summary { border-color: rgb(255 255 255 / .6); }
+.home .site-disclosure nav { color: var(--text); }
+.home .site-header :focus-visible, .hero :focus-visible, .install :focus-visible { outline-color: #fff; }
 
-/* Hero: the promise on the left, what it is on the right, and the product under both. */
-.hero { padding-top: 56px; }
-.hero-head { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: end; gap: 24px 64px; margin-bottom: 40px; }
-.home .eyebrow { display: flex; align-items: center; gap: 10px; margin: 0 0 18px; color: var(--muted); }
-.home .eyebrow .mark { color: var(--brand); flex: none; }
-.hero h1 {
-  margin: 0;
-  font-family: var(--display);
-  font-size: clamp(44px, 5vw, 68px);
-  font-weight: 430;
-  line-height: 1.02;
-  letter-spacing: -.025em;
-}
-.h1-line { display: block; }
-.h1-accent { color: var(--accent); }
-.hero-description { max-width: 48ch; margin: 0; font-size: 18px; line-height: 1.5; }
-.hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 24px; margin-top: 20px; }
-.hero-actions .btn { min-height: 48px; padding: 11px 18px; font-size: 15px; }
-.hero-actions .btn-secondary { padding-inline: 0; }
-.preview-note { margin: 12px 0 0; color: var(--muted); font-size: var(--type-small); line-height: 1.45; }
+.home h1, .home h2 { margin: 0; text-wrap: balance; font-weight: 750; letter-spacing: -.028em; }
+.home h1 { font-size: clamp(40px, 4.6vw, 66px); line-height: 1.02; }
+.home h2 { font-size: clamp(31px, 3.2vw, 44px); line-height: 1.08; }
+.home .lede { margin: 16px 0 0; max-width: 56ch; font-size: 18px; line-height: 1.55; }
 
-.chapter { margin-top: 112px; }
-.home h2 { margin: 0; max-width: 20ch; font-family: var(--display); font-size: 40px; font-weight: 430; line-height: 44px; letter-spacing: -.02em; text-wrap: balance; }
-.chapter-lede { max-width: 58ch; margin: 0; color: var(--muted); }
-.chapter-lede code { white-space: nowrap; }
-/* A chapter opens with its claim on the left and the explanation on the right. */
-.chapter-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px 48px; align-items: end; }
+/* Hero: the copy, with the app beside it running off the right edge */
+.hero { overflow: hidden; background: var(--copper); color: #fff; }
+.hero-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 64px; align-items: start; padding-block: 56px 0; }
+.hero-copy { padding-block: 24px 72px; }
+.hero-description { margin: 24px 0 0; font-size: 20px; line-height: 1.5; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+.btn-light { background: #fff; color: var(--copper-deep); border: 1px solid #fff; }
+.btn-light:hover { background: var(--copper-tint); }
+.btn-quiet { color: #fff; border: 1px solid rgb(255 255 255 / .6); }
+.btn-quiet:hover { background: rgb(255 255 255 / .12); }
+.hero-note { margin: 20px 0 0; max-width: 44ch; font-size: 16px; line-height: 1.5; }
 
-/* Views of the app: the page's main evidence. */
+/* Pictures of the app */
 .app-view { display: block; min-width: 0; }
-.app-view img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: var(--radius); }
-.chapter-head + .app-view { margin-top: 32px; }
-.view-note { margin: 12px 0 0; color: var(--muted); font-size: var(--type-small); line-height: 1.5; }
-.view-note a, .chapter-links a { font-weight: 550; }
+.app-view img { display: block; width: 100%; height: auto; border-radius: 12px; }
+.hero .app-view { align-self: end; margin-right: calc(-1 * min(420px, max(var(--page-pad), (100vw - var(--content-max)) / 2 + var(--page-pad)))); }
+.hero .app-view img { border-radius: 12px 0 0 0; }
+.split .app-view img { border: 1px solid var(--line); }
+
+.chapter { padding-top: 112px; }
 .split { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 32px 64px; align-items: center; }
-.split-flip { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
-.split-flip .split-copy { order: 2; }
-.split-copy .chapter-lede { margin-top: 16px; }
-
-/* Apps: one line each, linked to its guide */
-.app-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 48px; margin: 32px 0 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
-.app-list li { border-bottom: 1px solid var(--line); }
-.app-list a { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; min-height: 48px; padding: 12px 0; color: var(--text); text-decoration: none; }
-.app-list a:hover .app-name { text-decoration: underline; text-underline-offset: 4px; }
-.app-name { font-weight: 550; }
-.app-what { color: var(--muted); font-size: var(--type-small); }
-
-/* Use: two clips to play, and one exchange */
 .split-top { align-items: start; }
-.listen { display: grid; gap: 12px; margin-top: 28px; }
-.chat { margin: 0; min-width: 0; }
-.chat .view-note code { background: transparent; padding: 0; font-size: 13px; }
 
-/* Chat exchange */
-.thread { display: flex; flex-direction: column; gap: 12px; padding: 0; }
-.bubble { margin: 0; max-width: 92%; border-radius: 10px; font-size: 15px; line-height: 1.55; }
-.bubble-user {
-  align-self: flex-end;
-  padding: 10px 14px;
-  background: var(--tint);
-  color: var(--text);
-  font-size: 14px;
-}
-.bubble-reply { align-self: flex-start; width: 100%; padding: 14px 16px; background: var(--panel); border: 1px solid var(--line); }
-.reply-folded p, .reply-more p { margin: 0 0 8px; }
-.reply-folded ul, .reply-more ul { margin: 0 0 8px; padding-left: 20px; }
-.reply-folded li, .reply-more li { margin-bottom: 2px; }
-.reply-more summary {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  margin-top: 4px;
-  color: var(--accent);
-  font-weight: 600;
-  cursor: pointer;
-}
-.reply-more summary:hover { text-decoration: underline; text-underline-offset: 4px; }
+/* What it made: one video, pictures and two sounds, each with the words that made it */
+.made { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 40px 24px; margin-top: 40px; }
+.made figure { grid-column: span 4; margin: 0; }
+.made .made-video { grid-column: span 8; }
+.made img, .made video { display: block; width: 100%; height: auto; border-radius: 12px; background: var(--panel2); }
+.made .made-video video { aspect-ratio: 768 / 512; object-fit: cover; }
+.made figcaption { margin-top: 12px; max-width: 62ch; color: var(--muted); font-size: 15px; line-height: 1.45; }
+.made .words { display: block; margin-bottom: 4px; }
+.home .aside { margin: 12px 0 0; color: var(--muted); font-size: 15px; }
+.made-sound { grid-column: span 4; display: grid; gap: 16px; align-content: start; }
 
-/* Developers */
-.snippet {
-  margin: 28px 0 0;
-  padding: 18px 20px;
-  overflow-x: auto;
-  background: var(--code-bg);
-  color: var(--code-text);
-  border-radius: var(--radius);
-  font-size: 13.5px;
-  line-height: 1.6;
-}
-.snippet code { display: block; background: transparent; padding: 0; color: inherit; font-size: inherit; white-space: pre; }
-.routes { display: grid; gap: 0; margin: 24px 0 0; border-top: 1px solid var(--line); }
-.routes > div { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--line); }
-.routes dt { color: var(--muted); }
-.routes dd { margin: 0; }
-.chapter-links { margin: 18px 0 0; }
-.chapter-links a { font-weight: 550; }
+.app-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 32px; margin: 0; padding: 0; list-style: none; }
+.app-list a { display: flex; align-items: center; min-height: 52px; border-bottom: 1px solid var(--line); color: var(--text); font-size: 20px; font-weight: 600; text-decoration: none; }
+.app-list a:hover { color: var(--accent); text-decoration: underline; text-underline-offset: 5px; }
+.app-list li:last-child a { color: var(--accent); }
 
-/* How a request moves: three equal steps */
-.flow { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px 48px; margin: 40px 0 0; padding: 0; list-style: none; counter-reset: step; }
-.flow li { padding-top: 16px; border-top: 2px solid var(--accent); color: var(--muted); font-size: 16px; line-height: 1.5; counter-increment: step; }
-.flow-name { display: block; margin-bottom: 4px; color: var(--text); font-size: 18px; font-weight: 600; }
-.flow-name::before { content: counter(step) '. '; color: var(--accent); }
-
-/* Limits */
-.facts { display: grid; gap: 0; max-width: 72ch; margin: 24px 0 0; padding: 0; list-style: none; }
-.facts li { padding-block: 14px; border-top: 1px solid var(--line); }
-.facts li:last-child { border-bottom: 1px solid var(--line); }
+.install { margin-top: 112px; padding-block: 88px; background: var(--ink); color: #fff; }
+.install p { margin: 16px 0 0; }
+.install .btn { margin-top: 24px; }
+.install code { background: transparent; padding: 0; }
+.install-head { max-width: 68ch; }
+.install h3 { margin: 0; font-size: 24px; font-weight: 700; line-height: 1.25; text-wrap: balance; }
+.install p a { color: #fff; font-weight: 650; text-decoration: underline; text-underline-offset: 4px; }
+.ways { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 48px 72px; margin-top: 56px; }
+.command { margin-top: 24px; overflow: hidden; border-radius: 12px; background: #fff; color: var(--ink); }
+.command pre { margin: 0; padding: 22px 22px 14px; overflow-x: auto; font-size: 15px; line-height: 1.75; }
+.command pre code { font-size: inherit; }
+.command-copy { min-height: 48px; padding: 0 22px; border: 0; background: transparent; color: var(--copper-deep); font-weight: 650; }
+.command-copy:hover { text-decoration: underline; text-underline-offset: 4px; }
+.install .command :focus-visible { outline-color: var(--copper-deep); outline-offset: -3px; }
+.home .foot { margin-top: 0; }
 
 @media (max-width: 899px) {
-  .hero { padding-top: 32px; }
-  .hero-head, .chapter-head, .split, .split-flip { grid-template-columns: minmax(0, 1fr); }
-  .hero-head, .chapter-head { align-items: start; }
-  .hero-head { margin-bottom: 32px; }
-  .split-flip .split-copy { order: 0; }
-  .app-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .routes > div { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+  .hero-grid, .split, .ways { grid-template-columns: minmax(0, 1fr); }
+  .hero-grid { gap: 0; padding-top: 16px; }
+  .hero-copy { padding-block: 8px 32px; }
+  .hero .app-view { margin-right: 0; }
+  .hero .app-view img { border-radius: 12px 12px 0 0; }
+  .made figure { grid-column: span 6; }
+  .made .made-video, .made .made-video + figure, .made .made-sound { grid-column: 1 / -1; }
 }
-@media (max-width: 720px) {
-  .chapter { margin-top: 80px; }
-  .hero h1 { font-size: 44px; }
-  .hero-actions { gap: 8px 20px; }
-  .hero-actions .btn { white-space: nowrap; }
-  .home .eyebrow { margin-bottom: 14px; }
-  .flow, .app-list { grid-template-columns: minmax(0, 1fr); }
-  .home h2 { font-size: 32px; line-height: 36px; }
+@media (max-width: 639px) {
+  .chapter { padding-top: 80px; }
+  .install { margin-top: 80px; padding-block: 64px; }
+  .hero-description { margin-top: 16px; font-size: 18px; }
+  .hero-actions { margin-top: 22px; gap: 10px; }
+  .hero-actions .btn { flex: 1 1 auto; padding-inline: 14px; white-space: nowrap; }
+  .hero-note { margin-top: 14px; font-size: 15px; }
+  .made { gap: 32px 14px; margin-top: 28px; }
+  .made figcaption { font-size: 14px; }
+  /* Two pictures share a row here, so their words stop after three lines. */
+  .made figure:nth-of-type(n + 3) .words { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; }
+  .app-list { column-gap: 20px; }
+  .app-list a { font-size: 18px; }
+  .command pre { padding-inline: 16px; font-size: 13px; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .command-copy { padding-inline: 16px; }
 }

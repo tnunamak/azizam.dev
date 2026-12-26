@@ -1,46 +1,43 @@
 @import 'tailwindcss';
 
 @font-face {
-  font-family: 'DM Sans Variable';
-  src: url('/fonts/dm-sans-latin-wght-normal.woff2') format('woff2');
+  font-family: 'Hanken Grotesk Variable';
+  src: url('/fonts/hanken-grotesk-latin-wght-normal.woff2') format('woff2');
   font-style: normal;
-  font-weight: 300 900;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Newsreader Variable';
-  src: url('/fonts/newsreader-latin-wght-normal.woff2') format('woff2');
-  font-style: normal;
-  font-weight: 300 900;
+  font-weight: 100 900;
   font-display: swap;
 }
 
 :root {
   color-scheme: light dark;
-  --bg: #f6f4ec;
-  --panel: #f6f4ec;
-  --panel2: #e9e9de;
-  --line: #d8ddd3;
-  --input: #58635d;
-  --text: #202d29;
-  --muted: #58635d;
-  --accent: #155b50;
-  --primary: #155b50;
+  --bg: #ffffff;
+  --panel: #ffffff;
+  --panel2: #eff3f4;
+  --line: #d9e1e4;
+  --input: #52646b;
+  --text: #13242a;
+  --muted: #4c5e65;
+  --accent: #a53f1c;
+  --primary: #a53f1c;
   --on-primary: #ffffff;
-  --tint: #e9e9de;
-  --tint-text: #155b50;
+  /* The fields of the home page keep white text in both themes. */
+  --copper: #b54820;
+  --copper-deep: #8c3315;
+  --copper-tint: #fbe9e2;
+  --ink: #13242a;
+  --tint: #f9ebe5;
+  --tint-text: #8c3315;
   --brand: #c4532b;
   --ring: var(--accent);
-  --code-bg: #182b25;
-  --code-text: #e5eee5;
-  --code-line: #394b42;
-  --code-muted: #afbcb2;
-  --code-hover: #20332a;
+  --code-bg: #13242a;
+  --code-text: #e6eef0;
+  --code-line: #33474e;
+  --code-muted: #a9bac0;
+  --code-hover: #1d3138;
   --overlay: rgb(5 15 18 / .6);
   --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  --sans: 'DM Sans Variable', sans-serif;
-  --display: 'Newsreader Variable', Georgia, serif;
+  --sans: 'Hanken Grotesk Variable', sans-serif;
+  --display: var(--sans);
   --type-h1: clamp(44px, 5.4vw, 72px);
   --type-h2: clamp(24px, 2vw, 28px);
   --type-h3: var(--type-h2);
@@ -48,25 +45,27 @@
   --type-small: 14px;
   --leading: 1.6;
   --section-space: 76px;
-  --page-pad: 48px;
-  --content-max: 1200px;
-  --radius: 6px;
+  --page-pad: 40px;
+  --content-max: 1240px;
+  --radius: 10px;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #14221e;
-    --panel: #14221e;
-    --panel2: #20332a;
-    --line: #394b42;
-    --input: #afbcb2;
-    --text: #ecede2;
-    --muted: #afbcb2;
-    --accent: #69d8c7;
-    --primary: #155b50;
-    --tint: #20332a;
-    --tint-text: #69d8c7;
+    --bg: #0f1b20;
+    --panel: #0f1b20;
+    --panel2: #1b2b31;
+    --line: #33474e;
+    --input: #a9bac0;
+    --text: #e8eff1;
+    --muted: #a9bac0;
+    --accent: #f3a17d;
+    --primary: #a53f1c;
+    --tint: #3a2219;
+    --tint-text: #f3a17d;
     --brand: #f08a5d;
+    --copper: #8c3315;
+    --ink: #1b2b31;
   }
 
   .btn-primary:hover { color: var(--bg); }
@@ -129,10 +128,11 @@ h1, h2, h3, p, li { overflow-wrap: anywhere; }
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: 48px;
-  padding: 11px 18px;
-  border-radius: 4px;
-  font-weight: 600;
+  min-height: 50px;
+  padding: 11px 20px;
+  font-size: 17px;
+  border-radius: 10px;
+  font-weight: 650;
   text-decoration: none;
   transition: background-color .16s ease, color .16s ease;
 }
