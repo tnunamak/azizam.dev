@@ -126,16 +126,29 @@ An engine on this computer can keep listening only to its own computer. Its addr
 
 ### Add ComfyUI
 
-You need ComfyUI with its own Python environment inside its folder, named `.venv` or `venv`, and the model files for the workflows you want. Each file in `manifests/workflows` names the model files it loads, and most give the page they come from.
+You need [ComfyUI](https://github.com/comfyanonymous/ComfyUI) with its own Python environment inside its folder, named `.venv` or `venv`. On Linux it also needs a C compiler: on Ubuntu, `sudo apt install gcc libc6-dev`.
 
-First create your owner account and connect a chat engine, as in [First run](first-run.md). Then:
+Download the model files for a first picture with Krea 2 Turbo (19 GB). They come from [one page](https://huggingface.co/Comfy-Org/Krea-2/tree/main), with no sign-in. Run this in the ComfyUI folder:
 
-1. Open **Settings**. At **Engine folders**, type the full path of the folder that ComfyUI is in, and select **Add folder**. For a ComfyUI in `/srv/engines/ComfyUI`, that is `/srv/engines`.
-2. Open **Engines**, select **Add engine**, and choose **Workflow image engine**.
-3. In **Folder**, type the full path of the ComfyUI folder itself, the one that holds `main.py`. Azizam fills in a free port and shows a command. Copy the command.
-4. Select **Continue**, name the engine, and select **Add engine**.
-5. Stop any ComfyUI that is already running. Then run the copied command in a second terminal, and leave it open.
-6. Open the engine in Azizam and select **Check now**. If it says **Nothing recognised**, a model file is missing.
+```sh
+P=https://huggingface.co/Comfy-Org/Krea-2/resolve/main
+curl -L --create-dirs -o models/diffusion_models/krea2_turbo_int8_convrot.safetensors $P/diffusion_models/krea2_turbo_int8_convrot.safetensors
+curl -L --create-dirs -o models/text_encoders/qwen3vl_4b_fp8_scaled.safetensors $P/text_encoders/qwen3vl_4b_fp8_scaled.safetensors
+curl -L --create-dirs -o models/vae/qwen_image_vae.safetensors $P/vae/qwen_image_vae.safetensors
+```
+
+Create your owner account, as in [First run](first-run.md). Pictures need no chat engine. Then:
+
+1. Open **Settings**. At **Engine folders**, select **Edit**, type the full path of the folder that ComfyUI is in, and select **Add folder**. For a ComfyUI in `/srv/engines/ComfyUI`, that is `/srv/engines`.
+2. In **Settings**, at **Computer commands**, allow Azizam to start programs on this computer. Azizam starts ComfyUI itself.
+3. Open **Engines**, select **Add engine**, and choose **Workflow image engine**.
+4. In **Folder**, type the full path of the ComfyUI folder itself, the one that holds `main.py`. Azizam fills in a free port.
+5. Select **Continue**, name the engine, and select **Add engine**. Stop any ComfyUI that already runs.
+6. Open **Try**, then **Make a picture**. Choose **Krea 2 Turbo**, describe a picture, and select **Run**. The first one takes longer, because ComfyUI starts and loads the model.
+
+A picture with a transparent background also needs the add-on [ComfyUI-RMBG](https://github.com/1038lab/ComfyUI-RMBG).
+
+For more models, open the engine and select **Check now**. It says how many of the workflows that come with Azizam can run. The **Workflows** page names the files that the others still need.
 
 ## Where your data lives
 
