@@ -55,6 +55,12 @@ print(response.output_text)
 
 You can retrieve or delete a stored response, and continue from it with `previous_response_id`. A stored response belongs to the app and person that created it. Any key of that app can read it. For anyone else, `previous_response_id` returns HTTP 404 with `previous_response_not_found`.
 
+## Video
+
+`POST /v1/videos` accepts multipart requests. To start a video from a picture, send the picture as the `input_reference` file part.
+
+How long a video can be depends on the workflow. Read its limits in `/gateway/v1/capabilities`. Some workflows make a longer video by joining segments: `max_total_seconds` is the longest whole video, including any source video, and `segment_seconds` is the longest single segment. The defaults are 40 and 8 seconds, and the owner can change them.
+
 ## Limits
 
 - Assistants, files, batches and fine-tuning are not available. Their routes return HTTP 400 with `unsupported_operation`.
