@@ -9,7 +9,7 @@ Read the message on screen first. It names the problem and, in most cases, the n
 
 ## The model or workflow list does not load
 
-Select **Retry model catalog** or **Retry workflow catalog**. If the page says that no options are listed, nothing is available for that choice. Ask the owner.
+Select **Try again**, or **Refresh** if the page shows that instead. If the page says that no options are listed, nothing is available for that choice. Ask the owner.
 
 ## A request fails
 
@@ -44,6 +44,6 @@ Select **Download** again. If Library could not prepare the file, open the creat
 
 ## Usage does not refresh
 
-Select **Retry usage**. Until it succeeds, the totals on screen are old.
+Select **Try again**. Until it succeeds, the totals on screen are old.
 
 If a problem continues, tell the owner what you did and what the message said. Do not send your key, a download link or private media.

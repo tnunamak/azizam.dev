@@ -54,7 +54,7 @@ The text appears in the result area. If recording does not start, check that the
 
 A workflow is a named task, such as making a video or a piece of music. The gateway lists only the workflows the owner set up.
 
-1. Choose **Workflow**, then choose a workflow under **Model name**.
+1. Choose **Workflow**, then choose a workflow under **What to use**.
 2. Fill in the fields it shows, and add any files it asks for.
 3. Select **Run**.
 
