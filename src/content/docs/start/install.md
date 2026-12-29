@@ -1,6 +1,6 @@
 ---
 title: Install Azizam
-summary: Start the gateway with Docker Compose and connect it to an engine on the same computer.
+summary: Start the gateway with Docker Compose or directly on Linux, and connect your engines.
 ---
 
 # Install Azizam
@@ -13,15 +13,16 @@ You need:
 
 - A Linux computer with Git and Docker, including the Docker Compose plugin.
 - Network access to download container images and build dependencies.
-- An engine: a server that runs a chat model, such as Ollama, LM Studio, llama.cpp or vLLM. It can run on this computer or another one. You connect it in [First run](first-run.md).
+- An engine for what you want to do. For chat, this could be Ollama, LM Studio, llama.cpp or vLLM running on this computer or another one. Connect your chat engine in [First run](first-run.md).
 
-Each kind of work needs its own engine:
+Each kind of work needs an engine that supports it. An engine can support more than one kind:
 
 | To get | You need |
 | --- | --- |
 | Chat | A chat server, as above |
-| Speech and transcription | A server with OpenAI-style audio routes, such as Kokoro-FastAPI or Speaches |
-| Pictures, video and songs | ComfyUI with its model files, and [the install without Docker](#install-without-docker) |
+| Speech | A speech server with an OpenAI-style audio route, such as Kokoro-FastAPI |
+| Transcription | A server that turns recordings into text, with an OpenAI-style transcription route |
+| Pictures, video and songs | ComfyUI with its model files: [already running](#add-comfyui-that-already-runs), or [started by Azizam without Docker](#install-without-docker) |
 | Pictures only | Or AUTOMATIC1111 or Forge, started with its web API on |
 
 Compose starts two containers: the gateway and its execution sidecar. Neither one downloads a model.
@@ -108,9 +109,9 @@ In First run, enter `MY_ENGINE_API_KEY` (the name, not its value) as the engine'
 
 ## Install without Docker
 
-The picture, video and song workflows that come with Azizam run in ComfyUI, on the same computer as Azizam. To add ComfyUI, Azizam needs to see its folder, and a container does not see it. So install Azizam directly on the computer that has ComfyUI and the graphics card.
+Install Azizam directly on Linux to let it start ComfyUI from its folder. To [connect a running ComfyUI](#add-comfyui-that-already-runs), use either installation.
 
-You need Git, [uv](https://docs.astral.sh/uv/getting-started/installation/) and Node.js 22 with npm. Then run:
+You need Git, curl, the GNU coreutils commands `sha256sum` and `timeout`, [uv](https://docs.astral.sh/uv/getting-started/installation/) (with Python 3.12 available to it), and Node.js 22 with npm. Then run:
 
 ```sh
 git clone https://github.com/tnunamak/azizam.git
@@ -126,9 +127,9 @@ An engine on this computer can keep listening only to its own computer. Its addr
 
 ### Add ComfyUI
 
-You need [ComfyUI](https://github.com/comfyanonymous/ComfyUI) with its own Python environment inside its folder, named `.venv` or `venv`. On Linux it also needs a C compiler: on Ubuntu, `sudo apt install gcc libc6-dev`.
+You need [ComfyUI](https://docs.comfy.org/installation/system_requirements) with its own Python environment inside its folder, named `.venv` or `venv`. On Linux it also needs a C compiler: on Ubuntu, `sudo apt install gcc libc6-dev`.
 
-Download the model files for a first picture with Krea 2 Turbo (19 GB). They come from [one page](https://huggingface.co/Comfy-Org/Krea-2/tree/main), with no sign-in. Run this in the ComfyUI folder:
+Download the three model files for a first picture with Krea 2 Turbo. Run these commands in the ComfyUI folder.
 
 ```sh
 P=https://huggingface.co/Comfy-Org/Krea-2/resolve/main
@@ -141,14 +142,27 @@ Create your owner account, as in [First run](first-run.md). Pictures need no cha
 
 1. Open **Settings**. At **Engine folders**, select **Edit**, type the full path of the folder that ComfyUI is in, and select **Add folder**. For a ComfyUI in `/srv/engines/ComfyUI`, that is `/srv/engines`.
 2. In **Settings**, at **Computer commands**, allow Azizam to start programs on this computer. Azizam starts ComfyUI itself.
-3. Open **Engines**, select **Add engine**, and choose **Workflow image engine**.
+3. Open **Engines**, select **Add engine**, and choose **Workflow image engine**. Under **Who starts it?**, choose **Azizam starts it from its folder**.
 4. In **Folder**, type the full path of the ComfyUI folder itself, the one that holds `main.py`. Azizam fills in a free port.
-5. Select **Continue**, name the engine, and select **Add engine**. Stop any ComfyUI that already runs.
-6. Open **Try**, then **Make a picture**. Choose **Krea 2 Turbo**, describe a picture, and select **Run**. The first one takes longer, because ComfyUI starts and loads the model.
-
-A picture with a transparent background also needs the add-on [ComfyUI-RMBG](https://github.com/1038lab/ComfyUI-RMBG).
+5. Select **Continue**, name the engine, and select **Add engine**. Saving does not start it.
+6. Open **Try**, then **Make a picture**. Under **Model name**, choose **Krea 2 Turbo**, describe a picture in **Prompt**, and select **Run**. On the first run, Azizam starts ComfyUI if it is stopped, and ComfyUI loads the model.
 
 For more models, open the engine and select **Check now**. It says how many of the workflows that come with Azizam can run. The **Workflows** page names the files that the others still need.
+
+## Add ComfyUI that already runs
+
+Use this method when another program starts ComfyUI on the same computer. Azizam sends it work and leaves it running.
+
+- **Azizam installed directly on Linux:** use `http://127.0.0.1:8188` if ComfyUI uses its usual port.
+- **Azizam in Docker:** use `http://host.docker.internal:8188` if ComfyUI uses its usual port. [Follow the same-computer setup above](#connect-to-an-engine-on-the-same-computer) so the container can reach the engine.
+
+1. Open **Engines**, select **Add engine**, and choose **Workflow image engine**.
+2. Under **Who starts it?**, choose **It already runs, at an address**.
+3. Enter the address and select **Continue**. Tick the abilities you want to use. If **What the others need** appears, open it to see which files and nodes are missing.
+4. Select **Continue** through the model list and name the engine. Select **Add engine**.
+5. Once a picture workflow is available, use **Try → Make a picture** and select it under **Model name**, then describe the picture and select **Run**.
+
+Install the files and nodes listed for the Azizam workflow you want to use. For **Krea 2 Turbo**, use [the three model files above](#add-comfyui).
 
 ## Where your data lives
 

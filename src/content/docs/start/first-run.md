@@ -30,11 +30,11 @@ Create the owner account. The owner can configure the gateway and invite other p
 5. Select **Continue** again. Keep or change the model names it found. Apps use these names, so write one down.
 6. Select **Continue**, name the engine and select **Add engine**.
 
-Home and the model list also show pictures, video and music from the start. They work only after you add an engine for them, so pick your own chat model first.
+Other tasks, such as pictures, video and music, depend on the engines you add for them. For now, choose the chat model you just connected.
 
 This tutorial uses `my-chat` as the model name. It is an example, not a built-in model. Use the name you wrote down.
 
-To check it, open **Try**, write a short message and select **Run**. A reply there means the gateway, the model name and the engine work together. If it fails, see [Read health status](../operate/engines.md#read-health-status).
+To check it, open **Try**, choose **Chat**, select the model you just added under **Model name**, write a short message in **Prompt** and select **Run**. A reply there means the gateway, the model name and the engine work together. If it fails, see [Read health status](../operate/engines.md#read-health-status).
 
 The engine and its model names are settings. You can change or replace them later without changing the gateway.
 
