@@ -5,7 +5,7 @@ summary: Find, open, download and delete the pictures, videos and audio you made
 
 # Library
 
-**Library** holds the pictures, videos and audio you made.
+**Library** holds the pictures, videos and audio you made. It also shows work still being made, including songs and 3D models.
 
 What you make in an app that several people share, such as Open WebUI, is here only if the owner turned that on for the app, and the app knows you by the same email address as the gateway. See [Connect Open WebUI](../connect/open-webui.md).
 
@@ -15,7 +15,11 @@ What you make in an app that several people share, such as Open WebUI, is here o
 2. Enter text in **Search your creations**. On a phone, select the search icon first.
 3. Choose All or one of the kinds shown for your Library, such as Images, Video, Audio or 3D models. Select **Filters** to choose a **Model** or **Date created**: Any time, Last 7 days, Last 30 days or Last 90 days.
 
-If nothing matches, select **Clear filters**. A creation without a saved prompt is named by its type and time.
+If nothing matches, select **Clear filters**. A creation without a saved prompt is named by its type and time. If there are more results, select **Load more**. If those results cannot load, select **Retry loading more**.
+
+## Work still in progress
+
+Open a job that is waiting or being made to see how it is doing. You can cancel supported work from Home or Library, even if an app or assistant started it. Check Library before starting the same work again after a connection drops.
 
 ## Open a creation
 

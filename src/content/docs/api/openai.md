@@ -61,13 +61,19 @@ You can retrieve or delete a stored response, and continue from it with `previou
 
 How long a video can be depends on the workflow. Read its limits in `/gateway/v1/capabilities`. Some workflows make a longer video by joining segments: `max_total_seconds` is the longest whole video, including any source video, and `segment_seconds` is the longest single segment. The defaults are 40 and 8 seconds, and the owner can change them.
 
+## Live voice calls
+
+An app can hold a live voice call on the owner's ChatGPT plan. It opens the call with its app key at `POST /v1/live/sessions`, in the shape of OpenAI's Live API with the `webrtc` transport. The sound then goes directly between the person's device and OpenAI.
+
+The owner connects the plan's voice once and selects it in the access plans of the person and the app. The steps and an example request are in [Subscriptions](https://github.com/tnunamak/azizam/blob/main/docs/ops/SUBSCRIPTIONS.md) in the product repository.
+
 ## Limits
 
 - Assistants, files, batches and fine-tuning are not available. Their routes return HTTP 400 with `unsupported_operation`.
 - Responses does not support `input_file`, `background`, `conversation`, `prompt`, cancel or input token counting.
 - Hosted tools are left out, and the `x-azizam-omitted-tools` header names them. Forcing a hosted tool returns HTTP 400.
 - Reasoning summaries are not produced.
-- Realtime over WebSocket needs a speech engine. Realtime over HTTP, client secrets, SIP and WebRTC are not supported.
+- Realtime over WebSocket needs a speech engine. Realtime over HTTP, client secrets and SIP are not supported. WebRTC works for one thing: live voice calls on a ChatGPT plan, described above.
 - Music and sound effects at `/v1/audio/generate` are a gateway extension, not part of the OpenAI SDK.
 
 For picture work that should survive a lost connection, use [Media jobs](media-jobs.md). For every route and field, see the gateway's OpenAPI document (`/openapi.json` on your own gateway).
