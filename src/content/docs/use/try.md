@@ -11,7 +11,7 @@ Use **Try** to run a single request in the browser. When a result offers **Copy 
 
 1. Open **Try** and select the task you want. On a phone, swipe the row of tasks to see more.
 2. Open **Model name** and choose a model (for **Videos and more**, choose a workflow under **What to use**).
-3. Read any availability message before you run the task.
+3. Read any availability message before you run the task. If no connected engine can perform a task, the gateway does not offer those models in the list. A stopped or busy engine can still count as connected.
 
 Some models show a paid label. A paid model sends your request to an outside provider.
 
@@ -50,7 +50,7 @@ Play the result in the audio player, or use the download link when one is shown.
 
 The text appears in the result area. Recording replaces the selected audio file. Try transcribes the saved recording when you select **Run**.
 
-For long-audio transcription, the gateway's default input limit is 512 MiB and its default duration limit is four hours. Your engine and gateway settings set the limit for your request. If the gateway refuses a recording for its size or duration, use a shorter recording.
+For long-audio transcription, the gateway's default input limit is 512 MiB and its default duration limit is four hours. Your engine and gateway settings set the limit for your request. If the gateway refuses a recording for its size or duration, use a shorter recording. When a long recording is transcribed in parts, the gateway joins the text into one transcript.
 
 If recording does not start, check that the browser can use the microphone, or choose a file.
 
@@ -62,7 +62,9 @@ A workflow is a named task, such as making a video or a piece of music. The gate
 2. Fill in the fields it shows, and add any files it asks for.
 3. Select **Run**.
 
-If a required input is missing, the form points to it. When the gateway accepts a job, its status updates automatically while you watch. Open the result when it is ready. Use the download link if the result offers one.
+If a required input is missing, the form points to it. When the gateway accepts a job, its status updates automatically while you watch. A job may be waiting its turn, or making the result. Work on a video, picture or song can continue if you close Try. Open it in Library when it is ready. Use the download link if the result offers one.
+
+For a long song or video, a usual-time estimate uses finished work of similar length when enough history exists. Treat it as an estimate, not a deadline. If the job is paused or busy, read the reason before starting it again. A finished long video can say that some parts repeat.
 
 ## Don't keep a prompt
 

@@ -27,10 +27,11 @@ A model in the catalog is not always loaded. An [access plan](access-plans.md) d
 
 A chat model cannot always answer: its engine is off or busy, or a subscription has reached its limit. The owner can give one name to a list of two to six chat models. An app asks for that name, and the first model that can answer does. A conversation that a backup model answered stays with that model for a while.
 
-To make a list, open **Discover → Models** as the owner and choose **Make a list** under **Backup models**. Pick the models in the order to ask them. For each model you can also set:
+To make a list, open **Discover → Models** as the owner and choose **Make a list** under **Backup models**. Pick the models in the order to ask them. When decision models are available, **What it answers** also offers **Decisions** for quick answers such as yes or no, or a choice. A decision list can contain up to six models. Open **Options** for a model to see the settings it offers:
 
 - **Effort**: how much the model thinks. It replaces the effort the app asked for.
-- **Stop at**: for a model on a subscription, skip it once this much of the subscription is used. It uses the last known reading, so treat it as a brake and not as a hard limit. With no reading yet, the model is asked.
+- **Stop at**: for a chat model on a subscription, skip it once this much of the subscription is used. It uses the last known reading, so treat it as a brake and not as a hard limit. With no reading yet, the model is asked.
+- **Move on after**: for a model followed by another, ask the next model if this one has not begun to answer after 0.1 to 600 seconds. Leave it blank for no limit of its own. The last model has no next model to ask.
 
 What to expect:
 
