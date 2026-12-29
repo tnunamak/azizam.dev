@@ -5,19 +5,19 @@ summary: Send a message, make a picture, make speech, or turn audio into text in
 
 # Try
 
-Use **Try** to run a single request in the browser. Each task shows the request it sends, so you can repeat it from your own app later.
+Use **Try** to run a single request in the browser. When a result offers **Copy request as**, open it if you want to repeat the request from your own app.
 
 ## Choose a task and a model
 
 1. Open **Try** and select the task you want. On a phone, swipe the row of tasks to see more.
-2. Open **Model name** and choose a model.
+2. Open **Model name** and choose a model (for **Videos and more**, choose a workflow under **What to use**).
 3. Read any availability message before you run the task.
 
 Some models show a paid label. A paid model sends your request to an outside provider.
 
 ## Send a message
 
-1. Choose the chat task.
+1. Choose **Chat**.
 2. Enter your message in **Prompt**.
 3. Select **Run**.
 
@@ -25,40 +25,44 @@ The reply appears in the result area. Each run sends only the message in the box
 
 ## Make a picture
 
-1. Choose the picture task and a model.
+1. Choose **Make a picture** and a model.
 2. Describe the picture in **Prompt**.
 3. Select **Run**.
 
 While the picture is made, Try says that you can switch to another app and it keeps going.
 
-To start from a picture you already have, for example to edit or upscale it, look under **Workflow**.
+To start from a picture you already have, for example to edit or upscale it, look under **Videos and more** for a workflow that accepts a picture.
 
 ## Make speech
 
-1. Choose the speech task and a model.
+1. Choose **Read text aloud** and a model.
 2. Enter the words in **Prompt**.
-3. Choose a voice, if the model offers a choice.
+3. Choose a **Voice** if the model offers a list. Otherwise, the model uses its default voice unless you enter a supported **Voice ID**.
 4. Select **Run**.
 
 Play the result in the audio player, or use the download link when one is shown.
 
 ## Turn audio into text
 
-1. Choose the transcription task and a model.
+1. Choose **Transcribe a recording** and a transcription model under **Model name**.
 2. Select an **Audio file**, or select **Record**. Select **Stop** when you finish recording.
 3. Select **Run**.
 
-The text appears in the result area. If recording does not start, check that the browser can use the microphone, or choose a file.
+The text appears in the result area. Recording replaces the selected audio file. Try transcribes the saved recording when you select **Run**.
+
+For long-audio transcription, the gateway's default input limit is 512 MiB and its default duration limit is four hours. Your engine and gateway settings set the limit for your request. If the gateway refuses a recording for its size or duration, use a shorter recording.
+
+If recording does not start, check that the browser can use the microphone, or choose a file.
 
 ## Run a workflow
 
-A workflow is a named task, such as making a video or a piece of music. The gateway lists only the workflows the owner set up.
+A workflow is a named task, such as making a video or a piece of music. The gateway shows the workflows it offers, along with their availability.
 
-1. Choose **Workflow**, then choose a workflow under **What to use**.
+1. Choose **Videos and more**, then choose a workflow under **What to use**.
 2. Fill in the fields it shows, and add any files it asks for.
 3. Select **Run**.
 
-If a required input is missing, the form points to it. If the result shows **Check job**, select it to check for the output. When the output is ready, use the player or the download link.
+If a required input is missing, the form points to it. When the gateway accepts a job, its status updates automatically while you watch. Open the result when it is ready. Use the download link if the result offers one.
 
 ## Don't keep a prompt
 

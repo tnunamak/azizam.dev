@@ -21,7 +21,7 @@ The gateway may still be making it. Select **Open Library** when it is offered, 
 
 ## A workflow is still running
 
-Select **Check job** when it is shown. This checks for the output of the job that is already running.
+The page checks an accepted job automatically. If it loses sight of the job, look for the creation in **Library** before you start another run.
 
 ## Recording fails
 

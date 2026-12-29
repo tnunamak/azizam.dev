@@ -7,6 +7,11 @@ import { mkdir, readdir, readFile, writeFile } from 'node:fs/promises';
 import { loadavg } from 'node:os';
 import { extname, join } from 'node:path';
 import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
+
+// Pin the audited product wording before starting the browser checks.
+execFileSync(process.execPath, ['--test', fileURLToPath(new URL('./product-docs.test.mjs', import.meta.url))], { stdio: 'inherit' });
 
 const navPages = JSON.parse(await readFile(new URL('../src/data/docs-nav.json', import.meta.url), 'utf8')).flatMap((group) => group.pages);
 const navCount = navPages.length;

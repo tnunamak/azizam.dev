@@ -12,10 +12,10 @@ These records are settings. Use the values for the engines you actually run. No 
 ## Add an engine
 
 1. Open **Engines**, in the **Gateway** group of the menu, and select **Add engine**.
-2. Choose a preset if one fits, then enter a name and the engine's base URL. The address must use `http://` and be reachable from the gateway. In Docker Compose, see [Connect to an engine on the same computer](../start/install.md#connect-to-an-engine-on-the-same-computer).
+2. Choose the server kind and enter its address as seen from the gateway. In Docker Compose, see [Connect to an engine on the same computer](../start/install.md#connect-to-an-engine-on-the-same-computer).
 3. If the engine needs a key, put the key in an environment variable of the gateway, and enter the variable's name in **Key environment variable**. In Docker Compose, add the variable to the `.env` file in the repository, then run `docker compose up -d` again.
-4. Select **Test connection**, then add the engine.
-5. Select **Detect models**, and map each model name that apps will use to the engine's own model ID.
+4. Select **Continue**. Read what the engine can do and select the abilities you want.
+5. Keep or rename the model names the dialog found. Select **Continue**, name the engine and select **Add engine**.
 
 Then check the engine's status and send a real request, for example from **Try**, before you tell other people to use it.
 

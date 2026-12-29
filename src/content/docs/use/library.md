@@ -13,7 +13,7 @@ What you make in an app that several people share, such as Open WebUI, is here o
 
 1. Open **Library**.
 2. Enter text in **Search your creations**. On a phone, select the search icon first.
-3. Choose All, Images, Video or Audio to narrow the list. Select Filters to choose a Model or a Date: Any time, Last 7 days, Last 30 days or Last 90 days.
+3. Choose All or one of the kinds shown for your Library, such as Images, Video, Audio or 3D models. Select **Filters** to choose a **Model** or **Date created**: Any time, Last 7 days, Last 30 days or Last 90 days.
 
 If nothing matches, select **Clear filters**. A creation without a saved prompt is named by its type and time.
 

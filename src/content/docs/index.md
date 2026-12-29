@@ -28,8 +28,8 @@ You choose the engines. Engine addresses and model names are settings, not code.
 
 ## What you need to bring
 
-- A computer to run the gateway, with Docker and Docker Compose.
-- At least one engine that serves an OpenAI-compatible chat API, with a model already loaded.
+- A Linux computer to run the gateway, either with Docker Compose or [directly on Linux](start/install.md#install-without-docker).
+- An engine for what you want to do. To chat, bring a chat server with a model loaded; for pictures or speech, bring the corresponding engine.
 - Model files for any image, video or audio work you want to do.
 
 Azizam does not download or install models. What you can do depends on the engines and model files you connect.
