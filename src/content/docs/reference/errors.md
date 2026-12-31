@@ -36,6 +36,9 @@ Use the HTTP status and `code` in program logic. Show `message` to people. The g
 | `request_too_large` | 413 | Make the request smaller. See [request limits](configuration.md#request-limits). |
 | `gateway_draining` | 503 | Wait for the `Retry-After` interval, then try again. |
 | `resource_admission_denied` | 503 | The engines are busy. Wait for the `Retry-After` interval, then try again. |
+| `files_not_accepted` | 400 | The model cannot read files. Send the text of the file, or pick a model whose entry in the model list takes files. See [Pictures and files](../api/openai.md#pictures-and-files). |
+
+On the Anthropic route, the same refusal carries the message without the code. With a list of backup models, another model is asked instead of returning this error.
 
 ## Media jobs API
 

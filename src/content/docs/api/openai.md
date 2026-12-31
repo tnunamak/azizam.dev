@@ -22,6 +22,54 @@ PY
 
 Add `"stream": true` to get the reply as a stream of events.
 
+## Pictures and files
+
+A chat request can carry a picture or a PDF with the words. A model on your Claude plan or your ChatGPT plan can read both. A local model that cannot read a file says so. With a list of [backup models](../concepts/engines-and-models.md#backup-models), the next model is asked instead.
+
+Send a picture as an `image_url` part. The address is the picture itself, as a data URL, or a web address:
+
+```sh
+python3 - <<'PY' | curl --fail-with-body -sS "$AZIZAM_BASE_URL/openai/v1/chat/completions" -H "Authorization: Bearer $AZIZAM_API_KEY" -H 'Content-Type: application/json' --data-binary @-
+import base64, json, os
+picture = base64.b64encode(open("picture.png", "rb").read()).decode()
+content = [
+    {"type": "text", "text": "What is in this picture?"},
+    {"type": "image_url", "image_url": {"url": "data:image/png;base64," + picture}},
+]
+print(json.dumps({"model": os.environ["AZIZAM_MODEL"], "messages": [{"role": "user", "content": content}]}))
+PY
+```
+
+Send a PDF as a `file` part. The file itself goes in `file_data`, as a data URL:
+
+```sh
+python3 - <<'PY' | curl --fail-with-body -sS "$AZIZAM_BASE_URL/openai/v1/chat/completions" -H "Authorization: Bearer $AZIZAM_API_KEY" -H 'Content-Type: application/json' --data-binary @-
+import base64, json, os
+pdf = base64.b64encode(open("document.pdf", "rb").read()).decode()
+content = [
+    {"type": "text", "text": "Sum up this document in three sentences."},
+    {"type": "file", "file": {"filename": "document.pdf", "file_data": "data:application/pdf;base64," + pdf}},
+]
+print(json.dumps({"model": os.environ["AZIZAM_MODEL"], "messages": [{"role": "user", "content": content}]}))
+PY
+```
+
+In Responses, the parts are `input_image` and `input_file`, with the same addresses and `file_data`. Send the file itself. Do not rely on a web address for a PDF, or on a file ID from another service.
+
+On a Claude plan, one message holds at most 20 pictures and files together, and 20 MB of them. One picture is at most 9 MB, and is a JPEG, PNG, GIF or WebP file. A picture's web address must start with `https://`. If a picture's web address has died, the chat goes on without that picture, and the model is told the picture is unavailable.
+
+A file in an older message does not stop a local model. The file is left out, and the model is told a file was not shown. Only a file in the newest message is refused, with HTTP 400 and the code `files_not_accepted`.
+
+The model list says what each model takes. In `/v1/models`, `architecture.input_modalities` holds `text`, and `image` and `file` when the model takes pictures and files. Plan models list all three. A backup list shows only what every model in it takes.
+
+## Answers in a fixed JSON form
+
+An app can ask for an answer in a fixed JSON form. Set `response_format` to `json_schema` with the schema, or to `json_object` for any JSON object. In Responses, set `text.format` the same way. Plan models follow the form. On a Claude plan, a schema that is not a valid JSON Schema is refused with HTTP 400 before the model is asked.
+
+## Stopping a request
+
+If the app stops a request early, Azizam stops the model too. The model does not keep working on an answer nobody will read, and no backup model is asked.
+
 ## Chat with Python
 
 Install the `openai` package first.
@@ -43,7 +91,7 @@ print(response.choices[0].message.content)
 
 ## Responses
 
-The Responses API runs through the same chat pipeline. It supports streaming, function tools, image inputs, reasoning items and structured text output.
+The Responses API runs through the same chat pipeline. It supports streaming, function tools, image and file inputs, reasoning items and structured text output. See [Pictures and files](#pictures-and-files).
 
 ```python
 response = client.responses.create(
@@ -69,8 +117,8 @@ The owner connects the plan's voice once and selects it in the access plans of t
 
 ## Limits
 
-- Assistants, files, batches and fine-tuning are not available. Their routes return HTTP 400 with `unsupported_operation`.
-- Responses does not support `input_file`, `background`, `conversation`, `prompt`, cancel or input token counting.
+- Assistants, the Files API, batches and fine-tuning are not available. Their routes return HTTP 400 with `unsupported_operation`. Sending a file with a chat is different; see [Pictures and files](#pictures-and-files).
+- Responses does not support `background`, `conversation`, `prompt`, cancel or input token counting.
 - Hosted tools are left out, and the `x-azizam-omitted-tools` header names them. Forcing a hosted tool returns HTTP 400.
 - Reasoning summaries are not produced.
 - Realtime over WebSocket needs a speech engine. Realtime over HTTP, client secrets and SIP are not supported. WebRTC works for one thing: live voice calls on a ChatGPT plan, described above.

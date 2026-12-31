@@ -42,16 +42,28 @@ for block in message.content:
 
 ## What works
 
-The gateway translates Messages requests into its chat pipeline. Streaming, system prompts, multi-turn history, image blocks and tool calls work, including tool results, tool choice and streamed tool arguments.
+The gateway translates Messages requests into its chat pipeline. Streaming, system prompts, multi-turn history, image and document blocks and tool calls work, including tool results, tool choice and streamed tool arguments.
 
-Models are listed at `/anthropic/v1/models`.
+## Pictures and files
+
+An image block carries a picture, as base64 data or a web address. A document block can carry a PDF. Send the PDF as base64 data in a user message:
+
+```json
+{"type": "document", "source": {"type": "base64", "media_type": "application/pdf", "data": "<base64 data>"}}
+```
+
+A model on your Claude plan or your ChatGPT plan can read pictures and PDFs sent this way. A document block that points at a web address or a file ID is refused. A local model that cannot read a file refuses it, and the message says to pick a model whose entry in the model list takes files. With a list of [backup models](../concepts/engines-and-models.md#backup-models), the next model is asked instead. The limits on size and count are in [Pictures and files](openai.md#pictures-and-files).
+
+An app can ask for an answer in a fixed JSON form with `output_config.format`. Plan models follow the form.
+
+Models are listed at `/anthropic/v1/models`. The list does not say which models take pictures or files. That is in the OpenAI model list; see [Pictures and files](openai.md#pictures-and-files).
 
 Token counting at `/anthropic/v1/messages/count_tokens` is an estimate: about four characters per token.
 
 ## Limits
 
-- Document blocks and server tools return HTTP 400.
-- Web search, computer use, citations, batches and files are not supported.
+- Server tools return HTTP 400.
+- Web search, computer use, citations and batches are not supported.
 - `cache_control` markers and `anthropic-beta` headers do not turn on prompt caching or beta features. Cache usage fields are absent.
 - A stop sequence can stop the reply, but the response does not say which one matched.
 - Thinking output has an empty signature. Earlier thinking blocks in the history are dropped.
