@@ -233,9 +233,18 @@ try {
           assert.equal(await page.locator('.chip-play').count(), 2, `${label}: two audio chips`);
           assert.equal(await page.locator('.wave .bar').count(), 96, `${label}: 48 bars per clip`);
           assert.equal(await page.locator('.made figcaption').count(), 4, `${label}: the video and each picture show their words`);
-          // The commands on the page are the ones in the guide, and the button copies all of them.
-          await page.locator('[data-copy]').click();
-          assert.equal(await page.evaluate(() => navigator.clipboard.readText()), `git clone ${CODE_URL}.git\ncd azizam\ndocker compose up -d`);
+          // The commands on the page are the ones in the guide, and each button copies all of them.
+          for (const copy of await page.locator('[data-copy]:visible').all()) {
+            await page.evaluate(() => navigator.clipboard.writeText(''));
+            await copy.click();
+            assert.equal(await page.evaluate(() => navigator.clipboard.readText()), `git clone ${CODE_URL}.git\ncd azizam\ndocker compose up -d`);
+          }
+          assert.equal(await page.locator('[data-copy]:visible').count(), width === 390 ? 1 : 2, `${label}: phones see the commands once`);
+          for (const step of await page.locator('.steps img').all()) {
+            await step.scrollIntoViewIfNeeded();
+            await page.waitForFunction((el) => el.complete && el.naturalWidth > 0, await step.elementHandle());
+            assert.ok((await step.evaluate((el) => new URL(el.currentSrc).pathname)).endsWith(`-${theme}.webp`), `${label}: a set-up step in this theme`);
+          }
           // Each view of the app loads, in this theme and layout, at the size the page reserves for it.
           for (const view of ['home', 'people']) {
             const shot = page.locator(`.app-view img[src*="/${view}-"]`);

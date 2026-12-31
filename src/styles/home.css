@@ -12,20 +12,26 @@
 
 /* Hero: the copy, with the app beside it running off the right edge */
 .hero { overflow: hidden; background: var(--copper); color: #fff; }
-.hero-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 64px; align-items: start; padding-block: 56px 0; }
-.hero-copy { padding-block: 24px 72px; }
+.hero-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 0 64px; align-items: start; padding-block: 48px 0; }
+.hero h1 { grid-column: 1 / -1; max-width: 17em; }
+.hero-copy { padding-block: 0 56px; }
 .hero-description { margin: 24px 0 0; font-size: 20px; line-height: 1.5; }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
 .btn-light { background: #fff; color: var(--copper-deep); border: 1px solid #fff; }
 .btn-light:hover { background: var(--copper-tint); }
 .btn-quiet { color: #fff; border: 1px solid rgb(255 255 255 / .6); }
 .btn-quiet:hover { background: rgb(255 255 255 / .12); }
+.hero .command { margin-top: 24px; }
+.hero .command code { padding: 0; background: transparent; }
+.hero .command pre { padding: 18px 20px 6px; font-size: 14px; line-height: 1.7; }
+.hero .command-copy { min-height: 44px; padding: 0 20px; }
+.hero .command :focus-visible { outline-color: var(--copper-deep); outline-offset: -3px; }
 .hero-note { margin: 20px 0 0; max-width: 44ch; font-size: 16px; line-height: 1.5; text-wrap: balance; }
 
 /* Pictures of the app */
 .app-view { display: block; min-width: 0; }
 .app-view img { display: block; width: 100%; height: auto; border-radius: 12px; }
-.hero .app-view { align-self: end; margin-right: calc(-1 * min(420px, max(var(--page-pad), (100vw - var(--content-max)) / 2 + var(--page-pad)))); }
+.hero .app-view { align-self: end; margin-top: 40px; margin-right: calc(-1 * min(420px, max(var(--page-pad), (100vw - var(--content-max)) / 2 + var(--page-pad)))); }
 .hero .app-view img { border-radius: 12px 0 0 0; }
 .split .app-view img { border: 1px solid var(--line); }
 
@@ -42,6 +48,11 @@
 .made figcaption { margin-top: 12px; max-width: 62ch; color: var(--muted); font-size: 15px; line-height: 1.45; }
 .made .words { display: block; margin-bottom: 4px; }
 .made-sound { grid-column: span 4; display: grid; gap: 16px; align-content: start; }
+
+.steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; margin: 40px 0 0; padding: 0; list-style: none; }
+.steps img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 12px; }
+.steps h3 { margin: 20px 0 0; font-size: 21px; font-weight: 700; line-height: 1.25; }
+.steps p { margin: 8px 0 0; font-size: 17px; line-height: 1.5; }
 
 .app-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 32px; margin: 0; padding: 0; list-style: none; }
 .app-list a { display: flex; align-items: center; min-height: 52px; border-bottom: 1px solid var(--line); color: var(--text); font-size: 20px; font-weight: 600; text-decoration: none; }
@@ -65,9 +76,11 @@
 .home .foot { margin-top: 0; }
 
 @media (max-width: 899px) {
-  .hero-grid, .split, .ways { grid-template-columns: minmax(0, 1fr); }
+  .hero-grid, .split, .ways, .steps { grid-template-columns: minmax(0, 1fr); }
+  .steps { gap: 44px; max-width: 520px; }
   .hero-grid { gap: 0; padding-top: 16px; }
-  .hero-copy { padding-block: 8px 32px; }
+  .hero-copy { padding-block: 0 32px; }
+  .hero .app-view { margin-top: 0; }
   .hero .app-view { margin-right: 0; }
   .hero .app-view img { border-radius: 12px 12px 0 0; }
   .made figure { grid-column: span 6; }
@@ -77,13 +90,13 @@
   .chapter { padding-top: 80px; }
   .install { margin-top: 80px; padding-block: 64px; }
   .hero-description { margin-top: 16px; font-size: 18px; }
+  /* Nobody installs a server from a phone. The commands are further down. */
+  .hero .command { display: none; }
   .hero-actions { margin-top: 22px; gap: 10px; }
   .hero-actions .btn { flex: 1 1 auto; padding-inline: 14px; white-space: nowrap; }
   .hero-note { margin-top: 14px; font-size: 15px; }
   .made { gap: 32px 14px; margin-top: 28px; }
   .made figcaption { font-size: 14px; }
-  /* Two pictures share a row here, so their words stop after three lines. */
-  .made figure:nth-of-type(n + 3) .words { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; }
   .app-list { column-gap: 20px; }
   .app-list a { font-size: 18px; }
   .command pre { padding-inline: 16px; font-size: 13px; white-space: pre-wrap; overflow-wrap: anywhere; }

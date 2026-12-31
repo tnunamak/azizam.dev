@@ -37,7 +37,7 @@ typography:
 
 ## Direction
 
-A phone visitor should know in ten seconds what Azizam is, see it, and find the one way to start. The page has four parts and an ending: the promise beside the app, things Azizam made with the words that made them, accounts for the household, the apps that can use it, and two labelled ways to install it, one for chat and one for everything.
+A phone visitor should know in ten seconds what Azizam is, see it, and find the one way to start. The page has five parts and an ending: the promise beside the app, things Azizam made with the words that made them, accounts for the household, three steps of the set-up, the apps that can use it, and two labelled ways to install it, one for chat and one for everything.
 
 The copper of the curl mark fills the header and hero. The install part sits on dark ink. Everything between is plain ground, so the pictures carry the colour. Copper also marks links and primary buttons; no other hue belongs to the site. The teal in the pictures is the app's own.
 
@@ -47,7 +47,7 @@ Hanken Grotesk, the typeface of the app, for everything. It is self-hosted under
 
 ## Layout and interaction
 
-The hero puts the copy left and the app's Home page right, running off the right edge; on phones it follows the copy. "Install Azizam" is the one filled button and goes to the commands on the same page. "Code on GitHub" is the outlined one. Every other two-column part stacks at 899px and below, text first. Corners are 10 to 12px.
+The hero's headline runs across the page. Below it stand the copy with the install commands on the left and the app's Home page on the right, running off the right edge; on phones the picture follows the copy and the commands stay in the install part. "Install Azizam" is the one filled button and goes to the install part. "Code on GitHub" is the outlined one. Every other two-column part stacks at 899px and below, text first. Corners are 10 to 12px.
 
 No labels above headings, no icons as decoration, no authored motion. The site follows the reader's light or dark setting, keyboard focus and reduced motion, and keeps 20px gutters at 390px. Contrast meets WCAG AA in both themes, and tap targets are at least 44px.
 
