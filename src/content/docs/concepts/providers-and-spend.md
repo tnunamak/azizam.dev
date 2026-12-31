@@ -31,7 +31,7 @@ The owner can connect a ChatGPT or Claude subscription, so that requests use the
 2. Sign in on the provider's page, and follow the instructions to finish.
 3. Add the subscription to the access plans of the people and apps that may use it. Connecting alone gives nobody access.
 
-Plan models read pictures and PDF files that an app sends with a chat. They also answer in a fixed JSON form when an app asks for one. The model list says which models take pictures and files. See [Pictures and files](../api/openai.md#pictures-and-files).
+Plan models read pictures and PDF files that an app sends with a chat or that a tool returns. They call the tool an app demands. They also answer in a fixed JSON form when an app asks for one. The model list says which models take pictures and files. See [Pictures and files](../api/openai.md#pictures-and-files).
 
 Open the subscription to see two kinds of numbers. **Plan limits** are what the provider reports: how much of each limit is used, when it resets and when the gateway last read it. If the provider sends no number, or the last one is too old, the page says so. **Used through Azizam** counts only the requests that this gateway sent in the last 24 hours and 7 days, not what you use elsewhere.
 
