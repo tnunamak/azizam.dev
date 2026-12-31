@@ -27,6 +27,21 @@ Then check the engine's status and send a real request, for example from **Try**
 
 The gateway applies a saved change without a restart.
 
+## Use the computer for something else for a while
+
+A mode keeps some engines out of use for a while, for example while the computer trains a model. Only the owner can make a mode or turn it on. The engines' own settings stay as they are.
+
+1. Open **Engines**. Under **Modes**, select **Make a mode**.
+2. Give it a name, such as `Reserved for training`. You can add a reason for people to read. Under **Keep these engines off**, select the engines, then select **Save mode**.
+3. Open the mode's actions menu and select **Turn on with an end time**. Enter the time under **End**.
+4. Keep **Go back to normal** if the mode should end by itself at that time. Choose **Only remind me** if you want to end it yourself. Then select **Turn on**.
+
+To start without an end time, select **Turn on** next to the mode. Only one mode can be on: turning on another one ends the first.
+
+Each engine finishes the work it has, then stops. Before you start your other work, read the panel at the top of **Engines**. It names every engine that is still running or may still use memory. In the same panel you can change the end time or select **Back to normal**.
+
+While a mode is on, a request for one of its engines is refused, and the answer gives your reason. After the mode ends, an engine starts again with the next request that needs it.
+
 ## Read health status
 
 A health probe can report one of three things: healthy, not healthy, or unknown. Unknown does not mean healthy.
