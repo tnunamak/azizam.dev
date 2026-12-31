@@ -21,6 +21,11 @@ const apps = [
   ['LibreChat', 'librechat'],
   ['OpenWhispr', 'openwhispr'],
 ];
+const steps = [
+  { name: 'connect', title: 'Add the servers you run', text: 'Azizam calls them engines. Give the address of Ollama, LM Studio, ComfyUI or another server, and Azizam finds its models.', alt: 'The first step of Add engine: a choice of server kinds, such as any OpenAI-compatible server, or a server with its own model list like Ollama.' },
+  { name: 'plan', title: 'Decide who may use what', text: 'Each person has an access plan: which kinds of work, which models, and whether paid ones too.', alt: 'The access plan Teen with a list of what it allows: chat, images, video and more.' },
+  { name: 'usage', title: 'See what is used', text: 'Requests by day and by kind of work, and what paid services cost this month.', alt: 'The Usage page of a demo household: requests and spend of the month, and a bar chart of the requests of each day.' },
+];
 const install = `git clone ${CODE_URL}.git
 cd azizam
 docker compose up -d`;
@@ -29,14 +34,18 @@ docker compose up -d`;
   <main id="content" tabindex="-1">
     <section class="hero" aria-labelledby="home-title">
       <div class="hero-grid wrap">
+        <h1 id="home-title">Share your home AI with the whole household</h1>
         <div class="hero-copy">
-          <h1 id="home-title">Share your home AI with the whole household</h1>
           <p class="hero-description">Azizam is a private website for your home server. Connect the AI servers you run, such as Ollama and ComfyUI. Your family then chats and makes pictures, videos, songs and speech in a browser, and your apps use the same models.</p>
+          <div class="command">
+            <pre tabindex="0" aria-label="Install commands"><code>{install}</code></pre>
+            <button type="button" class="command-copy" data-copy hidden>Copy commands</button>
+          </div>
           <div class="hero-actions">
             <a class="btn btn-light" data-cta href="#install">Install Azizam</a>
             <a class="btn btn-quiet" data-cta href={CODE_URL}>Code on GitHub</a>
           </div>
-          <p class="hero-note">Free and open source, for Linux. You bring the AI models.</p>
+          <p class="hero-note">Free and open source, for Linux. You need Docker and a chat server that runs, such as Ollama. Pictures, video and songs need ComfyUI too.</p>
         </div>
         <AppView name="home" width={1770} height={1200} phoneWidth={780} phoneHeight={1410} eager alt="The Home page of a demo household in Azizam: a box to describe what you want, buttons for chat, images, video and voice, and the latest pictures below." />
       </div>
@@ -73,9 +82,25 @@ docker compose up -d`;
       <AppView name="people" width={1240} height={749} phoneWidth={760} phoneHeight={1017} alt="The People page of a demo household: five people, each with an access plan such as Builder, Everyone or Teen, and when they were last active." />
     </section>
 
+    <section id="setup" class="chapter wrap" aria-labelledby="setup-title">
+      <h2 id="setup-title">You set it up in the browser</h2>
+      <ol class="steps">
+        {steps.map(({ name, title, text, alt }) => (
+          <li>
+            <picture>
+              <source media="(prefers-color-scheme: dark)" srcset={`/images/app/${name}-dark.webp`} />
+              <img src={`/images/app/${name}-light.webp`} width="860" height="1392" alt={alt} loading="lazy" decoding="async" />
+            </picture>
+            <h3>{title}</h3>
+            <p>{text}</p>
+          </li>
+        ))}
+      </ol>
+    </section>
+
     <section id="apps" class="chapter wrap split split-top" aria-labelledby="apps-title">
       <div>
-        <h2 id="apps-title">Your apps can use it too</h2>
+        <h2 id="apps-title">Keep the apps you already use</h2>
         <p class="lede">Most apps need two things: your Azizam address and a key of their own, which you can turn off at any time. ChatGPT and Claude sign in instead, and can then use your picture, speech and music models.</p>
         <p class="lede">Your own code can speak to it as it speaks to OpenAI, Anthropic or Ollama. <a href="/docs/api/">API guides</a></p>
       </div>
@@ -94,7 +119,7 @@ docker compose up -d`;
         <div class="ways">
           <div>
             <h3>Chat, with Docker</h3>
-            <p>You need Docker and a chat server, such as Ollama, LM Studio or llama.cpp, on this computer or another one at home. Azizam itself needs no graphics card.</p>
+            <p>You need Git, Docker Compose and a chat server that runs, such as Ollama, LM Studio or llama.cpp, on this computer or another one at home. Azizam itself needs no graphics card.</p>
             <div class="command">
               <pre tabindex="0" aria-label="Install commands"><code>{install}</code></pre>
               <button type="button" class="command-copy" data-copy hidden>Copy commands</button>
@@ -116,9 +141,9 @@ docker compose up -d`;
 </Base>
 
 <script>
-  const button = document.querySelector<HTMLButtonElement>('[data-copy]');
-  const code = document.querySelector('.command code');
-  if (button && code && navigator.clipboard) {
+  for (const button of document.querySelectorAll<HTMLButtonElement>('[data-copy]')) {
+    const code = button.parentElement?.querySelector('code');
+    if (!code || !navigator.clipboard) continue;
     button.hidden = false;
     button.addEventListener('click', async () => {
       await navigator.clipboard.writeText(code.textContent ?? '');
