@@ -44,6 +44,10 @@ print(response.message.content)
 
 Chat and generate stream by default, as newline-delimited JSON. Tools, images, JSON and schema output, and thinking work. The routes also include `embed`, `embeddings`, `tags`, `show`, `ps` and `version`.
 
+A chat can carry pictures in `images`, as base64 data. A model on your Claude plan or your ChatGPT plan can read them. The Ollama form has no file part, so a PDF cannot be sent this way. Use the [OpenAI](openai.md#pictures-and-files) or [Anthropic](anthropic.md#pictures-and-files) form for a PDF.
+
+An app can ask for an answer in a fixed JSON form with `format`: `"json"` for any JSON object, or a schema. Plan models follow the form.
+
 Sampling options go to the engine. Read a model's details with `/ollama/api/show`.
 
 ## Limits
