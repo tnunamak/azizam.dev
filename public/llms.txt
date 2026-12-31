@@ -9,3 +9,5 @@ Open source, Apache License 2.0, for Linux. You connect the engines you run, suc
 - Documentation: /docs/
 - API guide (OpenAI, Anthropic, Ollama, A1111 shapes; media jobs; MCP): /docs/api/
 - Examples (request shapes to copy): /examples/
+
+A connected ChatGPT or Claude plan gives plan models that read pictures and PDF files sent with a chat, and answer in a fixed JSON form when an app asks. The model list says which models take pictures and files. A local model that cannot read a file says so, and a list of backup models can move the request to a model that can.

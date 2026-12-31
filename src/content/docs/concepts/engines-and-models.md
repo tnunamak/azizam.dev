@@ -36,7 +36,8 @@ To make a list, open **Discover → Models** as the owner and choose **Make a li
 What to expect:
 
 - The next model is asked when a model is off, busy or out of allowance, or fails before any part of an answer reaches the app. It is not asked when the first model says that the request is wrong, or when the person may not use the first model. When no model answers, the app gets an error.
-- The app gets one model’s answer. Once part of an answer has reached the app, no other model takes over.
+- The app gets one model’s answer. Once part of an answer has reached the app, no other model takes over. If the app stops the request early, no other model is asked.
+- A model that cannot read a file in the newest message does not end the request. The next model in the list is asked, so a list can put a local model first and a plan model after it for PDFs. The same happens in a model group. See [Pictures and files](../api/openai.md#pictures-and-files).
 - When a backup model answers, the conversation stays with it until an hour after its last answer. ChatGPT and Claude subscriptions count text they have just read for less than new text, so moving a long conversation back and forth would use them up faster. While the conversation stays, `x-azizam-fallback` says `conversation_kept`. Azizam tries the list again when that model fails, or when the app shortens the conversation to less than half. A local model earlier in the list is also tried again at the next message, once Azizam has not seen it fail for 10 minutes.
 - The conversation goes to each model that is tried. If the list has models from online providers, each provider that is tried receives the conversation, and each try can use its allowance or cost money.
 - Each person still gets only the models their access plan allows. A paid provider lower on the list also needs the plan's permission to use a paid provider when an engine is unavailable.

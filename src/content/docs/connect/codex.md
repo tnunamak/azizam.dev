@@ -7,6 +7,8 @@ summary: "Set up Codex to connect through your gateway."
 
 Use these settings to configure Codex as a Client for your gateway.
 
+Pictures and PDFs sent with a chat go to the model you choose. A model on your Claude plan or your ChatGPT plan can read them. A local model that cannot read a file says so. See [Pictures and files](../api/openai.md#pictures-and-files).
+
 ## Key setup
 
 ### Settings

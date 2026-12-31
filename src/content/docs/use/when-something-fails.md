@@ -15,6 +15,18 @@ Select **Try again**, or **Refresh** if the page shows that instead. If the page
 
 Read the message in Try. Select **Edit and run again** when it is offered. Your values stay in the form. Check them, then select **Run**. The button does not repeat the request on its own.
 
+## A model cannot read a file
+
+The message says the model cannot read files. Send the words of the file as text, or choose a model that takes files. The owner can set up a list of [backup models](../concepts/engines-and-models.md#backup-models), so another model takes over when one cannot read a file.
+
+## A picture in an old chat no longer loads
+
+On a Claude plan, the chat goes on without that picture. The model is told the picture is unavailable, so it can still answer the rest of the chat.
+
+## You stop a request
+
+If you stop a request early, the model stops too. It does not keep working on an answer nobody will read.
+
 ## The connection drops while something is made
 
 The gateway may still be making it. Select **Open Library** when it is offered, and look for the finished creation before you start another run. For other requests, reconnect and use **Edit and run again**.
