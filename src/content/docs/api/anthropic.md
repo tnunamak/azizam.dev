@@ -52,9 +52,9 @@ An image block carries a picture, as base64 data or a web address. A document bl
 {"type": "document", "source": {"type": "base64", "media_type": "application/pdf", "data": "<base64 data>"}}
 ```
 
-A model on your Claude plan or your ChatGPT plan can read pictures and PDFs sent this way. A document block that points at a web address or a file ID is refused. A local model that cannot read a file refuses it, and the message says to pick a model whose entry in the model list takes files. With a list of [backup models](../concepts/engines-and-models.md#backup-models), the next model is asked instead. The limits on size and count are in [Pictures and files](openai.md#pictures-and-files).
+A model on your Claude plan or your ChatGPT plan can read pictures and PDFs sent this way. They also read a PDF from a public web address (`"source": {"type": "url", "url": "https://…"}`), and pictures and PDFs inside a tool result. A document block with a file ID is refused. A local model that cannot read a file refuses it, and the message says to pick a model whose entry in the model list takes files. With a list of [backup models](../concepts/engines-and-models.md#backup-models), the next model is asked instead. The limits on size and count are in [Pictures and files](openai.md#pictures-and-files).
 
-An app can ask for an answer in a fixed JSON form with `output_config.format`. Plan models follow the form.
+An app can ask for an answer in a fixed JSON form with `output_config.format`. Plan models follow the form. What they do with a demanded tool call and with strict tools is in [Tools on plan models](openai.md#tools-on-plan-models).
 
 Models are listed at `/anthropic/v1/models`. The list does not say which models take pictures or files. That is in the OpenAI model list; see [Pictures and files](openai.md#pictures-and-files).
 

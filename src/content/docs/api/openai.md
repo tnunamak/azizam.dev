@@ -54,13 +54,22 @@ print(json.dumps({"model": os.environ["AZIZAM_MODEL"], "messages": [{"role": "us
 PY
 ```
 
-In Responses, the parts are `input_image` and `input_file`, with the same addresses and `file_data`. Send the file itself. Do not rely on a web address for a PDF, or on a file ID from another service.
+In Responses, the parts are `input_image` and `input_file`, with the same addresses and `file_data`. A model on your ChatGPT or Claude plan also takes the web address of a PDF, as `file_url` in an `input_file` part. The provider opens that address itself, so it must be public. For every other model, send the file itself. A file ID from another service does not work.
 
-On a Claude plan, one message holds at most 20 pictures and files together, and 20 MB of them. One picture is at most 9 MB, and is a JPEG, PNG, GIF or WebP file. A picture's web address must start with `https://`. If a picture's web address has died, the chat goes on without that picture, and the model is told the picture is unavailable.
+On a Claude plan, one message holds at most 20 pictures and files together, and 20 MB of them. One picture is at most 9 MB, and is a JPEG, PNG, GIF or WebP file. A picture's web address must start with `https://`. If a web address in an older message has died, the chat goes on without that picture or PDF, and the model is told it is unavailable. A dead address in the newest message is refused with HTTP 400. On a ChatGPT plan, a dead address in an older message stops the chat too. Send the file itself if the chat will be long.
 
 A file in an older message does not stop a local model. The file is left out, and the model is told a file was not shown. Only a file in the newest message is refused, with HTTP 400 and the code `files_not_accepted`.
 
 The model list says what each model takes. In `/v1/models`, `architecture.input_modalities` holds `text`, and `image` and `file` when the model takes pictures and files. Plan models list all three. A backup list shows only what every model in it takes.
+
+## Tools on plan models
+
+Models on your ChatGPT or Claude plan take tools the way their provider does:
+
+- `tool_choice` can demand a call: `required` for any tool, or one tool by name. It counts for that one request. If the model still makes no such call, a Claude plan answers with the error `plan_tool_choice_unmet`.
+- A tool with `strict` set to `true` gets arguments that fit its schema. On a Claude plan the gateway checks them, and answers with the error `plan_strict_tool_mismatch` if they do not fit.
+- A tool result can hold pictures and PDFs, so a model can look at a screenshot or a document that your tool returns.
+- A schema can use `$ref` to point at its own definitions.
 
 ## Answers in a fixed JSON form
 
