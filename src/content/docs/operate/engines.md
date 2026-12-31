@@ -27,6 +27,17 @@ Then check the engine's status and send a real request, for example from **Try**
 
 The gateway applies a saved change without a restart.
 
+## Use the computer for something else for a while
+
+A mode keeps some engines out of use for a while, for example while the computer trains a model. The engines' own settings stay as they are.
+
+1. Open **Engines**. Under **Modes**, select **Make a mode**.
+2. Give it a name, such as `Reserved for training`, and a reason. Under **Keep these engines off**, select the engines. Save the mode.
+3. Select **Turn on**. To choose when it ends, open the mode's actions menu instead and select **Turn on with an end time**.
+4. For the end time, choose **Go back to normal**, and the engines are back in use at that time without anyone doing anything. Choose **Only remind me** if you want to end the mode yourself with **Back to normal**.
+
+While a mode is on, a request for one of its engines is refused with your reason, so people and apps can see why.
+
 ## Read health status
 
 A health probe can report one of three things: healthy, not healthy, or unknown. Unknown does not mean healthy.
