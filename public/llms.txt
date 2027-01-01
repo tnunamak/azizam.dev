@@ -11,3 +11,5 @@ Open source, Apache License 2.0, for Linux. You connect the engines you run, suc
 - Examples (request shapes to copy): /examples/
 
 A connected ChatGPT or Claude plan gives plan models that read pictures and PDF files sent with a chat, and answer in a fixed JSON form when an app asks. The model list says which models take pictures and files. A local model that cannot read a file says so, and a list of backup models can move the request to a model that can.
+
+The Library can live on the owner's own S3-compatible storage, such as a NAS: every file is copied there, this computer keeps the files used last up to a chosen size, and older files open from the storage. Guide: /docs/operate/library-storage/

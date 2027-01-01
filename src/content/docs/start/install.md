@@ -171,6 +171,8 @@ Install the files and nodes listed for the Azizam workflow you want to use. For 
 | Accounts, apps, keys, settings and receipts | Named volume `gateway-data`, at `/app/data` | Yes |
 | Creations (pictures, audio, video) and the key that signs download links | Named volume `gateway-cache`, at `/app/cache` | Yes |
 
+The owner can later keep the Library on storage of their own, such as a NAS. Then older creations live there, and this computer keeps the ones used last. See [Keep the Library on your own storage](../operate/library-storage.md).
+
 Keep both volumes when you rebuild or replace containers. `docker compose up -d --build` keeps them. `docker compose down --volumes` deletes them, and so does `docker volume rm`. If you installed an earlier version that kept creations inside the container, download the creations you want to keep before your first upgrade. They are not in the new volume.
 
 Read [Upgrade and back up](../operate/upgrade-and-backup.md) before you replace an installation.

@@ -44,4 +44,5 @@ When a person's choice and the owner's limit are both set, the shorter one wins.
 - Not keeping a prompt does not delete the creation, and does not hide the request from Usage.
 - Keeping a job's input does not guarantee that it will resume after a restart. An interrupted job can fail without being rerun. Check Library before making the item again.
 - The choice does not control what an engine or a provider keeps.
+- A copy on the owner's storage never holds a prompt. Azizam removes the prompt from inside the file before it copies the file there. See [Keep the Library on your own storage](../operate/library-storage.md).
 - Service keys never save prompts for a person. See [Apps and keys](apps-and-keys.md).

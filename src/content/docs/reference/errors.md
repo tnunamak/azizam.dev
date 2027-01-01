@@ -36,6 +36,7 @@ Use the HTTP status and `code` in program logic. Show `message` to people. The g
 | `request_too_large` | 413 | Make the request smaller. See [request limits](configuration.md#request-limits). |
 | `gateway_draining` | 503 | Wait for the `Retry-After` interval, then try again. |
 | `resource_admission_denied` | 503 | The engines are busy. Wait for the `Retry-After` interval, then try again. |
+| `resource_unavailable` | 503 | No room on the graphics card in time. Nothing was sent to the engine. Wait for the `Retry-After` interval when one is given, then try again. See [Configuration](configuration.md#the-check-before-work-starts-on-a-graphics-card). |
 | `files_not_accepted` | 400 | The model cannot read files. Send the text of the file, or pick a model whose entry in the model list takes files. See [Pictures and files](../api/openai.md#pictures-and-files). |
 
 On the Anthropic route, the same refusal carries the message without the code. With a list of backup models, another model is asked instead of returning this error.
@@ -70,6 +71,10 @@ The tables below list the browser route codes, by layer.
 | --- | --- |
 | `asset_not_found` | Choose another item in Library. |
 | `asset_unavailable` | Check a copy you downloaded. |
+| `library_storage_unreachable` | The file is on the gateway's own storage, and that storage does not answer now. The file is still in the Library. Try again in a few minutes, or tell the owner. |
+| `library_no_room` | The file is on the gateway's own storage, and this computer has no room to open it. Ask the owner to free some space. |
+| `library_file_damaged` | The stored copy is damaged. Ask the owner to check the storage. |
+| `library_file_lost` | The file is gone from the gateway's own storage. Ask the owner to look for it in a backup. |
 | `prompt_not_accessible` | Download without the prompt. |
 | `job_not_found` | Choose a job from your own list. |
 | `job_finished` | Refresh to see the result. |

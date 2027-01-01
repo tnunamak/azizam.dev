@@ -30,3 +30,9 @@ Saved prompts are stored in the gateway's database. Anyone with direct access to
 Self-hosting does not hide your data from the person who runs the gateway. Use a gateway run by someone you trust.
 
 Prompt settings control what the gateway keeps. They do not control copies kept by an engine, a provider or a backup.
+
+## Files on the owner's storage
+
+The owner can keep the Library on storage of their own, such as a NAS or a cloud bucket. Whoever runs that storage can read the files on it, as the person who runs this computer can. Choose storage you trust, and protect it with its own keys.
+
+Before a file is copied there, Azizam removes the prompt and other details from inside it. No copy on that storage holds a prompt. Saved prompts stay in the gateway's database on this computer. The keys for the storage are kept in the gateway's encrypted secret store and are never shown again. See [Keep the Library on your own storage](../operate/library-storage.md).

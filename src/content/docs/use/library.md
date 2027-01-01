@@ -48,8 +48,10 @@ You can close the song while it is being split. Each part is a new file in your 
 2. Select **Delete**, if it is shown.
 3. Read the confirmation, then select **Delete**.
 
-This removes the creation from your Library. Copies you downloaded stay where they are. See [Library and retention](../concepts/library-and-retention.md) for what deletion does on the gateway.
+This removes the creation from your Library. Copies you downloaded stay where they are. When the gateway deletes the file, it also deletes the copy on the owner's storage, if one is connected. See [Library and retention](../concepts/library-and-retention.md) for what deletion does on the gateway.
 
 ## When a file is unavailable
 
 Library lists unavailable files separately. Select Show them to see these items, and Refresh library to check again. The message distinguishes files that are unavailable from files that are no longer stored. An unavailable creation can still have a receipt.
+
+If the owner keeps the Library on storage of their own, an older file opens from that storage, so it can take a few seconds. If that storage does not answer, Azizam says the file is on the gateway's own storage and the storage does not answer now. The file is still in your Library. Try again when the storage is back, or tell the owner.
