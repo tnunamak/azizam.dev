@@ -19,6 +19,8 @@ These records are settings. Use the values for the engines you actually run. No 
 
 Then check the engine's status and send a real request, for example from **Try**, before you tell other people to use it.
 
+If a check fails while you add an engine, your choices stay. Fix what the message names and check again. You do not start over.
+
 ## Change an engine safely
 
 - Save a copy of the current settings before you change them.
@@ -61,4 +63,13 @@ Some engines need small changes to requests, such as a renamed or dropped parame
 
 Before you change one, save an example request and response with secrets removed. After the change, compare the new request, response and errors. Test with the value left out as well as with it set. A healthy probe does not prove that the request is right.
 
+## Speech engines and languages
+
+A speech engine does not speak every language. In the engine's record, `languages` lists the language codes it speaks, such as `en` or `fa`. Without the list, the engine takes any text.
+
+When a model is served by more than one speech engine, the gateway reads the language of the text from its letters and asks an engine that speaks it. Persian, Urdu, Arabic, Hebrew, Greek, Thai, Korean, Japanese and Chinese are told apart this way, and a few more. Latin and Cyrillic letters do not tell the language, so texts in English and other Latin letters work as before. A `language` code in the request wins over the letters. If no engine that takes the chosen voice speaks the language, the engines are asked as without a language.
+
+An engine that wants the language in its request sets `send_language` in its record. The gateway then passes the code on as `language`. An engine named directly in a request is always the one that is asked.
+
 Read [Engines and models](../concepts/engines-and-models.md) for how engines, models and workflows fit together, and [Troubleshooting](troubleshooting.md) when an engine is reachable but requests fail.
+

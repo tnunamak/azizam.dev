@@ -39,6 +39,7 @@ Azizam does not download or install models. What you can do depends on the engin
 - Each page under [Build with the API](api/index.md) lists the features that route supports.
 - A local model that is down does not silently become a paid request. Paid providers need explicit setup and permission. See [Providers and spend](concepts/providers-and-spend.md).
 - You run the computer. Updates, backups and HTTPS for other devices are your responsibility. See [Upgrade and back up](operate/upgrade-and-backup.md) and [Security](operate/security.md).
+- The Library can live on storage of your own, such as a NAS, so this computer's disk does not fill up. See [Keep the Library on your own storage](operate/library-storage.md).
 
 ## Find your way around
 

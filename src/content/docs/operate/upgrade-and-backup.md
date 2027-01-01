@@ -10,10 +10,12 @@ Treat an upgrade as maintenance. Make a backup first, and write down the version
 ## What to back up
 
 - **The data volume.** In Docker Compose, accounts, apps, keys, settings and receipts are in the `gateway-data` volume, mounted at `/app/data`. The gateway and the execution sidecar both use it.
-- **The cache volume.** Creations and the key that signs download links are in the `gateway-cache` volume, mounted at `/app/cache`. Rebuilding the container keeps them. If you lose the key, old download links stop working.
+- **The cache volume.** Creations and the key that signs download links are in the `gateway-cache` volume, mounted at `/app/cache`. Rebuilding the container keeps them. If you lose the key, old download links stop working. If you keep the Library on storage of your own, this volume may hold only the files used last, so it is not a copy of the whole Library. Back up that storage too. See [Keep the Library on your own storage](library-storage.md#backups-one-copy-is-not-a-backup).
 - **Your start-up settings.** Keep your Compose changes, `first-run.yml` changes and your `.env` file, if you use one.
 
 Store backups privately. A container image is not a backup of its data.
+
+If the Library lives on your own storage, one command brings it back on a new computer, and the databases still come from your backup. See [Bring the Library back on a new computer](library-storage.md#bring-the-library-back-on-a-new-computer). Before you go back to an older release that cannot open files from that storage, bring every file back to this computer first. See [Go back to an older release](library-storage.md#go-back-to-an-older-release).
 
 To copy both volumes while the containers are stopped, run these commands from the root of the repository. Compose adds the project name to volume names, so find the exact names with `docker volume ls`. This example assumes the project name `azizam`:
 

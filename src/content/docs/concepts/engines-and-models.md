@@ -46,4 +46,6 @@ What to expect:
 
 If an app has its own list of fallback models, turn that off when it uses such a name. Each retry of the app is a new request that can go through the list again, so keep its retries few.
 
+Speech works the same way. When more than one speech engine serves a model, the gateway asks an engine that speaks the language of the text, when the owner has written down which languages each engine speaks. See [Speech engines and languages](../operate/engines.md#speech-engines-and-languages).
+
 To add or change an engine, see [Connect engines](../operate/engines.md).

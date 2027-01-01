@@ -61,3 +61,22 @@ An engine record can name a budget variable with `vram_budget_key`. Status compa
 ## Transcription concurrency
 
 `backends.<engine>.chunking.global_concurrency` applies per gateway process, despite its name. If you run more than one gateway process, each one allows that many uploads and reserves its own disk budget.
+
+## The check before work starts on a graphics card
+
+Engines that share a graphics card can run out of memory when work starts at the same time. A check can decide before work starts: the request waits its turn, an idle engine is asked to give its memory back, or the request gets one clear answer. Nothing is sent to the engine while it waits.
+
+The check is off by default. While it is off, it only records what it would have done and changes nothing. It is the `card_rules` entry of the `resource_admission` configuration section:
+
+| Setting | Default | Effect |
+| --- | --- | --- |
+| `card_rules.enabled` | `false` | The check decides. Off, it only watches. |
+| `card_rules.engines` | none | The services the check decides for. Without this list, it decides for every engine. Engines left out are only watched, and work as before. |
+| `card_rules.wait_s` | `120` | The longest time a request waits for room, in seconds. |
+| `card_rules.job_wait_s` | `1800` | The longest time a job waits for room, in seconds. |
+
+Start with the one engine whose requests fail for lack of memory: name it in `card_rules.engines` and switch the check on. Its requests then wait, or ask idle engines to leave, while every other engine works as before. For example, speech-to-text can wait for the card while a song is being made, without ordinary dictation pushing the song engine out of memory.
+
+An engine record must state its card and how much memory it holds, or the check cannot prove there is room beside it. A request that finds no room in time gets HTTP 503 with the code `resource_unavailable`. See [Error codes](errors.md).
+
+Where the Library's files are kept is not a configuration file setting. The owner sets it in **Settings**, under **Where files are kept**. See [Keep the Library on your own storage](../operate/library-storage.md).

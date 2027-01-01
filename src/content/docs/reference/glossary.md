@@ -67,6 +67,10 @@ A remote service, usually paid, that the gateway can send requests to. See [Prov
 
 A record of what happened to one request. See [Receipts and usage](../concepts/receipts-and-usage.md).
 
+## Library storage
+
+Storage the owner connects, such as a NAS or an S3-compatible bucket, where the Library's files live. This computer then keeps only the files used last. See [Keep the Library on your own storage](../operate/library-storage.md).
+
 ## Workflow
 
 A named task that the owner sets up, such as making a video from a prompt. A workflow lists the inputs it needs.

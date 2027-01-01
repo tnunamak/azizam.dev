@@ -32,6 +32,8 @@ Create the owner account. The owner can configure the gateway and invite other p
 
 Other tasks, such as pictures, video and music, depend on the engines you add for them. For now, choose the chat model you just connected.
 
+If a check fails, your choices stay. Fix what the message names and check again. The screens say what can be done next, and when nothing can run yet.
+
 This tutorial uses `my-chat` as the model name. It is an example, not a built-in model. Use the name you wrote down.
 
 To check it, open **Try**, choose **Chat**, select the model you just added under **Model name**, write a short message in **Prompt** and select **Run**. A reply there means the gateway, the model name and the engine work together. If it fails, see [Read health status](../operate/engines.md#read-health-status).

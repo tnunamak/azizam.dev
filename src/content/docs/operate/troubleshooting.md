@@ -44,6 +44,20 @@ Errors from the browser interface's routes include a layer in `error.details.lay
 - Open **Models** and use a model name that your key can see.
 - Check the engine's status. If the status is unknown, check its health settings in [Connect engines](engines.md#read-health-status).
 
+## A Library file does not open
+
+If the message says the file is on the gateway's own storage and that storage does not answer, the owner keeps the Library on storage of their own, and that storage is off or unreachable. The file is still in the Library. It is not gone. Try again when the storage is back. New files are still made and kept on this computer meanwhile.
+
+If the message says the stored copy is damaged, or the file is gone from the storage, tell the owner. They check the storage and its backup. See [Keep the Library on your own storage](library-storage.md#when-the-storage-is-off-or-full).
+
+## A request waits for the graphics card
+
+If the owner switched on the check before work starts on a graphics card, a request can wait while other work uses the card. A job says that it waits for the graphics card. This is not a hang. If no room comes in time, the answer is HTTP 503 with the code `resource_unavailable`, and nothing was sent to the engine. Try again later. See [Configuration](../reference/configuration.md#the-check-before-work-starts-on-a-graphics-card).
+
+## The gateway does not start after a storage change
+
+Check that the owner's storage is on and reachable, then start the gateway again. Do not delete Library files to make it start. Azizam refuses to start when it cannot read which storage is connected, so that files on the storage are not taken for deleted ones.
+
 ## A job or restart fails
 
 - Do not assume that an interrupted job resumes. Follow the error for that job.

@@ -48,6 +48,7 @@
    "operate/invite-people",
    "operate/security",
    "operate/upgrade-and-backup",
+   "operate/library-storage",
    "operate/troubleshooting"
   ]
  },
