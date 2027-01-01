@@ -36,6 +36,11 @@
 .split .app-view img { border: 1px solid var(--line); }
 
 .chapter { padding-top: 112px; }
+
+/* The film right after the hero: what Azizam is, shown before it is described. */
+.film-chapter { padding-top: 72px; }
+.app-film { max-width: 1024px; margin: 0 auto; }
+.app-film figcaption { margin-top: 12px; color: var(--muted); font-size: 15px; line-height: 1.45; }
 .split { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 32px 64px; align-items: center; }
 .split-top { align-items: start; }
 
@@ -43,8 +48,7 @@
 .made { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 40px 24px; margin-top: 40px; }
 .made figure { grid-column: span 4; margin: 0; }
 .made .made-video { grid-column: span 8; }
-.made img, .made video { display: block; width: 100%; height: auto; border-radius: 12px; background: var(--panel2); }
-.made .made-video video { aspect-ratio: 768 / 512; object-fit: cover; }
+.made img { display: block; width: 100%; height: auto; border-radius: 12px; background: var(--panel2); }
 .made figcaption { margin-top: 12px; max-width: 62ch; color: var(--muted); font-size: 15px; line-height: 1.45; }
 .made .words { display: block; margin-bottom: 4px; }
 .made-sound { grid-column: span 4; display: grid; gap: 16px; align-content: start; }
@@ -88,6 +92,7 @@
 }
 @media (max-width: 639px) {
   .chapter { padding-top: 80px; }
+  .film-chapter { padding-top: 48px; }
   .install { margin-top: 80px; padding-block: 64px; }
   .hero-description { margin-top: 16px; font-size: 18px; }
   /* Nobody installs a server from a phone. The commands are further down. */

@@ -28,7 +28,7 @@ async function waitForQuietMachine(limit = 24) {
 }
 
 // Serve dist/ with a small static server (no preview daemon to clean up).
-const types = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.webp': 'image/webp', '.txt': 'text/plain', '.wasm': 'application/wasm' };
+const types = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.webp': 'image/webp', '.txt': 'text/plain', '.wasm': 'application/wasm', '.mp4': 'video/mp4', '.mp3': 'audio/mpeg', '.woff2': 'font/woff2' };
 const distDir = new URL('../dist/', import.meta.url).pathname;
 let server;
 let url = process.env.SITE_URL;
@@ -40,7 +40,15 @@ if (!url) {
       const file = join(distDir, path);
       assert.ok(file.startsWith(distDir));
       const body = await readFile(file);
-      res.writeHead(200, { 'content-type': types[extname(file)] || 'application/octet-stream' }).end(body);
+      const type = types[extname(file)] || 'application/octet-stream';
+      const range = /^bytes=(\d+)-(\d*)$/.exec(req.headers.range || '');
+      if (range) {
+        const start = Number(range[1]);
+        const end = range[2] ? Number(range[2]) : body.length - 1;
+        res.writeHead(206, { 'content-type': type, 'content-range': `bytes ${start}-${end}/${body.length}`, 'accept-ranges': 'bytes', 'content-length': end - start + 1 }).end(body.subarray(start, end + 1));
+      } else {
+        res.writeHead(200, { 'content-type': type, 'accept-ranges': 'bytes' }).end(body);
+      }
     } catch {
       res.writeHead(404, { 'content-type': 'text/plain' }).end('not found');
     }
@@ -135,12 +143,15 @@ for (const [path, { html }] of pages) if (path.startsWith('/docs/')) {
 const docsCount = [...pages.keys()].filter((p) => p.startsWith('/docs/')).length;
 assert.equal(docsCount, navCount, 'Every page in the sidebar is built, and every built page is in the sidebar');
 assert.ok((await readdir(join(dist, 'pagefind'))).includes('pagefind.js'), 'Pagefind index exists');
+for (const film of ['media/app-film.mp4', 'media/app-film-phone.mp4', 'media/app-film.webp', 'media/app-film-phone.webp', 'media/garden-breeze.mp4']) {
+  await readFile(join(dist, film)).catch(() => assert.fail(`dist/${film} is missing; run node scripts/record-film.mjs <azizam checkout>`));
+}
 summary.push({ pages: pages.size, docs: docsCount, internalLinksChecked: links });
 
 // ---- Browser checks ----------------------------------------------------------------------
 await waitForQuietMachine();
 const browser = await chromium.launch({ executablePath: '/usr/bin/google-chrome', headless: true, args: ['--no-sandbox'] });
-const TAP = 'button, summary, .btn, .site-nav a, .site-disclosure nav a, .brand, .foot-links a, .chips a, .pager a, .docs-menu a, .toc-inline a, .search-open, .copy-btn, .code-bar .copy';
+const TAP = 'button, summary, .film input[type="range"], .btn, .site-nav a, .site-disclosure nav a, .brand, .foot-links a, .chips a, .pager a, .docs-menu a, .toc-inline a, .search-open, .copy-btn, .code-bar .copy';
 const SAMPLES = [
   { name: 'home', path: '/' },
   { name: 'examples', path: '/examples/' },
@@ -217,7 +228,7 @@ try {
           assert.equal(await page.locator('.hero-description').innerText(), HOME_SUBHEAD);
           const words = (await page.locator('main').innerText()).split(/\s+/).filter(Boolean).length;
           assert.ok(words >= 150 && words <= 1000, `${label}: ${words} words`);
-          assert.ok(height1 <= (width === 1440 ? 6000 : 9000), `${label}: page height ${height1}`);
+          assert.ok(height1 <= (width === 1440 ? 6000 : 9500), `${label}: page height ${height1}`); // the film section adds a phone-tall player at 390
           const inFirstScreen = await page.locator('h1, [data-cta]').evaluateAll((els) => els.map((el) => el.getBoundingClientRect().bottom <= innerHeight));
           assert.equal(inFirstScreen.length, 3);
           assert.ok(inFirstScreen.every(Boolean), `${label}: h1 and both CTAs in the first screen`);
@@ -271,6 +282,44 @@ try {
             await page.waitForFunction((a) => a.paused, audio);
             await iconIs(chip, 'play', `${label}: the paused clip shows the play icon`);
           }
+          // The films: poster first, nothing plays by itself (these contexts
+          // prefer reduced motion), then the player answers the keyboard.
+          const films = page.locator('[data-film]');
+          assert.equal(await films.count(), 2, `${label}: two films, the app and the garden`);
+          for (const film of await films.all()) {
+            const video = film.locator('[data-film-video]');
+            assert.equal(await video.getAttribute('preload'), 'none', `${label}: a film preloads nothing but its poster`);
+            assert.ok(await video.getAttribute('poster'), `${label}: a film has a poster`);
+            assert.equal(await video.evaluate((v) => v.paused && v.currentTime === 0), true, `${label}: no film plays by itself`);
+            assert.equal(await film.locator('[data-film-big]:visible').count(), 1, `${label}: one large play button`);
+            assert.equal(await film.locator('[data-film-seek]').count(), 1, `${label}: a seek bar`);
+            assert.equal(await film.locator('[data-film-full]').count(), 1, `${label}: a full screen button`);
+          }
+          // Sound only where the film has sound: the garden, not the silent app film.
+          assert.equal(await films.nth(0).locator('[data-film-mute]').count(), 0, `${label}: the silent film has no sound button`);
+          assert.equal(await films.nth(1).locator('[data-film-mute]').count(), 1, `${label}: the garden film has a sound button`);
+          const garden = films.nth(1);
+          const gardenVideo = garden.locator('[data-film-video]');
+          await garden.scrollIntoViewIfNeeded();
+          await garden.locator('[data-film-big]').focus();
+          await page.keyboard.press('Enter');
+          await page.waitForFunction((v) => !v.paused && v.currentTime > 0, await gardenVideo.elementHandle());
+          assert.match(await garden.locator('[data-film-toggle]').getAttribute('aria-label'), /^Pause /, `${label}: the playing film offers pause`);
+          await garden.locator('[data-film-seek]').focus();
+          await page.keyboard.press('ArrowRight');
+          await page.waitForFunction((v) => v.currentTime >= 1, await gardenVideo.elementHandle());
+          assert.match(await garden.locator('[data-film-seek]').getAttribute('aria-valuetext'), /^0:0\d of 0:03$/, `${label}: the seek bar says where it is`);
+          await garden.locator('[data-film-toggle]').focus();
+          await page.keyboard.press('Space');
+          await page.waitForFunction((v) => v.paused, await gardenVideo.elementHandle());
+          await garden.locator('[data-film-mute]').click();
+          assert.equal(await gardenVideo.evaluate((v) => v.muted), true, `${label}: the sound button mutes`);
+          // No sideways scrolling at 360, 768 or 1440, with the films on the page.
+          for (const filmWidth of [360, 768, 1440]) {
+            await page.setViewportSize({ width: filmWidth, height: 900 });
+            assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false, `home ${filmWidth} ${theme}: sideways scroll with films`);
+          }
+          await page.setViewportSize({ width, height });
           await page.evaluate(() => scrollTo(0, 0));
           const footer = await page.locator('.foot-links').evaluate((nav) => {
             const wrap = nav.parentElement;
@@ -357,6 +406,8 @@ try {
   assert.equal(await page.locator('.hero .app-view img').isVisible(), true);
   assert.equal(await page.locator('audio[controls]:visible').count(), 2, 'without JavaScript the clips keep the browser controls');
   assert.equal(await page.locator('.chip-play:visible').count(), 0, 'without JavaScript no dead play button shows');
+  assert.equal(await page.locator('video[controls]:visible').count(), 2, 'without JavaScript the films keep the browser controls');
+  assert.equal(await page.locator('[data-film-big]:visible, [data-film-bar]:visible').count(), 0, 'without JavaScript no dead film controls show');
   await page.goto(url + '/docs/start/install/', { waitUntil: 'networkidle' });
   assert.equal(await page.locator('pre').first().isVisible(), true);
   await plain.close();

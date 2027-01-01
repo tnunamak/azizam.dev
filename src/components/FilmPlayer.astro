@@ -1,0 +1,365 @@
+---
+// One player for the films on the home page. The poster and the browser's own
+// controls are there first; with JavaScript this component takes over and
+// shows a large play button, then play and pause, a seek bar that can be
+// dragged, the time, sound where the film has sound, and full screen.
+// Nothing plays by itself, so a visitor who prefers reduced motion is not
+// moved without asking. No library.
+interface Props {
+  src: string;
+  /** A version recorded at a phone's width, shown on narrow screens. */
+  phoneSrc?: string;
+  poster: string;
+  /** The poster of the phone version. */
+  phonePoster?: string;
+  /** Short name of the film, used in the controls' names. */
+  title: string;
+  /** One sentence that says what the film shows. */
+  description: string;
+  width: number;
+  height: number;
+  phoneWidth?: number;
+  phoneHeight?: number;
+  /** True only where the film has sound; then a sound button is shown. */
+  sound?: boolean;
+}
+const {
+  src,
+  phoneSrc,
+  poster,
+  phonePoster,
+  title,
+  description,
+  width,
+  height,
+  phoneWidth,
+  phoneHeight,
+  sound = false,
+} = Astro.props;
+const descriptionId = `film-${title.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`;
+---
+
+<div
+  class="film"
+  data-film
+  style={`--film-ratio: ${width} / ${height};${phoneWidth && phoneHeight ? ` --film-phone-ratio: ${phoneWidth} / ${phoneHeight};` : ''}`}
+>
+  <video
+    data-film-video
+    controls
+    playsinline
+    preload="none"
+    poster={poster}
+    data-phone-poster={phonePoster}
+    width={width}
+    height={height}
+    muted={!sound}
+    aria-label={title}
+    aria-describedby={descriptionId}
+  >
+    {phoneSrc && <source media="(max-width: 639px)" src={phoneSrc} type="video/mp4" />}
+    <source src={src} type="video/mp4" />
+  </video>
+  <p class="visually-hidden" id={descriptionId}>{description}</p>
+  <button type="button" class="film-big" data-film-big hidden aria-label={`Play ${title}`}>
+    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+      <path d="M8.5 5.8v12.4a.8.8 0 0 0 1.2.7l9.9-6.2a.8.8 0 0 0 0-1.4L9.7 5.1a.8.8 0 0 0-1.2.7Z" />
+    </svg>
+  </button>
+  <div class="film-bar" data-film-bar hidden>
+    <button type="button" class="film-btn" data-film-toggle aria-label={`Play ${title}`}>
+      <svg class="icon-play" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <path d="M8.5 5.8v12.4a.8.8 0 0 0 1.2.7l9.9-6.2a.8.8 0 0 0 0-1.4L9.7 5.1a.8.8 0 0 0-1.2.7Z" />
+      </svg>
+      <svg class="icon-pause" viewBox="0 0 24 24" aria-hidden="true" focusable="false" hidden>
+        <path d="M7 5.5h3.6v13H7zM13.4 5.5H17v13h-3.6z" />
+      </svg>
+    </button>
+    <input
+      type="range"
+      class="film-seek"
+      data-film-seek
+      min="0"
+      max="1000"
+      step="5"
+      value="0"
+      aria-label={`Seek in ${title}`}
+    />
+    <span class="film-time" data-film-time aria-hidden="true">0:00 / 0:00</span>
+    {
+      sound && (
+        <button type="button" class="film-btn" data-film-mute aria-label={`Mute ${title}`} aria-pressed="false">
+          <svg class="icon-sound" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M4 9.5v5h3.5L12 18.6V5.4L7.5 9.5H4Z" />
+            <path d="M15 9.2a4 4 0 0 1 0 5.6M17.4 6.8a7.4 7.4 0 0 1 0 10.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+          </svg>
+          <svg class="icon-muted" viewBox="0 0 24 24" aria-hidden="true" focusable="false" hidden>
+            <path d="M4 9.5v5h3.5L12 18.6V5.4L7.5 9.5H4Z" />
+            <path d="m15.5 9.5 5 5m0-5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+          </svg>
+        </button>
+      )
+    }
+    <button type="button" class="film-btn" data-film-full aria-label={`Full screen ${title}`}>
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <path
+          d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </svg>
+    </button>
+  </div>
+</div>
+
+<style>
+  .film {
+    position: relative;
+    overflow: hidden;
+    border-radius: 12px;
+    background: var(--ink);
+    aspect-ratio: var(--film-ratio);
+  }
+  .film video {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    background: var(--ink);
+  }
+  /* While the film plays and nobody points at it, the controls step aside: they lie over its lower edge. */
+  .film-bar { transition: opacity 0.2s; }
+  .film.resting .film-bar:not(:has(:focus-visible)) { opacity: 0; }
+  .film-big {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: #fff;
+  }
+  .film-big svg {
+    width: 76px;
+    height: 76px;
+    padding: 22px;
+    border-radius: 50%;
+    background: var(--primary);
+    fill: currentColor;
+    box-shadow: 0 6px 28px rgb(0 0 0 / 0.35);
+  }
+  .film-big:hover svg { background: var(--accent); }
+  .film-bar {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 6px 10px;
+    background: linear-gradient(transparent, rgb(10 20 24 / 0.82) 38%);
+    color: #fff;
+  }
+  .film-btn {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: #fff;
+  }
+  .film-btn:hover { background: rgb(255 255 255 / 0.16); }
+  .film-btn svg { width: 22px; height: 22px; fill: currentColor; }
+  .film-seek {
+    flex: 1;
+    min-width: 0;
+    height: 44px;
+    margin: 0;
+    appearance: none;
+    background: transparent;
+    --played: 0%;
+  }
+  .film-seek::-webkit-slider-runnable-track {
+    height: 6px;
+    border-radius: 3px;
+    background: linear-gradient(to right, var(--brand) var(--played), rgb(255 255 255 / 0.35) var(--played));
+  }
+  .film-seek::-webkit-slider-thumb {
+    appearance: none;
+    width: 20px;
+    height: 20px;
+    margin-top: -7px;
+    border: 2px solid #fff;
+    border-radius: 50%;
+    background: var(--primary);
+  }
+  .film-seek::-moz-range-track {
+    height: 6px;
+    border-radius: 3px;
+    background: rgb(255 255 255 / 0.35);
+  }
+  .film-seek::-moz-range-progress {
+    height: 6px;
+    border-radius: 3px;
+    background: var(--brand);
+  }
+  .film-seek::-moz-range-thumb {
+    width: 16px;
+    height: 16px;
+    border: 2px solid #fff;
+    border-radius: 50%;
+    background: var(--primary);
+  }
+  .film-time {
+    flex: none;
+    padding-inline: 6px;
+    font-size: 14px;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .film :focus-visible { outline: 2px solid #fff; outline-offset: -2px; }
+  .film-big:focus-visible { outline-offset: -4px; }
+  @media (max-width: 639px) {
+    .film { aspect-ratio: var(--film-phone-ratio, var(--film-ratio)); }
+    .film-big svg { width: 64px; height: 64px; padding: 18px; }
+    .film-time { font-size: 13px; padding-inline: 2px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .film *, .film *::before, .film *::after { transition: none !important; animation: none !important; }
+  }
+</style>
+
+<script>
+  // Progressive enhancement: take over the controls only when this script
+  // runs. Without it the browser's own controls stay on the film.
+  const clock = (seconds: number) => {
+    if (!Number.isFinite(seconds) || seconds < 0) return '0:00';
+    const whole = Math.floor(seconds);
+    return `${Math.floor(whole / 60)}:${String(whole % 60).padStart(2, '0')}`;
+  };
+
+  for (const film of document.querySelectorAll<HTMLElement>('[data-film]')) {
+    const video = film.querySelector<HTMLVideoElement>('[data-film-video]')!;
+    const big = film.querySelector<HTMLButtonElement>('[data-film-big]')!;
+    const bar = film.querySelector<HTMLElement>('[data-film-bar]')!;
+    const toggle = film.querySelector<HTMLButtonElement>('[data-film-toggle]')!;
+    const playIcon = toggle.querySelector<SVGElement>('.icon-play')!;
+    const pauseIcon = toggle.querySelector<SVGElement>('.icon-pause')!;
+    const seek = film.querySelector<HTMLInputElement>('[data-film-seek]')!;
+    const time = film.querySelector<HTMLElement>('[data-film-time]')!;
+    const mute = film.querySelector<HTMLButtonElement>('[data-film-mute]');
+    const full = film.querySelector<HTMLButtonElement>('[data-film-full]')!;
+    const title = video.getAttribute('aria-label') ?? 'film';
+    let started = false;
+    let scrubbing = false;
+
+    video.removeAttribute('controls');
+    big.hidden = false;
+    if (video.dataset.phonePoster && matchMedia('(max-width: 639px)').matches) video.poster = video.dataset.phonePoster;
+
+    // The controls show for a moment whenever somebody points at the film or touches it.
+    let rest = 0;
+    const wake = () => {
+      clearTimeout(rest);
+      film.classList.remove('resting');
+      if (!video.paused) rest = window.setTimeout(() => film.classList.add('resting'), 1200);
+    };
+    film.addEventListener('pointermove', wake);
+    film.addEventListener('pointerdown', wake);
+
+    const paint = () => {
+      const share = video.duration ? video.currentTime / video.duration : 0;
+      if (!scrubbing) seek.value = String(Math.round(share * 1000));
+      seek.style.setProperty('--played', `${share * 100}%`);
+      seek.setAttribute(
+        'aria-valuetext',
+        `${clock(video.currentTime)} of ${clock(video.duration)}`,
+      );
+      time.textContent = `${clock(video.currentTime)} / ${clock(video.duration)}`;
+    };
+    const setPlaying = (playing: boolean) => {
+      playIcon.toggleAttribute('hidden', playing);
+      pauseIcon.toggleAttribute('hidden', !playing);
+      toggle.setAttribute('aria-label', `${playing ? 'Pause' : 'Play'} ${title}`);
+      if (playing) {
+        started = true;
+        bar.hidden = false;
+        // Whoever started the film with the keyboard goes on from the controls.
+        if (document.activeElement === big && big.matches(':focus-visible')) toggle.focus();
+        big.hidden = true;
+      }
+      wake();
+    };
+    const play = () => {
+      // One film at a time on the page.
+      for (const other of document.querySelectorAll<HTMLVideoElement>('[data-film-video]')) {
+        if (other !== video && !other.paused) other.pause();
+      }
+      void video.play();
+    };
+
+    big.addEventListener('click', play);
+    toggle.addEventListener('click', () => (video.paused ? play() : video.pause()));
+    video.addEventListener('click', () => {
+      if (started) (video.paused ? play() : video.pause());
+    });
+    video.addEventListener('play', () => setPlaying(true));
+    video.addEventListener('pause', () => setPlaying(false));
+    video.addEventListener('ended', () => {
+      setPlaying(false);
+      big.hidden = false;
+      big.setAttribute('aria-label', `Play ${title} again`);
+      paint();
+    });
+    video.addEventListener('loadedmetadata', paint);
+    video.addEventListener('durationchange', paint);
+    video.addEventListener('timeupdate', paint);
+    seek.addEventListener('pointerdown', () => { scrubbing = true; });
+    seek.addEventListener('pointerup', () => { scrubbing = false; });
+    // Arrow keys move by five seconds; the bar's own step is for dragging.
+    seek.addEventListener('keydown', (event) => {
+      if (!video.duration) return;
+      const moves: Record<string, number> = {
+        ArrowLeft: video.currentTime - 5,
+        ArrowDown: video.currentTime - 5,
+        ArrowRight: video.currentTime + 5,
+        ArrowUp: video.currentTime + 5,
+        Home: 0,
+        End: video.duration,
+      };
+      if (!(event.key in moves)) return;
+      event.preventDefault();
+      video.currentTime = Math.min(video.duration, Math.max(0, moves[event.key]));
+      paint();
+    });
+    seek.addEventListener('input', () => {
+      if (video.duration) video.currentTime = (Number(seek.value) / 1000) * video.duration;
+      paint();
+    });
+    mute?.addEventListener('click', () => {
+      video.muted = !video.muted;
+      mute.setAttribute('aria-pressed', String(video.muted));
+      mute.setAttribute('aria-label', `${video.muted ? 'Unmute' : 'Mute'} ${title}`);
+      mute.querySelector('.icon-sound')?.toggleAttribute('hidden', video.muted);
+      mute.querySelector('.icon-muted')?.toggleAttribute('hidden', !video.muted);
+    });
+    full.addEventListener('click', () => {
+      if (document.fullscreenElement) void document.exitFullscreen();
+      else if (film.requestFullscreen) void film.requestFullscreen();
+      // An iPhone shows only the video itself in full screen, with its own controls.
+      else (video as HTMLVideoElement & { webkitEnterFullscreen?: () => void }).webkitEnterFullscreen?.();
+    });
+    paint();
+  }
+</script>
