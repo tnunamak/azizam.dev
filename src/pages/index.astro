@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import AudioChip from '../components/AudioChip.astro';
+import FilmPlayer from '../components/FilmPlayer.astro';
 import AppView from '../components/AppView.astro';
 import { CODE_URL, GET_STARTED } from '../config';
 import made from '../data/made.json';
@@ -51,6 +52,24 @@ docker compose up -d`;
       </div>
     </section>
 
+    <section class="film-chapter wrap" aria-label="Azizam at work">
+      <figure class="app-film">
+        <FilmPlayer
+          src="/media/app-film.mp4"
+          phoneSrc="/media/app-film-phone.mp4"
+          poster="/media/app-film.webp"
+          phonePoster="/media/app-film-phone.webp"
+          title="Azizam at work"
+          description="Order a picture in Try, then find it in the Library. This picture was made earlier with Krea 2 Turbo, and the wait is cut short."
+          width={1280}
+          height={800}
+          phoneWidth={390}
+          phoneHeight={844}
+        />
+        <figcaption>Order a picture in Try, then find it in the Library. This picture was made earlier with Krea 2 Turbo, and the wait is cut short.</figcaption>
+      </figure>
+    </section>
+
     <section id="made" class="chapter wrap" aria-labelledby="made-title">
       <div class="chapter-head">
         <h2 id="made-title">Describe it and Azizam makes it</h2>
@@ -58,7 +77,15 @@ docker compose up -d`;
       </div>
       <div class="made">
         <figure class="made-video">
-          <video controls playsinline preload="metadata" width="768" height="512" poster="/media/garden-breeze.webp" src="/media/garden-breeze.mp4" aria-label="Three-second video of a vegetable garden in a light wind, with birds chirping"></video>
+          <FilmPlayer
+            src="/media/garden-breeze.mp4"
+            poster="/media/garden-breeze.webp"
+            title="Garden video"
+            description="A vegetable garden in a light wind, with birds chirping."
+            width={768}
+            height={512}
+            sound
+          />
           <figcaption><span class="words">“{made.video.prompt}”</span> {made.video.model}</figcaption>
         </figure>
         {made.pictures.map((picture) => (
