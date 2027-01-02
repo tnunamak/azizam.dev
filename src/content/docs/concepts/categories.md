@@ -24,4 +24,6 @@ A policy entry names a model or workflow with a revision, for example `example-m
 
 If the active policy cannot be read or is invalid, the gateway refuses every request that the access plan allowed, with `POLICY_UNAVAILABLE`. It never ignores the policy.
 
+The page that describes the API, which anybody can open without a key, leaves out workflows in a category. People whose access plan includes the category still find them in the app and in the list of workflows.
+
 Category labels are policy that the owner writes. They do not inspect or guarantee what a model produces.

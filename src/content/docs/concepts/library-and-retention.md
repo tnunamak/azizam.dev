@@ -26,6 +26,6 @@ A saved prompt can expire or be erased without deleting the creation.
 
 Deleting from Library works only on your own creations, for the owner too. It removes your saved prompt for that creation and records the deletion.
 
-The gateway tries to delete the stored file. It keeps the file if its metadata lists more than one ownership key or more than one maker. Multiple keys can belong to the same app. Removing a creation from your Library does not always erase the stored file or other copies. When the gateway does delete the file, it also deletes the copy on the owner's storage, if one is connected.
+The gateway tries to delete the stored file. It keeps the file if its metadata lists more than one ownership key or more than one maker. Multiple keys can belong to the same app. Removing a creation from your Library does not always erase the stored file or other copies. When the gateway does delete the file, it also deletes the copy on the owner's storage, if one is connected. A copy that was given to the picture engine, for an edit or a video, goes too, unless a job is still using it.
 
 Retention settings are not a backup plan. Disk space, engines and backups need their own care. If most files are only on the owner's storage, that storage needs a backup of its own: one copy is not a backup. See [Upgrade and back up](../operate/upgrade-and-backup.md) and [Keep the Library on your own storage](../operate/library-storage.md#backups-one-copy-is-not-a-backup).

@@ -37,7 +37,7 @@ Capability rules use the labels that describe each model. A label is not proof o
 
 ## Seeing a model is not the same as running it
 
-A plan can show every configured model, or only the models available now. It can also allow or refuse starting a model that is not loaded. Seeing a model in the list does not mean that it is loaded.
+A plan can show every configured model, or only the models available now. It can also allow or refuse starting a model that is not loaded. Seeing a model in the list does not mean that it is loaded. If the plan may not start models, an app can still use the chat model that is already running, by the name the model list shows for it.
 
 [Categories](categories.md) can add more restrictions to a request that a plan allows. They cannot allow a request that the plan refuses.
 

@@ -48,7 +48,7 @@ You can close the song while it is being split. Each part is a new file in your 
 2. Select **Delete**, if it is shown.
 3. Read the confirmation, then select **Delete**.
 
-This removes the creation from your Library. Copies you downloaded stay where they are. When the gateway deletes the file, it also deletes the copy on the owner's storage, if one is connected. See [Library and retention](../concepts/library-and-retention.md) for what deletion does on the gateway.
+This removes the creation from your Library. Copies you downloaded stay where they are. When the gateway deletes the file, it also deletes the copy on the owner's storage, if one is connected. If you had edited the picture or turned it into a video, the copy that was given to the picture engine goes too, unless a job is still using it. See [Library and retention](../concepts/library-and-retention.md) for what deletion does on the gateway.
 
 ## When a file is unavailable
 
