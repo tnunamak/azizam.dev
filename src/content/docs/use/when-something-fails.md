@@ -35,6 +35,10 @@ The gateway may still be making it. Select **Open Library** when it is offered, 
 
 The page checks an accepted job automatically. If it loses sight of the job, look for the creation in **Library** before you start another run.
 
+## A long video fails
+
+The app shows the reason. Read it before you start the same video again.
+
 ## Recording fails
 
 Check that the browser can use the microphone. Then select **Record** again, or choose an **Audio file**.

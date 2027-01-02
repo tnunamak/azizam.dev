@@ -66,6 +66,16 @@ If a required input is missing, the form points to it. When the gateway accepts 
 
 For a long song or video, a usual-time estimate uses finished work of similar length when enough history exists. Treat it as an estimate, not a deadline. If the job is paused or busy, read the reason before starting it again. A finished long video can say that some parts repeat.
 
+## Make a long video from one picture
+
+You give one picture. You get a video of about a minute, with the sound of the place in the picture.
+
+There are two kinds. In one, the picture moves in small ways that fit it: an animal breathes and turns its ears, water in a landscape keeps moving, and a thing stays rigid while the light moves. The movement goes on across the joins between the short clips it is made from. In the other, you get a film with several shots of the same person, in the same clothes and place. Each shot is framed in its own way.
+
+To order one in the app, open the picture in **Library** and select **Make a long video**, when it is shown. Choose the kind under **Which kind**, then select **Make a long video** again. In **Try** it is under **Long videos**, or under **More tools** when your gateway offers more than one such job. The app makes it about a minute long. Through the [API](../api/media-jobs.md#make-a-long-video-from-one-picture) you can also give a sentence that says what should happen, and a length: up to three minutes for the moving picture, and 40 to 90 seconds for the film with shots.
+
+It runs as a job. On a graphics card it takes from several minutes to over half an hour, so you can leave the page and come back. The finished video is in **Library**. If it fails, the app shows the reason.
+
 ## Don't keep a prompt
 
 Before you make a picture, speech or a workflow result, look above **Run** for **Don’t keep this prompt**. Turn it on when you do not want the prompt kept with the creation.

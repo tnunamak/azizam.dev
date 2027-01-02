@@ -7,7 +7,7 @@ summary: Submit picture work as a job, check its progress, and download the resu
 
 A job keeps working when your connection drops. Save its `job_id` and check the job. Do not start a new job only because a connection closed.
 
-`POST /gateway/v1/media/jobs` takes an `intent` and a `request`. This page uses `image.generate`, whose `request` is an OpenAI image request. The route also accepts `image.edit`, `audio.generate`, `music.generate`, `sfx.generate` and `video.generate`. [Splitting a song](#split-a-song-into-parts) uses a different form. An intent the gateway does not offer returns `unsupported_media_job`.
+`POST /gateway/v1/media/jobs` takes an `intent` and a `request`. This page uses `image.generate`, whose `request` is an OpenAI image request. The route also accepts `image.edit`, `audio.generate`, `music.generate`, `sfx.generate` and `video.generate`. [Making a long video](#make-a-long-video-from-one-picture) and [splitting a song](#split-a-song-into-parts) use a different form: `input` and `files` in place of `request`. An intent the gateway does not offer returns `unsupported_media_job`.
 
 Set the environment variables in the [API overview](index.md#set-up-your-environment) first, and export `AZIZAM_IMAGE_MODEL` with an image model your key can use.
 
@@ -81,6 +81,28 @@ curl --fail-with-body -sS "$AZIZAM_BASE_URL/gateway/v1/assets/$ASSET_ID" \
 ```
 
 Agents can run media workflows with the [MCP](mcp.md) `run` and `job` tools.
+
+## Make a long video from one picture
+
+Upload the picture as an asset and save the answer as `picture.json`, in the same way as the song in [Split a song into parts](#split-a-song-into-parts). Then submit a job with the intent `video.compose`. The `model` names the kind:
+
+| `model` | What you get | `seconds` |
+| --- | --- | --- |
+| `still-minute` | The picture moves in small ways that fit it, with the sound of the place. The movement goes on across the joins. | Default 62, at most 180. |
+| `film-with-cuts` | A film with several shots of the same person, in the same clothes and place, each framed in its own way. | 40 to 90, default 62. |
+
+In `input`, `prompt` is a sentence that says what should happen, and `seconds` is the length. Both can be left out. The picture goes in `files` under `image`.
+
+```sh
+python3 - <<'PY' | curl --fail-with-body -sS "$AZIZAM_BASE_URL/gateway/v1/media/jobs" -H "Authorization: Bearer $AZIZAM_API_KEY" -H 'Content-Type: application/json' --output long-video.json --data-binary @-
+import json
+picture = json.load(open("picture.json"))["id"]
+print(json.dumps({"intent": "video.compose", "model": "film-with-cuts", "input": {"prompt": "She pours tea and looks out of the window.", "seconds": 75}, "files": {"image": {"asset_id": picture}}}))
+PY
+JOB_ID=$(python3 -c 'import json; print(json.load(open("long-video.json"))["id"])')
+```
+
+[Check the job](#check-the-job) as for any other. It takes from several minutes to over half an hour on a graphics card. When it has succeeded, [download the result](#download-the-result). When it has failed, the job's error says the reason.
 
 ## Split a song into parts
 

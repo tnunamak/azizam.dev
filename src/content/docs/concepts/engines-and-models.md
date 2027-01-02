@@ -21,6 +21,8 @@ The owner can add, change, turn off and remove engine records. The gateway recor
 
 ## Configured is not the same as running
 
+A saved copy of a workflow counts as ready only when the files it really uses are there.
+
 A model in the catalog is not always loaded. An [access plan](access-plans.md) decides whether an app sees all configured models or only the ones available now, and whether a request may start a model that is not loaded.
 
 ## Backup models

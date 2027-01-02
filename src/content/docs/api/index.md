@@ -7,7 +7,7 @@ summary: Choose a protocol and base URL, authenticate with an app key, and handl
 
 The gateway speaks several protocols at one address. Use the protocol your app or SDK already knows.
 
-Retrieve `openapi.json` from your own gateway at `$AZIZAM_BASE_URL/openapi.json`. It describes the routes included in that gateway's OpenAPI schema. Some compatibility routes are excluded; their pages say so.
+Retrieve `openapi.json` from your own gateway at `$AZIZAM_BASE_URL/openapi.json`. It describes the routes included in that gateway's OpenAPI schema. Some compatibility routes are excluded; their pages say so. Anybody can open it without a key, so it leaves out workflows that the owner limits to certain access plans. If your plan includes one, you still find it in the app and in the list of workflows.
 
 ## Set up your environment
 
